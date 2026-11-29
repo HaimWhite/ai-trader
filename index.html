@@ -22,6 +22,12 @@ h1{font-size:20px;margin:0 0 4px}
 .card .s{font-size:12px;margin-top:2px}
 .box{margin-bottom:14px}
 .box h2{font-size:15px;margin:0 0 8px}
+.tabs{display:flex;gap:8px;margin:10px 0 12px;position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0}
+.tabs button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 12px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--text);color:var(--bg)}
+body[data-tab="ai"] .t-stock{display:none!important}
+body[data-tab="stock"] .t-ai{display:none!important}
+.rng{top:54px}
 .rng{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
 .rng button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 12px;border-radius:16px;font-size:13px;cursor:pointer}
 .rng button.on{background:var(--text);color:var(--bg)}
@@ -99,20 +105,21 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 <body>
 <div class="wrap">
   <div class="top"><h1>AI 트레이더 대시보드</h1><button class="tb" id="theme">테마: 자동</button></div>
+  <div class="tabs" id="tabs"><button data-t="stock" class="on">주식</button><button data-t="ai">AI 연구</button></div>
   <div class="sub" id="updated">불러오는 중...</div>
   <div id="error"></div>
   <div id="stale"></div>
-  <div class="cards" id="cards"></div>
-  <div class="rng" id="rng">
+  <div class="cards t-stock" id="cards"></div>
+  <div class="rng t-stock" id="rng">
     <button data-d="7">1주</button><button data-d="30">1달</button><button data-d="90">3달</button><button data-d="365" class="on">1년</button>
     <button data-d="1095">3년</button><button data-d="1825">5년</button><button data-d="0">전체</button>
   </div>
 
-  <div class="box"><h2>오늘의 판단</h2><div class="sub" id="rules"></div><div class="scroll" id="gsum" style="margin:8px 0"></div><div class="chips" id="gchips"></div><div class="scroll tall" id="signals"></div></div>
-  <div class="box"><h2>보유 종목</h2><div class="sub" id="hnote" style="margin-bottom:4px"></div><div class="scroll" id="holdings"></div><div id="folders"></div></div>
-  <div class="box" id="reviewbox" style="display:none"><h2>거래 복기 · 실운영 점검</h2><div class="sub" id="revsum"></div><div class="scroll" id="revkind" style="margin-top:8px"></div><div class="sub" id="revm" style="margin:10px 0 4px"></div><div class="scroll tall" id="revmonth"></div></div>
-  <div class="box" id="tmbox" style="display:none"><h2>타임머신 · 지금과 비슷했던 과거 100번의 예상 수익률</h2><div class="sub" id="tmnote"></div><div class="rng" id="tmh" style="position:static;margin:8px 0 0"></div><div id="tmtable" class="tmgrid"></div></div>
-  <div class="cols">
+  <div class="box t-stock"><h2>오늘의 판단</h2><div class="sub" id="rules"></div><div class="scroll" id="gsum" style="margin:8px 0"></div><div class="chips" id="gchips"></div><div class="scroll tall" id="signals"></div></div>
+  <div class="box t-stock"><h2>보유 종목</h2><div class="sub" id="hnote" style="margin-bottom:4px"></div><div class="scroll" id="holdings"></div><div id="folders"></div></div>
+  <div class="box t-stock" id="reviewbox" style="display:none"><h2>거래 복기 · 실운영 점검</h2><div class="sub" id="revsum"></div><div class="scroll" id="revkind" style="margin-top:8px"></div><div class="sub" id="revm" style="margin:10px 0 4px"></div><div class="scroll tall" id="revmonth"></div></div>
+  <div class="box t-stock" id="tmbox" style="display:none"><h2>타임머신 · 지금과 비슷했던 과거 100번의 예상 수익률</h2><div class="sub" id="tmnote"></div><div class="rng" id="tmh" style="position:static;margin:8px 0 0"></div><div id="tmtable" class="tmgrid"></div></div>
+  <div class="cols t-stock">
   <div class="col">
     <div class="box" id="eqbox"><h2>자산 추이</h2><div class="sub" id="eq-ext"></div><div id="chart"></div><div id="chart-lg"></div><div class="sub" id="idxcmp" style="margin-top:6px"></div></div>
   <div class="box sub">
@@ -126,31 +133,25 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
     몸통이 길면 그날 크게 움직였다는 뜻이고, 아래 꼬리가 길면 한때 많이 떨어졌다가 회복했다는 뜻, 위 꼬리가 길면 한때 많이 올랐다가 밀려났다는 뜻이에요.<br>
     빨간 막대가 계속 이어지며 올라가면 상승 흐름, 파란 막대가 이어지며 내려가면 하락 흐름이에요. 차트를 짚으면 그날의 시가·고가·저가·종가가 나와요.
   </div>
-  <div class="box" id="stockbox" style="display:none">
+  <div class="box t-stock" id="stockbox" style="display:none">
     <h2>종목별 주가 <select id="sel"></select><span class="ctype" id="ctype"><button data-t="line">선 그래프</button><button data-t="candle">캔들 차트</button></span></h2>
     <div class="sub" id="pi"></div><div class="sub" id="pext"></div><div id="pc"></div>
     <div class="sub" id="pmark"></div><div class="sub" id="pdiv" style="margin-top:6px"></div>
   </div>
   </div>
   <div class="col">
-  <div class="box" id="fcbox"><h2>보유 종목 가격 예측 · 적중률</h2><div class="sub" id="fcnote"></div><div class="chips" id="fchips"></div><div class="scroll" id="fcopen"></div><div class="sub" id="fcsum" style="margin:10px 0 4px"></div><div class="scroll" id="fcstat"></div><div class="scroll tall" id="fcdone" style="margin-top:8px"></div></div>
+  <div class="box t-stock" id="fcbox"><h2>보유 종목 가격 예측 · 적중률</h2><div class="sub" id="fcnote"></div><div class="chips" id="fchips"></div><div class="scroll" id="fcopen"></div><div class="sub" id="fcsum" style="margin:10px 0 4px"></div><div class="scroll" id="fcstat"></div><div class="scroll tall" id="fcdone" style="margin-top:8px"></div></div>
   </div>
   </div>
-  <div class="cols">
-  <div class="col">
-  <div class="box" id="statbox"><h2>작동 상태</h2><div class="scroll" id="stattable"></div></div>
-  </div>
-  <div class="col">
-  <div class="box" id="newsbox" style="display:none"><h2>뉴스 판단 비교 · 키워드 vs Ollama (그림자 기록)</h2><div class="sub" id="newssum"></div><div class="scroll" id="newstable" style="margin-top:6px"></div><div class="sub" id="newsverdict" style="margin:6px 0"></div><div class="sub" id="newsdiffh"></div><div id="newsdiff"></div></div>
-  </div>
-  </div>
-  <div class="box" id="divbox" style="display:none"><h2>종목별 배당률</h2><div class="scroll tall" id="divtable"></div></div>
-  <div class="box"><h2>백테스트 (과거 데이터 검증)</h2><div id="bt"><div class="empty">백테스트 결과가 아직 없습니다.</div></div></div>
-  <div class="box" id="tunebox" style="display:none"><h2>AI 설정 조정 기록</h2><div class="scroll" id="tunetable"></div></div>
-  <div class="box" id="watchbox" style="display:none"><h2>관찰 목록 (매매하지 않고 신호만 봐요)</h2><div class="sub" id="watchnote"></div><div class="scroll tall" id="watch"></div></div>
-  <div class="box" id="aibox" style="display:none"><h2>AI 가상 트레이더 (Ollama 모델별) vs 본 전략</h2><div class="sub" id="aisum"></div><div id="aichart" style="margin-top:8px"></div><div class="rng" id="aisel" style="position:static;margin:10px 0 0"></div><div class="scroll" id="aihold" style="margin-top:8px"></div><div class="sub" id="aidec" style="margin:10px 0 4px"></div><div class="scroll tall" id="aidectable"></div></div>
-  <div class="box" id="cebox" style="display:none"><h2>코드이터 · 깃허브를 돌아다니며 스스로 강화하는 주식 전략</h2><div id="celine" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"></div><div class="sub" id="cesum"></div><div class="scroll" id="cetable" style="margin-top:8px"></div><div id="cechart" style="margin-top:8px"></div><div id="cefwd" style="margin-top:8px"></div><div class="sub" id="ceenghd" style="margin:10px 0 4px"></div><div class="scroll" id="ceeng"></div><div id="cenotes"></div><div class="sub" id="ceknowhd" style="margin:12px 0 4px"></div><div class="scroll" id="ceknow"></div><div id="cetools"></div><div class="sub" id="ceideash" style="margin:10px 0 4px"></div><div id="ceideas"></div></div>
-  <div class="box"><h2>최근 거래 (최대 30건)</h2><div class="scroll" id="trades"></div></div>
+  <div class="box t-stock" id="statbox"><h2>작동 상태</h2><div class="scroll" id="stattable"></div></div>
+  <div class="box t-stock" id="divbox" style="display:none"><h2>종목별 배당률</h2><div class="scroll tall" id="divtable"></div></div>
+  <div class="box t-stock"><h2>백테스트 (과거 데이터 검증)</h2><div id="bt"><div class="empty">백테스트 결과가 아직 없습니다.</div></div></div>
+  <div class="box t-ai" id="tunebox" style="display:none"><h2>AI 설정 조정 기록</h2><div class="scroll" id="tunetable"></div></div>
+  <div class="box t-stock" id="watchbox" style="display:none"><h2>관찰 목록 (매매하지 않고 신호만 봐요)</h2><div class="sub" id="watchnote"></div><div class="scroll tall" id="watch"></div></div>
+  <div class="box t-ai" id="newsbox" style="display:none"><h2>뉴스 판단 비교 · 키워드 vs Ollama (그림자 기록)</h2><div class="sub" id="newssum"></div><div class="scroll" id="newstable" style="margin-top:6px"></div><div class="sub" id="newsverdict" style="margin:6px 0"></div><div class="sub" id="newsdiffh"></div><div id="newsdiff"></div></div>
+  <div class="box t-ai" id="aibox" style="display:none"><h2>AI 가상 트레이더 (Ollama 모델별) vs 본 전략</h2><div class="sub" id="aisum"></div><div id="aichart" style="margin-top:8px"></div><div class="rng" id="aisel" style="position:static;margin:10px 0 0"></div><div class="scroll" id="aihold" style="margin-top:8px"></div><div class="sub" id="aidec" style="margin:10px 0 4px"></div><div class="scroll tall" id="aidectable"></div></div>
+  <div class="box t-ai" id="cebox" style="display:none"><h2>코드이터 · 깃허브를 돌아다니며 스스로 강화하는 주식 전략</h2><div id="celine" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"></div><div class="sub" id="cesum"></div><div class="scroll" id="cetable" style="margin-top:8px"></div><div id="cechart" style="margin-top:8px"></div><div id="cefwd" style="margin-top:8px"></div><div class="sub" id="ceenghd" style="margin:10px 0 4px"></div><div class="scroll" id="ceeng"></div><div id="cenotes"></div><div class="sub" id="ceknowhd" style="margin:12px 0 4px"></div><div class="scroll" id="ceknow"></div><div id="cetools"></div><div class="sub" id="ceideash" style="margin:10px 0 4px"></div><div id="ceideas"></div></div>
+  <div class="box t-stock"><h2>최근 거래 (최대 30건)</h2><div class="scroll" id="trades"></div></div>
 </div>
 <script>
 const $ = id => document.getElementById(id);
@@ -1079,6 +1080,20 @@ function scrollHints(){
 }
 { const _render = render; render = function(){ _render(); try{ scrollHints(); }catch(e){} }; }
 window.addEventListener("resize", () => { if(D.latest) render(); });
+
+(function(){
+  let t = "stock";
+  try{ t = localStorage.getItem("tab") || (location.hash === "#ai" ? "ai" : "stock"); }catch(e){ t = location.hash === "#ai" ? "ai" : "stock"; }
+  if(location.hash === "#ai") t = "ai"; else if(location.hash === "#stock") t = "stock";
+  function setTab(x, rerender){
+    document.body.dataset.tab = x;
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === x));
+    try{ localStorage.setItem("tab", x); }catch(e){}
+    if(rerender){ try{ if(D.latest) render(); }catch(e){} window.scrollTo(0, 0); }
+  }
+  document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.t, true)));
+  setTab(t, false);
+})();
 main();
 </script>
 </body>
