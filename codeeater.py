@@ -422,7 +422,8 @@ def forward(st, ctx):
     for v in st["versions"][1:]:
         i0 = int(ctx["idx"].searchsorted(pd.Timestamp(v["born"])))
         days = ctx["n"] - 1 - i0
-        if days < 1:
+        if days < 1:   # 태어난 날이라 아직 거래일이 없는 버전도 표에 '집계 전'으로 보여줘요
+            out.append({"v": v["v"], "born": v["born"], "days": 0, "ret": None, "base": None, "diff": None})
             continue
         r = {}
         for name, g in (("v", v["genome"]), ("base", base["genome"])):
@@ -430,6 +431,16 @@ def forward(st, ctx):
             r[name] = round((float(cv[ctx["n"] - 1]) / float(cv[i0]) - 1) * 100, 2) if cv[i0] else 0.0
         out.append({"v": v["v"], "born": v["born"], "days": int(days), "ret": r["v"], "base": r["base"], "diff": round(r["v"] - r["base"], 2)})
     return out
+
+
+def refresh_view(st, ctx):
+    """대시보드의 그래프와 '태어난 뒤 성적' 표를 최신 시세로 다시 계산해요 (버전은 안 바뀜). 원래는 금요일 적용 때만 갱신돼서 평일엔 멈춰 보였어요."""
+    try:
+        st["curves"] = curves(st, ctx)
+        st["forward"] = forward(st, ctx)
+        st["view_date"] = str(ctx["idx"][-1].date())
+    except Exception as e:
+        print("그래프 갱신 실패(무시):", str(e)[:80])
 
 
 def live_check(st, ctx, promoted):
@@ -790,6 +801,8 @@ def scout_loop(st, ctx, args):
     set_low_priority()
     last_push, rounds, last_gh, t_start = time.time(), 0, 0.0, time.time()
     print("탐색 반복을 시작합니다 (PC 가 켜진 동안 계속).")
+    refresh_view(st, ctx)
+    write_state(st)
     while not pause_active() and time.time() - t_start < 4 * 3600:
         touch_lock()
         pool = st.get("pool") or {}
@@ -809,6 +822,8 @@ def scout_loop(st, ctx, args):
             continue
         rounds += 1
         if time.time() - last_push > 3600:   # 한 시간에 한 번 깃허브에 올려 대시보드에 보이게 해요
+            refresh_view(st, ctx)
+            write_state(st)
             push_data()
             last_push = time.time()
         time.sleep(2 if tried else 60)   # 새로 시험할 후보가 없으면 잠깐 쉬었다가 다시 만들어요
@@ -846,6 +861,8 @@ def main():
     if is_scout:
         if "--force" in args or "--once" in args:   # 한 회차만 (시험·수동용)
             scout(st, ctx, args, gh=github_scout.budget_ok())
+            refresh_view(st, ctx)
+            write_state(st)
             return
         scout_loop(st, ctx, args)
         return

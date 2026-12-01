@@ -39,12 +39,12 @@ def read():
     try:
         d = json.load(open(KNOW, encoding="utf-8"))
         if isinstance(d, dict):
-            for k, v in (("tips", []), ("rejected", []), ("seen", []), ("queue", []), ("used", []), ("models", []), ("drafts", []), ("stats", {}), ("train", {})):
+            for k, v in (("tips", []), ("rejected", []), ("seen", []), ("queue", []), ("used", []), ("models", []), ("drafts", []), ("stats", {}), ("train", {}), ("ft", [])):
                 d.setdefault(k, v)
             return d
     except Exception:
         pass
-    return {"tips": [], "rejected": [], "seen": [], "queue": [], "used": [], "models": [], "drafts": [], "stats": {}, "train": {}}
+    return {"tips": [], "rejected": [], "seen": [], "queue": [], "used": [], "models": [], "drafts": [], "stats": {}, "train": {}, "ft": []}
 
 
 def write(k):
@@ -390,6 +390,39 @@ def ask_finetune(k):
     return False
 
 
+def sync_ft():
+    """Ollama 에 있는 codeeater-ft 모델이 새로 만들어졌는지 보고 FT 버전을 올려요 (FT1, FT2…).
+    이전 버전은 codeeater-ft:f1 처럼 이름표를 남겨요 (같은 파일을 가리키는 이름표라 용량은 안 늘어요). 파인튜닝 모델을 다시 만들면(ollama create) 10분 안에 자동으로 FT2 가 돼요."""
+    import urllib.request
+    try:
+        base = (getattr(config, "OLLAMA_URL", None) or "http://localhost:11434").rstrip("/")
+        d = json.load(urllib.request.urlopen(base + "/api/tags", timeout=5))
+    except Exception:
+        return []
+    cur = next((m for m in d.get("models", []) if m.get("name") == "codeeater-ft:latest"), None)
+    if not cur or not cur.get("digest"):
+        return []
+    k = read()
+    fts = k["ft"]
+    if fts and fts[-1]["digest"] == cur["digest"]:
+        return []
+    n = (fts[-1]["f"] + 1) if fts else 1
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    try:
+        subprocess.run(["ollama", "cp", "codeeater-ft:latest", f"codeeater-ft:f{n}"], capture_output=True, timeout=60, creationflags=flags)
+    except Exception:
+        pass
+    fts.append({"f": n, "tag": f"codeeater-ft:f{n}", "digest": cur["digest"], "date": datetime.now().strftime("%Y-%m-%d"), "data_n": (k.get("train") or {}).get("count", 0)})
+    write(k)
+    msg = f"파인튜닝 모델 **FT{n}** 을 찾았어요 (학습 데이터 {fts[-1]['data_n']}개 시점). 이름표 codeeater-ft:f{n} 으로 보관해 둘게요."
+    try:
+        import notify
+        notify.send("하임님, " + msg, mention=True)
+    except Exception:
+        pass
+    return [msg]
+
+
 def poll_finetune():
     """'파인튜닝 진행/보류' 답장을 확인해요. 처리한 내용 글 목록을 돌려줘요."""
     import notify
@@ -430,5 +463,7 @@ if __name__ == "__main__":
         res = build_model(kk, force=True)
         write(kk)
         print(res or "만들 수 있는 새 팁이 없어요. 탐색이 더 돌아서 팁이 쌓인 뒤에 다시 해 보세요.")
+    elif "--ft-sync" in sys.argv:   # python codeknow.py --ft-sync : 지금 Ollama 에 있는 파인튜닝 모델을 확인해서 FT 버전을 바로 올려요 (평소엔 10분마다 자동)
+        print(*(sync_ft() or ["새로 만들어진 파인튜닝 모델이 없어요. (이미 등록된 버전이 최신이거나, codeeater-ft 모델이 없어요)"]), sep="\n")
     else:
-        print(f"팁 {len(kk['tips'])}개 · 모델 {[m['tag'] for m in kk['models']] or '없음'} · 학습 데이터 {(kk['train'] or {}).get('count', 0)}/300")
+        print(f"팁 {len(kk['tips'])}개 · 모델 {[m['tag'] for m in kk['models']] or '없음'} · FT {['FT%d' % f['f'] for f in kk['ft']] or '없음'} · 학습 데이터 {(kk['train'] or {}).get('count', 0)}/{TRAIN_ALERT}")
