@@ -866,7 +866,7 @@ function render(){
     $("celine").innerHTML = chip("본 전략 <b>V" + (LA.live_v || 1) + "</b>" + (laWait.length ? " · 승인 대기 V" + laWait[0].v : ""), true) + chip("전략 <b>V" + cur.v + "</b>", true) + chip("탐색 방식 <b>" + (eV ? "E" + eV : "-") + "</b>", !!eV) + chip(mV ? "두뇌 <b>M" + mV + "</b>" : "두뇌 <b>M0</b> · 팁 " + Math.min(3, ((D.ck || {}).tips || []).length) + "/3", !!mV)
       + chip("도구 <b>" + plOn + "개</b> 설치" + (plWait ? " · 승인 대기 " + plWait : ""), plOn > 0 || plWait > 0)
      
- + chip(ftOn ? "FT <b>" + ((D.ck && D.ck.ft && D.ck.ft.length) ? "FT" + D.ck.ft[D.ck.ft.length - 1].f : "사용 중") + "</b>" : "FT <b>없음</b> · " + ({asked: "승인 대기", go: "데이터 준비됨", hold: "보류"}[(D.ck && D.ck.train || {}).status] || "데이터 " + trN + "/1000"), ftOn) + chip("학습 데이터 <b>" + trN + "/1000</b> " + bar(trN / 1000), trN >= 1000);
+ + chip(ftOn ? ((D.ck && D.ck.ft && D.ck.ft.length) ? "<b>FT" + D.ck.ft[D.ck.ft.length - 1].f + "</b>" : "FT <b>사용 중</b>") : "FT <b>없음</b> · " + ({asked: "승인 대기", go: "데이터 준비됨", hold: "보류"}[(D.ck && D.ck.train || {}).status] || "데이터 " + trN + "/1000"), ftOn) + chip("학습 데이터 <b>" + trN + "/1000</b> " + bar(trN / 1000), trN >= 1000);
     $("vbar").style.display = "";
     $("vhelp").innerHTML = "<b>V</b> 매매 전략의 설정값(이동평균 기간·손절 등) · <b>M</b> 코드 공부에서 얻은 팁을 시스템 지침에 담은 Ollama(재학습 없음) · <b>FT</b> 학습 데이터로 모델 자체를 다시 훈련한 것(몇 달에 한 번, 다시 만들 때마다 FT1→FT2…) · <b>R</b> 뉴스 요약을 참고하는 계좌";
     $("celine").title = "본 전략: 실제 매매에 쓰는 V · V: 전략 설정 · E: 탐색 방식 · M: codeeater-trader 모델 · 도구: 승인해서 설치한 텍스트 도구";
