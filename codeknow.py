@@ -355,11 +355,12 @@ def prepare_dataset():
                 rows.append(d)
     except Exception:
         pass
+    rs = [d for d in rows if d["instruction"].startswith("[리서치 있음]")]   # 리서치(R)에서 맞힌 사례는 전부 써요 (리서치 요약을 읽는 형식을 배우게)
     ok = [d for d in rows if "판정: 통과" in d["output"]]
-    no = [d for d in rows if "판정: 통과" not in d["output"]]
+    no = [d for d in rows if "판정: 통과" not in d["output"] and not d["instruction"].startswith("[리서치 있음]")]
     rnd = random.Random(7)
     rnd.shuffle(no)
-    keep = ok + no[:max(len(ok) * 2, 200)]   # 미통과가 훨씬 많아서 그대로 쓰면 '다 미통과'라고만 배워요
+    keep = ok + no[:max(len(ok) * 2, 200)] + rs   # 미통과가 훨씬 많아서 그대로 쓰면 '다 미통과'라고만 배워요
     rnd.shuffle(keep)
     n_ev = max(10, min(EVAL_N, len(keep) // 6))   # 데이터가 적으면 평가용도 적게 (최대 50개)
     ev, tr = keep[:n_ev], keep[n_ev:]

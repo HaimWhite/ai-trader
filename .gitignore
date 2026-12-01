@@ -6,3 +6,5 @@ monitor_log.txt
 advisor_log.txt
 advisor_log.txt
 weekly_log.txt
+ft/
+*.gguf

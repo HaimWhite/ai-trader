@@ -150,6 +150,7 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
   <div class="box t-stock" id="watchbox" style="display:none"><h2>관찰 목록 (매매하지 않고 신호만 봐요)</h2><div class="sub" id="watchnote"></div><div class="scroll tall" id="watch"></div></div>
   <div class="box t-ai" id="newsbox" style="display:none"><h2>뉴스 판단 비교 · 키워드 vs Ollama (그림자 기록)</h2><div class="sub" id="newssum"></div><div class="scroll" id="newstable" style="margin-top:6px"></div><div class="sub" id="newsverdict" style="margin:6px 0"></div><div class="sub" id="newsdiffh"></div><div id="newsdiff"></div></div>
   <div class="box t-ai" id="aibox" style="display:none"><h2>AI 가상 트레이더 (Ollama 모델별) vs 본 전략</h2><div class="sub" id="aisum"></div><div id="aichart" style="margin-top:8px"></div><div class="rng" id="aisel" style="position:static;margin:10px 0 0"></div><div class="scroll" id="aihold" style="margin-top:8px"></div><div class="sub" id="aidec" style="margin:10px 0 4px"></div><div class="scroll tall" id="aidectable"></div></div>
+  <div class="box t-ai" id="rsbox" style="display:none"><h2>리서치 R · 종목별 뉴스 요약과 적중률</h2><div class="sub" id="rssum"></div><div class="scroll tall" id="rstable" style="margin-top:8px"></div><div class="sub" id="rshit" style="margin:10px 0 4px"></div><div class="scroll" id="rsdone"></div></div>
   <div class="box t-ai" id="cebox" style="display:none"><h2>코드이터 · 깃허브를 돌아다니며 스스로 강화하는 주식 전략</h2><div id="celine" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"></div><div class="sub" id="cesum"></div><div class="scroll" id="cetable" style="margin-top:8px"></div><div id="cechart" style="margin-top:8px"></div><div id="cefwd" style="margin-top:8px"></div><div class="sub" id="ceenghd" style="margin:10px 0 4px"></div><div class="scroll" id="ceeng"></div><div id="cenotes"></div><div class="sub" id="ceknowhd" style="margin:12px 0 4px"></div><div class="scroll" id="ceknow"></div><div id="cetools"></div><div class="sub" id="ceideash" style="margin:10px 0 4px"></div><div id="ceideas"></div></div>
   <div class="box t-stock"><h2>최근 거래 (최대 30건)</h2><div class="scroll" id="trades"></div></div>
 </div>
@@ -807,7 +808,7 @@ function render(){
     const AIS = [AI].concat(AI.others || []).filter(x => x.history && x.history.length), COLORS = ["#8b5cf6", "#f59e0b", "#10b981", "#3b82f6", "#ec4899", "#14b8a6"];
     const ceV = D.ce && D.ce.versions && D.ce.versions.length ? D.ce.versions[D.ce.versions.length - 1].v : null;
     const mNow = D.ck && (D.ck.models || []).length ? D.ck.models[D.ck.models.length - 1].m : null;
-    const aiName = (m, mode) => mode === "v" ? (/codeeater-ft/i.test(m || "") ? "V+FT" : /codeeater-trader/i.test(m || "") ? "V+M" : "V+" + (m || "")) : /codeeater-ft/i.test(m || "") ? "FT (파인튜닝)" : /codeeater-trader/i.test(m || "") ? "코드이터 두뇌" + (mNow ? " M" + mNow : "") : /codeeater/i.test(m || "") ? "코드이터" + (ceV ? " V" + ceV : "") : "일반 Ollama";
+    const aiName = (m, mode) => mode === "r" ? (/codeeater-ft/i.test(m || "") ? "FT+R" : /codeeater-trader/i.test(m || "") ? "M+R" : /codeeater/i.test(m || "") ? "코드이터+R" : "Ollama+R") : mode === "v" ? (/codeeater-ft/i.test(m || "") ? "V+FT" : /codeeater-trader/i.test(m || "") ? "V+M" : "V+" + (m || "")) : /codeeater-ft/i.test(m || "") ? "FT (파인튜닝)" : /codeeater-trader/i.test(m || "") ? "코드이터 두뇌" + (mNow ? " M" + mNow : "") : /codeeater/i.test(m || "") ? "코드이터" + (ceV ? " V" + ceV : "") : "일반 Ollama";
     AIS.forEach(x => { x.label = aiName(x.model, x.mode); });
     if(typeof AISEL === "undefined" || AISEL >= AIS.length) window.AISEL = 0;
     const start = AIS.map(x => x.history[0].date).sort().pop();   // 모두가 거래를 시작한 뒤의 같은 기간으로 비교
@@ -860,7 +861,7 @@ function render(){
       trN = D.ck && D.ck.train ? (D.ck.train.count || 0) : 0, bar = f => `<span style="display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100, f * 100).toFixed(0)}%;background:#10b981"></span></span>`,
       chip = (t, on) => `<span style="padding:3px 10px;border-radius:12px;border:1px solid var(--line);font-size:13px;${on ? "font-weight:700" : "opacity:.6"}">${t}</span>`;
     const LA = D.la || {}, laWait = (LA.pending || []).filter(x => x.status === "pending");
-    const ftOn = !!((D.ai && [D.ai].concat(D.ai.others || []).some(x => /codeeater-ft/i.test(x.model || "") && x.mode !== "v")));
+    const ftOn = !!((D.ai && [D.ai].concat(D.ai.others || []).some(x => /codeeater-ft/i.test(x.model || "") && x.mode !== "v" && x.mode !== "r")));
     $("celine").innerHTML = chip("본 전략 <b>V" + (LA.live_v || 1) + "</b>" + (laWait.length ? " · 승인 대기 V" + laWait[0].v : ""), true) + chip("전략 <b>V" + cur.v + "</b>", true) + chip("탐색 방식 <b>" + (eV ? "E" + eV : "-") + "</b>", !!eV) + chip(mV ? "두뇌 <b>M" + mV + "</b>" : "두뇌 <b>M0</b> · 팁 " + Math.min(3, ((D.ck || {}).tips || []).length) + "/3", !!mV)
       + chip("도구 <b>" + plOn + "개</b> 설치" + (plWait ? " · 승인 대기 " + plWait : ""), plOn > 0 || plWait > 0)
      
@@ -908,6 +909,21 @@ function render(){
       `<div class="sub">· 도구 ${x.n} <b>${esc(x.title)}</b> (${esc(x.date)}) — ${PLN[x.status] || esc(x.status)}${x.last ? " · " + esc(x.last) : ""}</div>`).join("") : "";
     $("ceideash").textContent = (CE.ideas && CE.ideas.length) ? "최근에 돌아다닌 깃허브 저장소와 배운 것" : "";
     $("ceideas").innerHTML = (CE.ideas || []).slice(-8).reverse().map(e => `<div style="padding:6px 0;border-bottom:1px solid var(--line);font-size:13px"><b>${e.kind === "engine" ? "[탐색 방식] " : ""}${esc(e.repo)}</b> <span class="sub">★${e.stars} · ${esc(e.date.slice(5))} · 시험한 후보 ${e.tested}개</span>${(e.found && e.found.length) ? e.found.map(f => `<div class="sub">· ${esc(f)}</div>`).join("") : '<div class="sub">· 시험해 볼 만한 규칙이 없었어요</div>'}</div>`).join("");
+  }
+
+  // 리서치 R: 오늘의 종목별 요약과 5거래일 뒤 적중률
+  const RS = D.rs;
+  $("rsbox").style.display = RS && RS.today && Object.keys(RS.today).length ? "" : "none";
+  if(RS && RS.today && Object.keys(RS.today).length){
+    const st = RS.stats || {n: 0, hit: 0, by: {}}, rows = Object.entries(RS.today);
+    const cls = s => s === "호재" ? "up" : s === "악재" ? "down" : "";
+    $("rssum").textContent = `${RS.date} 기준 ${rows.length}종목 요약 · 채점 끝난 요약 ${st.n}건 중 ${st.hit}건 적중` + (st.n ? ` (${Math.round(st.hit * 100 / st.n)}%)` : " (5거래일이 지나야 채점돼요)") + " · R 계좌(Ollama+R, M+R, FT+R)가 이 요약을 참고해서 매매해요. 본 전략에는 쓰이지 않아요.";
+    $("rstable").innerHTML = table(["종목", "의견", "요약", "주의"], rows.map(([c, e]) =>
+      `<tr><td>${esc(e.name || c)}</td><td class="${cls(e.stance)}"><b>${esc(e.stance)}</b>${e.source === "keyword" ? ' <span class="sub">(단어 검색)</span>' : ""}</td><td class="r">${esc(e.summary || "")}</td><td class="r">${esc(e.risk || "")}</td></tr>`));
+    const by = st.by || {};
+    $("rshit").textContent = st.n ? "적중률 (호재는 5거래일 +1% 이상, 악재는 -1% 이하, 중립은 ±2% 안이면 맞은 것)" : "";
+    $("rsdone").innerHTML = st.n ? table(["의견", "건수", "맞은 수", "5거래일 평균"], ["호재", "악재", "중립"].filter(k => by[k] && by[k].n).map(k =>
+      `<tr><td class="${cls(k)}">${k}</td><td>${by[k].n}</td><td>${by[k].hit}</td><td class="${by[k].avg >= 0 ? "up" : "down"}">${by[k].avg >= 0 ? "+" : ""}${by[k].avg}%</td></tr>`)) : "";
   }
 
   // 뉴스 판단 비교 (키워드 vs Ollama 그림자 기록)
@@ -1050,7 +1066,8 @@ async function main(){
     const ck = await load("ce_knowledge").catch(() => null);
     const pl = await load("plugin_state").catch(() => null);
     const la = await load("live_apply").catch(() => null);
-    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la};
+    const rs = await load("research").catch(() => null);
+    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs};
     render();
   }catch(e){
     $("updated").textContent = "";

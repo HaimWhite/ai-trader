@@ -115,7 +115,7 @@ def flush_shadow_models():
     import time
     dead = set()
     t0 = time.time()
-    for code, name, heads, kw, m in list(_queue):
+    for code, name, heads, kw, m in sorted(_queue, key=lambda x: x[4]):   # 모델별로 묶어서 판단해요 (종목 순서대로 돌리면 모델을 매번 바꿔 불러와서 시간 초과가 났어요)
         if m in dead or time.time() - t0 > config.OLLAMA_BUDGET_SEC * 2:
             continue
         try:
