@@ -25,12 +25,12 @@
   },
   {
     "date": "2026-12-01",
-    "note": "NVDA 매도 후 현금으로 NFLX 매수 준비",
+    "note": "NVDA 매도 후 NFLX 매수로 포트폴리오 재구성",
     "orders": [
       {
         "side": "SELL",
         "code": "NVDA",
-        "reason": "손실 확대 방지 및 자원 재배치",
+        "reason": "손실 확대 방지 및 자금 재투자",
         "name": "엔비디아"
       }
     ]
