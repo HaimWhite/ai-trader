@@ -697,9 +697,15 @@ function render(){
     const M = Object.fromEntries(cols.map(([n, k]) => [k, calc(k)]));
     const pct = v => v == null ? "-" : '<span class="' + cls(v) + '">' + sign(v) + "</span>";
     const row = (label, key) => "<tr><td>" + label + "</td>" + cols.map(([n, k]) => "<td>" + pct(M[k][key]) + "</td>").join("") + "</tr>";
+    const cum = {}, P0 = (D.latest && D.latest.initial_cash) || 20000000;
     const yearHtml = bt.yearly ? '<div class="sub" style="margin:10px 0 4px">연도별 수익률 (전체 기간 기준, 첫 해는 시작일부터)</div><div class="scroll"><table><tr><th>연도</th>' +
       cols.map(c => "<th>" + c[0] + "</th>").join("") + "</tr>" +
-      bt.yearly.map(y => "<tr><td>" + y.year + "</td>" + cols.map(c => "<td>" + (y[c[1]] == null ? "-" : pct(y[c[1]])) + "</td>").join("") + "</tr>").join("") + "</table></div>" : "";
+      bt.yearly.map(y => "<tr><td>" + y.year + "</td>" + cols.map(c => {
+        const v = y[c[1]];
+        if(v == null) return "<td>-</td>";
+        cum[c[1]] = (cum[c[1]] == null ? P0 : cum[c[1]]) * (1 + v / 100);   // 매년 말 평가금액: 시작 금액에서 연도별 수익률을 이어서 곱해요 (복리)
+        return "<td>" + pct(v) + '<div class="sub">' + Math.round(cum[c[1]] / 10000).toLocaleString() + "만원</div></td>";
+      }).join("") + "</tr>").join("") + "</table></div><div class=\"sub\">각 칸 아래 금액은 그해 말 평가금액이에요 (시작 " + Math.round(P0 / 10000).toLocaleString() + "만원에서 매년 수익률을 이어서 곱한 값, 수익은 재투자). 과거 데이터에 맞춘 결과라 앞으로를 보장하지 않아요.</div>" : "";
     const d0 = cc[0].date, d1 = cc[cc.length - 1].date;
     let tradeInfo, symRows;
     if(bt.trades){
