@@ -166,6 +166,7 @@ OLLAMA_TRADER_TIMEOUT = 180
 OLLAMA_TRADER_MODELS = ["qwen3:8b", "codeeater:latest", "codeeater-trader:latest", "codeeater-ft:latest"]  # 세 번째는 코드이터가 만든 두뇌(M) 모델이에요. 아직 없으면 건너뛰어요.   # 모델마다 별도 가상 계좌로 매매해서 대시보드에서 비교해요 (모델 이름은 ollama list 와 똑같이)
 AI_V_MODELS = ["codeeater-trader:latest", "codeeater-ft:latest"]   # 'V+모델' 계좌: 코드이터 V 의 단기선·장기선 조건을 통과한 종목만 사야 하고, 그 안에서 이 모델이 고르고 팔아요 (V+M, V+FT)
 AI_R_MODELS = ["qwen3:8b", "codeeater-trader:latest", "codeeater-ft:latest"]   # 'R' 계좌(리서치 요약을 참고해서 매매): Ollama+R, M+R, FT+R. 설치된 모델만 돌아요. 비교용이라 본 전략·기존 계좌와는 무관해요
+AI_BT_MODELS = ["qwen3:8b", "codeeater-trader:latest", "codeeater-ft:latest"]   # AI 모델별 백테스트(ai_backtest.py) 대상: Ollama, M, FT. 매주 금요일 판단
 RESEARCH_MAX_ITEMS = 12      # 종목당 읽을 뉴스 제목 수
 RESEARCH_TIMEOUT = 120       # 종목 하나를 요약하는 최대 대기 시간(초)
 RESEARCH_BUDGET_SEC = 900    # 하루 리서치 요약에 쓰는 최대 시간(초), 넘으면 나머지 종목은 요약 없이 진행

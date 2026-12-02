@@ -150,7 +150,7 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
   <div class="box t-stock" id="watchbox" style="display:none"><h2>관찰 목록 (매매하지 않고 신호만 봐요)</h2><div class="sub" id="watchnote"></div><div class="scroll tall" id="watch"></div></div>
   <div class="box t-ai" id="vbar" style="display:none"><h2>지금 쓰는 버전</h2><div id="celine" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"></div><div class="sub" id="vhelp"></div></div>
   <div class="box t-ai" id="newsbox" style="display:none"><h2>뉴스 판단 비교 · 키워드 vs Ollama (그림자 기록)</h2><div class="sub" id="newssum"></div><div class="scroll" id="newstable" style="margin-top:6px"></div><div class="sub" id="newsverdict" style="margin:6px 0"></div><div class="sub" id="newsdiffh"></div><div id="newsdiff"></div></div>
-  <div class="box t-ai" id="aibox" style="display:none"><h2>AI 가상 트레이더 (Ollama 모델별) vs 본 전략</h2><div class="sub" id="aisum"></div><div id="aichart" style="margin-top:8px"></div><div class="rng" id="aisel" style="position:static;margin:10px 0 0"></div><div class="scroll" id="aihold" style="margin-top:8px"></div><div class="sub" id="aidec" style="margin:10px 0 4px"></div><div class="scroll tall" id="aidectable"></div></div>
+  <div class="box t-ai" id="aibox" style="display:none"><h2>AI 가상 트레이더 (Ollama 모델별) vs 본 전략</h2><div class="sub" id="aisum"></div><div id="aichart" style="margin-top:8px"></div><div class="rng" id="aisel" style="position:static;margin:10px 0 0"></div><div class="scroll" id="aihold" style="margin-top:8px"></div><div id="aibt" style="margin:12px 0 4px"></div><div class="sub" id="aidec" style="margin:10px 0 4px"></div><div class="scroll tall" id="aidectable"></div></div>
   <div class="box t-ai" id="rsbox" style="display:none"><h2>리서치 R · 종목별 뉴스 요약과 적중률</h2><div class="sub" id="rssum"></div><div class="scroll tall" id="rstable" style="margin-top:8px"></div><div class="sub" id="rshit" style="margin:10px 0 4px"></div><div class="scroll" id="rsdone"></div></div>
   <div class="box t-ai" id="cebox" style="display:none"><h2>코드이터 · 깃허브를 돌아다니며 스스로 강화하는 주식 전략</h2><div class="sub" id="cesum"></div><div class="scroll" id="cetable" style="margin-top:8px"></div><div id="cechart" style="margin-top:8px"></div><div id="cefwd" style="margin-top:8px"></div><div class="sub" id="ceenghd" style="margin:10px 0 4px"></div><div class="scroll" id="ceeng"></div><div id="cenotes"></div><div class="sub" id="ceknowhd" style="margin:12px 0 4px"></div><div class="scroll" id="ceknow"></div><div id="cetools"></div><div class="sub" id="ceideash" style="margin:10px 0 4px"></div><div id="ceideas"></div></div>
   <div class="box t-stock"><h2>최근 거래 (최대 30건)</h2><div class="scroll" id="trades"></div></div>
@@ -852,6 +852,30 @@ function render(){
     $("aisel").querySelectorAll("button").forEach(bt => bt.addEventListener("click", () => { window.AISEL = +bt.dataset.i; render(); }));
     $("aihold").innerHTML = (sel.positions && sel.positions.length) ? table(["보유 종목", "수량", "매입가", "현재가", "손익"], sel.positions.map(p =>
       `<tr><td>${esc(p.name)}</td><td class="r">${num(p.qty)}</td><td class="r">${num(p.avg)}</td><td class="r">${num(p.price)}</td><td class="r ${p.pct >= 0 ? "up" : "down"}">${p.pct >= 0 ? "+" : ""}${p.pct}%</td></tr>`)) : `<div class="empty">${esc(sel.model)}이(가) 지금 보유한 종목이 없어요.</div>`;
+    // 모델별 백테스트 (본 전략과 같은 기간, 매주 금요일 판단)
+    (function(){
+      const el = $("aibt"), AB = D.abt, st = AB && AB.models && sel.mode !== "v" && sel.mode !== "r" ? AB.models[sel.model] : null;
+      if(!AB || !AB.models || !Object.keys(AB.models).length){ el.innerHTML = '<div class="sub"><b>백테스트</b> · 아직 돌리지 않았어요. 내 PC에서 <b>.\\run_ai_backtest.bat</b> 을 실행하면 모델별로 본 전략과 같은 기간을 돌려 여기에 보여줘요.</div>'; return; }
+      if(!st || !st.curve || st.curve.length < 2){ el.innerHTML = `<div class="sub"><b>백테스트</b> · ${sel.mode === "v" || sel.mode === "r" ? "V+·R 계좌는 과거 뉴스·조건 기록이 없어서 백테스트 대상이 아니에요." : "이 모델은 아직 기록이 없어요."}</div>`; return; }
+      const m = st.m || {}, sm = st.sm || {}, fp = v => v == null ? "-" : (v >= 0 ? "+" : "") + v.toFixed(1) + "%", total = AB.total_weeks || 0, done = st.done || 0;
+      const base = st.curve[0][1] || 1, A = st.curve.map(r => (r[1] / base - 1) * 100), S = st.strategy && st.strategy.length === st.curve.length ? st.strategy.map(r => (r[1] / (st.strategy[0][1] || 1) - 1) * 100) : null;
+      const W = Math.min(el.clientWidth || 600, 900), H = 190, L = 50, R = 10, T = 10, B = 22, vals = A.concat(S || []);
+      let y0 = Math.min(...vals, 0), y1 = Math.max(...vals, 0); if(y0 === y1){ y0 -= 1; y1 += 1; }
+      const n = A.length, X = i => L + (W - L - R) * i / (n - 1), Y = v => H - B - (H - B - T) * (v - y0) / (y1 - y0), P = arr => arr.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ");
+      let g = ticks(y0, y1, 4).map(v => `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(0)}%</text>`).join("");
+      g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--sub)" stroke-dasharray="4 4"/>`;
+      if(S) g += `<polyline fill="none" stroke-width="2" style="stroke:var(--text)" points="${P(S)}"/>`;
+      g += `<polyline fill="none" stroke-width="2" stroke="${COLORS[AISEL % COLORS.length]}" points="${P(A)}"/>`;
+      g += `<text class="ax" x="${L}" y="${H - 6}">${esc(st.curve[0][0].slice(2))}</text><text class="ax" x="${W - R}" y="${H - 6}" text-anchor="end">${esc(st.curve[n - 1][0].slice(2))}</text>`;
+      const pct = total ? Math.round(done * 100 / total) : 0, finished = total && done >= total;
+      el.innerHTML = `<div class="sub" style="margin-bottom:4px"><b>${esc(sel.label)} 백테스트</b> · ${esc(st.curve[0][0])} ~ ${esc(st.curve[n - 1][0])} (본 전략 백테스트와 같은 기간) · 매주 금요일 종가까지의 데이터로 판단 → 다음 거래일 시가 체결 · 같은 원금·수수료·세금·슬리피지${finished ? "" : ` · <b>진행 ${done}/${total}주 (${pct}%)</b>`}</div>`
+        + `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg><div class="sub"><span style="color:${COLORS[AISEL % COLORS.length]}">━</span> ${esc(sel.label)} &nbsp; <span style="color:var(--text)">━</span> 본 전략(같은 기간)</div>`
+        + '<div class="scroll">' + table(["", "총 수익률", "연 환산", "최대 낙폭(주간)", "최종 평가금액"], [
+            `<tr><td style="text-align:left">${esc(sel.label)}</td><td class="r ${m.total >= 0 ? "up" : "down"}">${fp(m.total)}</td><td class="r">${fp(m.cagr)}</td><td class="r">${fp(m.mdd)}</td><td class="r">${num(m.final)}</td></tr>`,
+            sm && sm.total != null ? `<tr><td style="text-align:left">본 전략</td><td class="r ${sm.total >= 0 ? "up" : "down"}">${fp(sm.total)}</td><td class="r">${fp(sm.cagr)}</td><td class="r">${fp(sm.mdd)}</td><td class="r">${num(sm.final)}</td></tr>` : ""]) + "</div>"
+        + `<div class="sub" style="margin-top:4px">거래 ${st.n_trades}번 · 이익 매도 ${st.wins}번${st.n_fail ? ` · 모델이 답하지 않은 주 ${st.n_fail}번(그 주는 주문 없음)` : ""}${st.mixed ? " · 도중에 모델이 새로 바뀌어서 앞뒤 구간의 판단자가 달라요" : ""} · 마지막 갱신 ${esc(AB.updated || "")}</div>`
+        + `<div class="sub" style="margin-top:2px;opacity:.8">참고만 하세요: 모델이 옛 시장을 학습 때 봤을 수 있고(FT 는 같은 기간 기록으로 학습했을 수도 있어요), 질문에서 과거 유사 통계·리서치는 뺐고, 주 1회 판단이라 실제 매일 판단과 달라요. 본 전략도 과거에 맞춰 고른 값이라 둘 다 미래 수익을 보장하지 않아요.</div>`;
+    })();
     $("aidec").textContent = `${sel.label}의 최근 판단 (다음 날 시가에 체결)`;
     $("aidectable").innerHTML = table(["날짜", "시장 판단", "주문과 이유"], (sel.decisions || []).slice().reverse().map(d =>
       `<tr><td>${esc(d.date)}</td><td class="r">${esc(d.note || "")}</td><td class="r">${d.orders.length ? d.orders.map(o => (o.side === "BUY" ? "매수 " : "매도 ") + esc(o.name) + " - " + esc(o.reason)).join("<br>") : "주문 없음"}</td></tr>`));
@@ -1076,7 +1100,8 @@ async function main(){
     const pl = await load("plugin_state").catch(() => null);
     const la = await load("live_apply").catch(() => null);
     const rs = await load("research").catch(() => null);
-    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs};
+    const abt = await load("ai_bt").catch(() => null);
+    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs, abt};
     render();
   }catch(e){
     $("updated").textContent = "";
