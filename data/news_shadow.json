@@ -3828,5 +3828,125 @@
   "ollama": 0,
   "summary": "주가 변동성과 관련된 다양한 소식이 섞여 있어 판단 불가",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "메타, AI 관련 호재로 주가 상승세",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "최근 주가 상승과 쇄신 소식으로 중립적",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "AI 사업 성장 기대로 주가 상승세",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "AI 기술 성장 기대로 주가 상승세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "최근 실적 부진 없이 호재 기대감으로 상승세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 사업 기대감과 상승세 있지만 소송·루머 등 부정적 요소도",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "메타, AI 관련 호재로 주가 상승세",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "최근 주가 상승과 쇄신 소식으로 중립적",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "AI 사업 성장 기대로 주가 상승세",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "메타, AI 관련 호재로 주가 상승세",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "최근 주가 상승과 쇄신 소식으로 중립적",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-02",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "AIDC 매출 기대감으로 주가 상승세",
+  "model": "codeeater:latest"
  }
 ]

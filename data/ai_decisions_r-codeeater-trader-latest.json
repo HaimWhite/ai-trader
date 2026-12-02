@@ -46,5 +46,29 @@
         "name": "알파벳"
       }
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "note": "AI 관련 종목 강세 기대하며 포트폴리오 재구성",
+    "orders": [
+      {
+        "side": "SELL",
+        "code": "META",
+        "reason": "이익 실현 및 포트폴리오 다양화",
+        "name": "메타"
+      },
+      {
+        "side": "BUY",
+        "code": "NVDA",
+        "reason": "AI 투자 호재와 과거 유사 날 수익률 기대",
+        "name": "엔비디아"
+      },
+      {
+        "side": "BUY",
+        "code": "GOOGL",
+        "reason": "AI·클라우드 성장 잠재력과 과거 유사 날 수익률 기대",
+        "name": "알파벳"
+      }
+    ]
   }
 ]
