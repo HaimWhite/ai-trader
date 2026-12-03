@@ -9,8 +9,10 @@ Ollama 모델(Ollama, M, FT)이 '매주 금요일 종가까지의 데이터만 �
 - 자동 실행: 평일 18:00 작업이 --leftover 로 돌려요. 평일 낮(08:30~17:30)에는 시작하지 않고, 다음 평일 08:30 에 멈춰요 (금요일 저녁에 시작하면 월요일 아침까지).
 - 실행: python ai_backtest.py                 (전부 이어서)
         python ai_backtest.py --v-only        (V 버전 숫자 백테스트만)
+        python ai_backtest.py --vplus         (V+M, V+FT 일감만 먼저: 새 V 부터)
         python ai_backtest.py --leftover      (남은 시간 모드)
-        python ai_backtest.py --model codeeater-ft:latest   (한 모델만)
+        python ai_backtest.py --model codeeater-ft:latest   (한 모델만, 쉼표로 여러 개: --model a,b)
+        python ai_backtest.py --free-only     (V+ 는 빼고 일반 모델만)
         python ai_backtest.py --hours 3       (3시간만 하고 멈춤, 다음에 이어서)
         python ai_backtest.py --status        (진행 상황)
         python ai_backtest.py --reset qwen3:8b   (그 모델 결과를 지우고 처음부터)"""
@@ -348,7 +350,12 @@ def make_jobs(models, only=None):
             vjobs.append({"key": f"v:{p[0]}-{p[1]}|{m}", "model": m, "genome": {"short": p[0], "long": p[1]}, "vs": sorted(pairs[p]), "vnum": max(pairs[p]),
                           "label": f"V+ {p[0]}/{p[1]}일선 · {m} (V{','.join(str(x) for x in sorted(pairs[p]))})"})
     jobs = vjobs[:len(getattr(config, "AI_V_MODELS", []))] + free + vjobs[len(getattr(config, "AI_V_MODELS", [])):]
-    return [j for j in jobs if not only or j["model"] == only]
+    if "--vplus" in sys.argv:   # V+ 일감만 (새 V 먼저)
+        jobs = vjobs
+    elif "--free-only" in sys.argv or not getattr(config, "AI_BT_VPLUS", True):   # V+ 는 빼고 일반 모델만
+        jobs = free
+    names = [x.strip() for x in only.split(",")] if only else []
+    return [j for j in jobs if not names or j["model"] in names]
 
 
 def leftover_deadline(now=None):

@@ -3,3 +3,19 @@
  7 files changed, 9 insertions(+), 9 deletions(-)
 To https://github.com/HaimWhite/ai-trader.git
    8f2f78c..d00e145  main -> main
+===== 2026-12-03 18:00:00.82 (ai backtest, leftover time) ===== 
+다른 AI 백테스트가 돌고 있어요 (5분 안에 저장 기록이 있어요). 그 창이 끝난 뒤에 다시 실행하세요.
+[main 56db383] ai backtest
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+To https://github.com/HaimWhite/ai-trader.git
+   bfa602f..56db383  main -> main
+===== 2026-12-03 22:28:24.16 ===== 
+[main 42de230] ai backtest
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+To https://github.com/HaimWhite/ai-trader.git
+   82c602c..42de230  main -> main
+===== 2026-12-03 22:44:47.85 ===== 
+[main 729ba32] ai backtest
+ 33 files changed, 253 insertions(+), 247 deletions(-)
+To https://github.com/HaimWhite/ai-trader.git
+   42de230..729ba32  main -> main
