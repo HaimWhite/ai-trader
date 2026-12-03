@@ -70,5 +70,29 @@
         "name": "알파벳"
       }
     ]
+  },
+  {
+    "date": "2026-12-03",
+    "note": "AI 관련 종목에 집중하며, 손익 관리를 통한 포트폴리오 균형 유지",
+    "orders": [
+      {
+        "side": "SELL",
+        "code": "META",
+        "reason": "이익 실현 및 리스크 관리",
+        "name": "메타"
+      },
+      {
+        "side": "BUY",
+        "code": "NVDA",
+        "reason": "AI 호재와 과거 유사 날 상승 가능성",
+        "name": "엔비디아"
+      },
+      {
+        "side": "BUY",
+        "code": "GOOGL",
+        "reason": "AI 성장 잠재력과 과거 유사 날 상승 가능성",
+        "name": "알파벳"
+      }
+    ]
   }
 ]
