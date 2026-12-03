@@ -140,6 +140,11 @@ def _log_shadow(code, name, headlines, kw, r, model=None):
     config.DATA_DIR.mkdir(exist_ok=True)
     with open(f, "w", encoding="utf-8") as fh:
         json.dump(log[-3000:], fh, ensure_ascii=False, indent=1)
+    try:
+        import news_archive
+        news_archive.save(code, name, headlines, f"AI 모델 {model}", f"점수 {r['score']:+d} · {r['summary']}", [f"(비교용 키워드 판단: {kw['score']:+d} · {kw['summary']})"], {"score": r["score"], "summary": r["summary"], "model": model, "kw": kw["score"]})
+    except Exception:
+        pass
 
 
 STRONG_BAD = ["횡령", "배임", "거래정지", "상장폐지", "압수수색", "분식회계", "어닝쇼크", "실적 쇼크", "부도", "회생절차"]
@@ -206,11 +211,21 @@ def get_news(code, name):
             else:
                 result = _parse(_call_claude(name, heads)) if _use_claude() else kw
                 try:
+                    import news_archive
+                    news_archive.save(code, name, heads, "본 전략 뉴스 판단 (" + ("Claude" if _use_claude() else "키워드") + ")", f"점수 {result['score']:+d} · {result['summary']}", None, {"score": result["score"], "summary": result["summary"]})
+                except Exception:
+                    pass
+                try:
                     shadow_ollama(code, name, heads, kw)
                 except Exception as e:
                     print("Ollama 기록 실패(무시):", str(e)[:60])
         else:
             result = {"score": 0, "summary": "최근 3일간 관련 뉴스가 없습니다."}
+            try:
+                import news_archive
+                news_archive.save(code, name, [], "본 전략 뉴스 판단", "점수 +0 · 관련 뉴스 없음", None, {"score": 0, "summary": ""})
+            except Exception:
+                pass
         result["ok"] = True
     except Exception as e:
         print(f"[{name}] 뉴스 분석 실패(중립 처리): {e}")

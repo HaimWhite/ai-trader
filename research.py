@@ -117,6 +117,13 @@ def prepare(codes, day=None):
         entry.update({"name": name, "heads": [h[:90] for h in heads[:config.RESEARCH_MAX_ITEMS]]})
         today[code] = entry
         made += 1
+        try:
+            import news_archive
+            news_archive.save(code, name, heads, "R 리서치 요약 (" + {"ollama": "Ollama", "keyword": "키워드 대체"}.get(entry.get("source"), str(entry.get("source"))) + ")",
+                              f"{entry['stance']} · {entry['summary']}", ([f"주의: {entry['risk']}"] if entry.get("risk") else []),
+                              {"stance": entry["stance"], "summary": entry["summary"], "risk": entry.get("risk", ""), "source": entry.get("source")})
+        except Exception:
+            pass
     keep = sorted(st["days"])[-KEEP_DAYS:]
     st["days"] = {d: st["days"][d] for d in keep}
     _save(STATE, st)

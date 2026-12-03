@@ -18,6 +18,7 @@ TASKS = [
     ("AITraderUpdate", "run_daily_update.bat", WEEKDAYS, "09:00", True, True, "평일 09:00 전체 점검 (데이터 갱신 + 백테스트 + 대시보드 올리기, 매매 없음)"),
     ("AITraderAdvisor", "run_advisor.bat", ("Friday",), "16:30", False, True, "금요일 16:30 설정 점검"),
     ("AITraderWeekly", "run_weekly.bat", ("Friday",), "17:00", False, True, "금요일 17:00 주간 리포트"),
+    ("AITraderAIBacktest", "run_ai_backtest_auto.bat", WEEKDAYS, "18:00", True, True, "평일 18:00 AI 모델별 백테스트 (남은 시간에만: 다음 평일 08:30 에 멈추고 이어서 함)"),
     ("AITraderMonthly", "run_monthly.bat", WEEKDAYS, "17:10", False, True, "평일 17:10 월간 리포트 (그 달 마지막 평일에만 발송)"),
 ]
 

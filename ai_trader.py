@@ -193,6 +193,11 @@ def v_genome():
         return None
 
 
+def v_rule(v, genome):
+    """V+모델 계좌(과 AI 백테스트)가 질문에 덧붙이는 규칙"""
+    return f"\n추가 규칙: 코드이터 V{v}의 조건({genome['short']}일선 > {genome['long']}일선, 상승 추세)을 통과한 종목만 종목표에 있습니다. 표에 없는 종목은 살 수 없어요. 그중에서 더 좋은 종목을 고르거나, 마음에 들지 않으면 사지 않아도 됩니다."
+
+
 def v_bullish(frames, genome):
     """V 의 단기선 > 장기선(상승 추세) 인 종목 코드들. (V 의 다른 매수 조건은 쓰지 않아요: 이동평균 조건만)"""
     out = set()
@@ -230,7 +235,7 @@ def run_one(model, first, frames, feat, prices, past, day, mode="free"):
         vset = v_bullish(frames, vg[1])
         held = set(broker.account["positions"])
         feat = {c: f for c, f in feat.items() if c in vset or c in held}
-        system = SYSTEM + f"\n추가 규칙: 코드이터 V{vg[0]}의 조건({vg[1]['short']}일선 > {vg[1]['long']}일선, 상승 추세)을 통과한 종목만 종목표에 있습니다. 표에 없는 종목은 살 수 없어요. 그중에서 더 좋은 종목을 고르거나, 마음에 들지 않으면 사지 않아도 됩니다."
+        system = SYSTEM + v_rule(vg[0], vg[1])
     rsch = None
     if mode == "r":   # R+모델: 리서치 요약(research.py)을 질문에 붙여요. 요약이 없으면 그냥 기본 판단과 같아져요.
         import research

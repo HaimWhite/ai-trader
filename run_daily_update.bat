@@ -8,6 +8,7 @@ if errorlevel 1 (
 )
 python main.py >> update_log.txt 2>&1
 python backtest.py >> update_log.txt 2>&1
+python ai_backtest.py --v-only >> update_log.txt 2>&1
 git add . >> update_log.txt 2>&1
 git commit -m "daily update" >> update_log.txt 2>&1
 git push >> update_log.txt 2>&1
