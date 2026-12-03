@@ -540,3 +540,20 @@ V1 ¹éÅ×½ºÆ®: ÃÑ 316.9% | ¿¬ 29.91% | ³«Æø -34.94%
 V2 ¹éÅ×½ºÆ®: ÃÑ 394.37% | ¿¬ 34.03% | ³«Æø -34.51%
 V3 ¹éÅ×½ºÆ®: ÃÑ 466.56% | ¿¬ 37.42% | ³«Æø -31.6%
 V4 ¹éÅ×½ºÆ®: ÃÑ 354.71% | ¿¬ 31.99% | ³«Æø -28.3%
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ai_backtest.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ai_trader.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'codeeater_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'register_tasks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'research.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'update_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'news_archive.py', LF will be replaced by CRLF the next time Git touches it
+[main a1de887] daily update
+ 33 files changed, 1085 insertions(+), 521 deletions(-)
+ create mode 100644 data/v_bt.json
+ create mode 100644 news_archive.py
+ create mode 100644 run_ai_backtest_auto.bat
+To https://github.com/HaimWhite/ai-trader.git
+   e553c7d..a1de887  main -> main
