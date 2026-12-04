@@ -6148,5 +6148,165 @@
   "ollama": 0,
   "summary": "다양한 의견과 소식으로 단기 주가 영향 불확실",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 압력과 매도세 확대 우려로 단기 부정적",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "130억 달러 전환사채 발행으로 인한 주가 하락",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "긍정적 소식이 많으나, 실적 관련 부정적 소식도 있어 중립",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "실적 발표 전 AI 성장 기대와 주가 강세로 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 압력과 매도세 확대 우려",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "전환사채 발행으로 실적 악화 우려",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "긍정적 소식도 있지만 실적 변동 없어 중립",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "실적 발표 전 호재 기대감과 변동성으로 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 압력과 매도세 확대 우려로 단기 부정적",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "130억 달러 전환사채 발행으로 인한 주가 하락",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "긍정적 소식이 많으나, 실적 관련 부정적 소식도 있어 중립",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "실적 발표 전 AI 성장 기대와 주가 강세로 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 압력과 매도세 확대 우려로 단기 부정적",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "130억 달러 전환사채 발행으로 인한 주가 하락",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "긍정적 소식이 많으나, 실적 관련 부정적 소식도 있어 중립",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-04",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "실적 발표 전 AI 성장 기대와 주가 강세로 호재",
+  "model": "codeeater:latest"
  }
 ]
