@@ -16,16 +16,14 @@ import llm
 import notify
 
 API = os.environ.get("GITHUB_API_BASE", "https://api.github.com")
-QUERIES = [
-    "stock trading strategy backtest", "momentum strategy stocks backtest", "moving average crossover strategy backtest",
-    "trend following stocks python", "rsi breakout strategy backtest", "swing trading strategy python", "turtle trading strategy",
-    "quantitative trading strategy stocks", "korean stock trading backtest", "mean reversion strategy stocks python",
-    "volatility filter trading strategy", "dual momentum strategy", "donchian channel breakout strategy", "risk management stop loss trailing stop backtest",
+QUERIES = [   # 깃허브 검색은 단어가 모두 들어간 저장소만 찾아서, 4단어 이상이면 결과가 0개가 돼요. 2~3단어로 짧게 써요.
+    "stock backtest", "momentum strategy", "moving average crossover", "trend following", "rsi breakout", "swing trading",
+    "turtle trading", "quantitative trading", "korean stock", "mean reversion", "volatility filter trading", "dual momentum",
+    "donchian breakout", "trailing stop", "stop loss backtest", "trading strategy",
 ]
 ENGINE_QUERIES = [
-    "genetic algorithm trading strategy optimization", "walk forward optimization backtest", "bayesian optimization trading strategy parameters",
-    "hyperparameter search strategy backtest python", "overfitting backtest validation out of sample", "vectorized backtest numpy fast",
-    "parameter optimization trading simulated annealing", "strategy optimizer grid search random search backtest",
+    "genetic algorithm trading", "walk forward optimization", "bayesian optimization trading", "hyperparameter search backtest",
+    "overfitting backtest", "vectorized backtest", "simulated annealing trading", "strategy optimizer",
 ]
 ENGINE_IDEA_SYSTEM = (
     "당신은 '전략 탐색 프로그램 자체'를 개선하는 연구 보조입니다. 아래 저장소 README 에서 '전략 설정을 더 잘 찾는 방법'(탐색 방식, 검증 방식, 속도 개선)으로 설명된 것만 찾아주세요. "
@@ -99,8 +97,8 @@ def _get(url, accept="application/vnd.github+json", timeout=20):
         return r.read()
 
 
-def search(query, page=1, per_page=8):
-    q = urllib.parse.quote(query + " language:python")
+def search(query, page=1, per_page=8, license=None):
+    q = urllib.parse.quote(query + " language:python" + (f" license:{license}" if license else ""))
     d = json.loads(_get(f"{API}/search/repositories?q={q}&sort=stars&order=desc&per_page={per_page}&page={page}"))
     return [{"full": x["full_name"], "stars": x.get("stargazers_count", 0), "pushed": (x.get("pushed_at") or "")[:10], "desc": (x.get("description") or "")[:120],
              "license": ((x.get("license") or {}).get("spdx_id") or "")} for x in d.get("items", [])]
@@ -180,16 +178,28 @@ FREE_LICENSES = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Un
 GOOD_PATH = ("strateg", "backtest", "optim", "indicator", "signal", "genetic", "walk", "fitness", "evolv", "search", "param")
 
 
+FREE_QUALIFIERS = ["mit", "apache-2.0", "bsd-3-clause", "bsd-2-clause", "isc"]   # 깃허브 검색에서 라이선스를 바로 걸러 주는 이름
+
+
 def pick_code_repos(query, seen, rnd, n=1, min_stars=20):
-    """자유롭게 쓸 수 있는 라이선스(MIT·Apache 등)의 파이썬 저장소만 고릅니다."""
+    """자유롭게 쓸 수 있는 라이선스(MIT·Apache 등)의 파이썬 저장소만 고릅니다.
+    검색할 때 라이선스를 깃허브에 직접 걸어서(license:mit 등) 결과가 처음부터 쓸 수 있는 저장소만 오게 해요.
+    (예전에는 인기순 위쪽을 받아서 거르는 방식이라, 인기 있는 트레이딩 코드가 대부분 GPL 이어서 0개가 계속 나왔어요)"""
     out = []
-    for page in (1, rnd.choice([2, 3])):
-        for r in search(query, page=page, per_page=10):
-            if r["license"] in FREE_LICENSES and r["full"] not in seen and r["stars"] >= min_stars:
-                out.append(r)
+    words = query.split()
+    query = " ".join(words[:3])   # 단어가 많으면 깃허브가 0개를 돌려줘서 앞의 3단어만 써요 (코드이터가 스스로 정한 긴 키워드 대비)
+    lics = FREE_QUALIFIERS[:]
+    rnd.shuffle(lics)
+    for lic in lics[:3]:
+        for page in rnd.sample([1, 2, 3], 2):
+            for r in search(query, page=page, per_page=10, license=lic):
+                if r["license"] in FREE_LICENSES and r["full"] not in seen and r["stars"] >= min_stars and all(r["full"] != o["full"] for o in out):
+                    out.append(r)
+            if out:
+                break
+            time.sleep(2)
         if out:
             break
-        time.sleep(2)
     rnd.shuffle(out)
     return out[:n]
 

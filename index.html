@@ -963,9 +963,9 @@ function render(){
   if(RS && RS.today && Object.keys(RS.today).length){
     const st = RS.stats || {n: 0, hit: 0, by: {}}, rows = Object.entries(RS.today);
     const cls = s => s === "호재" ? "up" : s === "악재" ? "down" : "";
-    $("rssum").textContent = `${RS.date} 기준 ${rows.length}종목 요약 · 채점 끝난 요약 ${st.n}건 중 ${st.hit}건 적중` + (st.n ? ` (${Math.round(st.hit * 100 / st.n)}%)` : " (5거래일이 지나야 채점돼요)") + " · R 계좌(Ollama+R, M+R, FT+R)가 이 요약을 참고해서 매매해요. 본 전략에는 쓰이지 않아요.";
-    $("rstable").innerHTML = table(["종목", "의견", "요약", "주의"], rows.map(([c, e]) =>
-      `<tr><td>${esc(e.name || c)}</td><td class="${cls(e.stance)}"><b>${esc(e.stance)}</b>${e.source === "keyword" ? ' <span class="sub">(단어 검색)</span>' : ""}</td><td class="r">${esc(e.summary || "")}</td><td class="r">${esc(e.risk || "")}</td></tr>`));
+    $("rssum").textContent = `${RS.date} 기준 ${rows.length}종목 요약(공시가 있는 종목 ${rows.filter(([c, e]) => e.facts && e.facts.length).length}개) · 채점 끝난 요약 ${st.n}건 중 ${st.hit}건 적중` + (st.n ? ` (${Math.round(st.hit * 100 / st.n)}%)` : " (5거래일이 지나야 채점돼요)") + " · R 계좌(Ollama+R, M+R, FT+R)가 이 요약을 참고해서 매매해요. 본 전략에는 쓰이지 않아요.";
+    $("rstable").innerHTML = table(["종목", "의견", "요약", "공시", "주의"], rows.map(([c, e]) =>
+      `<tr><td>${esc(e.name || c)}</td><td class="${cls(e.stance)}"><b>${esc(e.stance)}</b>${e.source === "keyword" ? ' <span class="sub">(단어 검색)</span>' : ""}</td><td class="r">${esc(e.summary || "")}</td><td class="r">${e.facts && e.facts.length ? esc(e.facts.slice(0, 3).map(f => f.replace(/^\[공시 /, "[")).join(" · ")) + (e.facts.length > 3 ? ` 외 ${e.facts.length - 3}건` : "") : "-"}</td><td class="r">${esc(e.risk || "")}</td></tr>`));
     const by = st.by || {};
     $("rshit").textContent = st.n ? "적중률 (호재는 5거래일 +1% 이상, 악재는 -1% 이하, 중립은 ±2% 안이면 맞은 것)" : "";
     $("rsdone").innerHTML = st.n ? table(["의견", "건수", "맞은 수", "5거래일 평균"], ["호재", "악재", "중립"].filter(k => by[k] && by[k].n).map(k =>
