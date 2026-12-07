@@ -76,5 +76,23 @@
         "name": "엔비디아"
       }
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "note": "NVDA 손실 확대 방지 및 TSLA 매수로 자금 재배치",
+    "orders": [
+      {
+        "side": "SELL",
+        "code": "NVDA",
+        "reason": "손실 확대 방지 및 자금 재투자",
+        "name": "엔비디아"
+      },
+      {
+        "side": "BUY",
+        "code": "TSLA",
+        "reason": "과거 유사 날 기준 상승 가능성",
+        "name": "테슬라"
+      }
+    ]
   }
 ]

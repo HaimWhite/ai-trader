@@ -112,5 +112,29 @@
         "name": "알파벳"
       }
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "note": "AI 관련 호재와 과거 데이터 기반으로 NVDA, GOOGL 매수 및 META 손절",
+    "orders": [
+      {
+        "side": "SELL",
+        "code": "META",
+        "reason": "손실 확대 방지 및 매입가 대비 -2.2% 하락세",
+        "name": "메타"
+      },
+      {
+        "side": "BUY",
+        "code": "NVDA",
+        "reason": "과거 유사 날 60일 후 +10.9% 상승 기대",
+        "name": "엔비디아"
+      },
+      {
+        "side": "BUY",
+        "code": "GOOGL",
+        "reason": "AI 호재와 과거 유사 날 60일 후 +5.7% 상승 기대",
+        "name": "알파벳"
+      }
+    ]
   }
 ]

@@ -7388,5 +7388,125 @@
   "ollama": -1,
   "summary": "주가 하락 및 시장 변동성 확대 등 악재 영향",
   "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "오픈AI 매출 우려로 단기 약세 악재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 7,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "KT&G 관련 호/악재 소식 없음",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "부자 증가 관련 뉴스로 단기 주가 영향 미미",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "최근 주가 하락과 변동성 확대로 단기 약세 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "오픈AI 매출 미달 우려로 실적 악재로 주가 하락 압력",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 7,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "KT&G 관련 뉴스 중 호재와 악재 모두 없어 중립",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "부자 증가 관련 뉴스로 단기 주가 영향 미약",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 및 시장 변동성 확대 등 악재 영향",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "오픈AI 매출 미달 우려로 실적 악재로 주가 하락 압력",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 7,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "KT&G 관련 뉴스는 호재와 악재가 균형을 이뤄 중립적",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "부자 증가 관련 뉴스로 단기 주가 영향 미약",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-07",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 및 시장 변동성 확대 등 약세 요인",
+  "model": "codeeater:latest"
  }
 ]
