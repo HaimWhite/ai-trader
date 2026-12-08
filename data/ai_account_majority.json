@@ -6,13 +6,19 @@
       "side": "BUY",
       "reason": "합의 +0.57 (본 전략, Ollama(기본), codeeater-latest, master, R+qwen3-8b, V+codeeater-ft",
       "date": "2026-12-08",
-      "created": "2026-12-08 22:25"
+      "created": "2026-12-09 06:14"
     },
     "086280": {
       "side": "BUY",
       "reason": "합의 +0.50 (본 전략, master, R+codeeater-ft-latest, V+codeeater-trader-latest, V4 추세,",
       "date": "2026-12-08",
       "created": "2026-12-08 22:25"
+    },
+    "AAPL": {
+      "side": "BUY",
+      "reason": "합의 +0.43 (본 전략, Ollama(기본), codeeater-ft-latest, codeeater-trader-latest, R+code",
+      "date": "2026-12-08",
+      "created": "2026-12-09 06:14"
     }
   }
 }

@@ -159,13 +159,16 @@ HELP = ("제가 답할 수 있는 건 이래요. '마스터'로 시작해서 보
 
 
 # ---------------- 관리자 탭 자료 · 대화 기록 ----------------
-def log_chat(who, text, keep=40):
-    """대화·알림·보고를 master.json 에 남겨요 (대시보드 관리자 탭에서 읽어요)."""
+CHAT_LOG = config.DATA_DIR / "master_chat.json"   # 지난 대화 전체 기록 (최대 500개, 대시보드 대화창이 읽어요)
+
+
+def log_chat(who, text, keep=40, t=None):
+    """대화·알림·보고를 남겨요. master.json 에는 최근 것만, master_chat.json 에는 지난 기록 전체를 쌓아요."""
+    row = {"t": t or datetime.now().strftime("%Y-%m-%d %H:%M"), "who": who, "text": str(text)[:1500]}
     d = _read_json(OUT, {})
-    chat = d.get("chat") or []
-    chat.append({"t": datetime.now().strftime("%Y-%m-%d %H:%M"), "who": who, "text": str(text)[:1500]})
-    d["chat"] = chat[-keep:]
+    d["chat"] = ((d.get("chat") or []) + [row])[-keep:]
     _write_json(OUT, d)
+    _write_json(CHAT_LOG, ((_read_json(CHAT_LOG, []) or []) + [row])[-500:])
 
 
 def snapshot():
@@ -202,7 +205,7 @@ def publish(force=False):
     _last_pub[0] = time.time()
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     try:
-        for cmd in (["git", "add", "data/master.json"], ["git", "commit", "-m", "master chat", "--", "data/master.json"], ["git", "push"]):
+        for cmd in (["git", "add", "data/master.json", "data/master_chat.json"], ["git", "commit", "-m", "master chat", "--", "data/master.json", "data/master_chat.json"], ["git", "push"]):
             subprocess.run(cmd, cwd=str(config.BASE_DIR), capture_output=True, timeout=60, creationflags=flags)
         return True
     except Exception as e:
@@ -293,9 +296,9 @@ def _outbox(st):
     return st.setdefault("outbox", {"chat": []})
 
 
-def add_outbox(st, who, text, **kw):
+def add_outbox(st, who, text, t=None, **kw):
     ob = _outbox(st)
-    ob["chat"] = (ob.get("chat", []) + [{"t": datetime.now().strftime("%Y-%m-%d %H:%M"), "who": who, "text": str(text)[:1500], **kw}])[-60:]
+    ob["chat"] = (ob.get("chat", []) + [{"t": t or datetime.now().strftime("%Y-%m-%d %H:%M"), "who": who, "text": str(text)[:1500], **kw}])[-150:]
     st["dirty"] = True
 
 
@@ -312,7 +315,8 @@ def relay_once(st):
             if not text:
                 continue
             ob = _outbox(st)
-            add_outbox(st, "하임님", text, id=m["id"])
+            qt = str(m.get("t") or datetime.now().strftime("%Y-%m-%d %H:%M"))[:16]
+            add_outbox(st, "하임님", text, t=qt, id=m["id"])
             ob["busy"] = m["id"]
             ob["alive"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             try:
@@ -323,10 +327,11 @@ def relay_once(st):
                 reply = answer(text)
             except Exception as e:
                 reply = "대답을 만들다 오류가 났어요: " + str(e)[:80]
-            add_outbox(st, "마스터", reply, re=m["id"])
+            rt = datetime.now().strftime("%Y-%m-%d %H:%M")
+            add_outbox(st, "마스터", reply, t=rt, re=m["id"])
             ob["busy"] = ""
-            log_chat("하임님", text)
-            log_chat("마스터", reply)
+            log_chat("하임님", text, t=qt)
+            log_chat("마스터", reply, t=rt)
             n += 1
         st["done"] = done[-300:]
     if n or st.get("dirty") or now - st.get("last_push", 0) >= HEARTBEAT_SEC:

@@ -30,8 +30,6 @@
       "peak": 488441
     }
   },
-  "blocked": [
-    "MSFT"
-  ],
+  "blocked": [],
   "pending": {}
 }

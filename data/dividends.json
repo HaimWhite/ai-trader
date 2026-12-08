@@ -145,21 +145,21 @@
  },
  "NVDA": {
   "ok": true,
-  "yield_pct": 0.58,
+  "yield_pct": 0.59,
   "annual": 0.76,
   "last_date": "2026-12-02",
   "currency": "USD"
  },
  "AAPL": {
   "ok": true,
-  "yield_pct": 0.31,
+  "yield_pct": 0.3,
   "annual": 1.07,
   "last_date": "2026-11-12",
   "currency": "USD"
  },
  "MSFT": {
   "ok": true,
-  "yield_pct": 0.81,
+  "yield_pct": 0.78,
   "annual": 3.71,
   "last_date": "2026-11-19",
   "currency": "USD"
@@ -172,9 +172,9 @@
  },
  "GOOGL": {
   "ok": true,
-  "yield_pct": 0.3,
-  "annual": 0.86,
-  "last_date": "2026-09-04",
+  "yield_pct": 0.31,
+  "annual": 0.87,
+  "last_date": "2026-12-07",
   "currency": "USD"
  },
  "META": {
@@ -192,7 +192,7 @@
  },
  "AVGO": {
   "ok": true,
-  "yield_pct": 0.84,
+  "yield_pct": 0.83,
   "annual": 2.6,
   "last_date": "2026-09-21",
   "currency": "USD"
@@ -203,5 +203,5 @@
   "annual": 0,
   "last_date": null
  },
- "_updated": "2026-12-08"
+ "_updated": "2026-12-09"
 }

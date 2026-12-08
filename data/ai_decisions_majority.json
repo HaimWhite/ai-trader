@@ -11,9 +11,9 @@
       },
       {
         "side": "BUY",
-        "code": "086280",
-        "reason": "합의 +0.50 (본 전략, master, R+codeeater-ft-latest, V+codeeater-trader-latest, V4 추세,",
-        "name": "현대글로비스"
+        "code": "AAPL",
+        "reason": "합의 +0.43 (본 전략, Ollama(기본), codeeater-ft-latest, codeeater-trader-latest, R+code",
+        "name": "애플"
       }
     ]
   }

@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-08 22:25:59",
+  "generated_at": "2026-12-09 06:23:46",
   "period": [
     "2016-06-17",
     "2026-12-08"
   ],
   "strategy": {
-    "final": 156288855,
-    "total_return": 697.1,
-    "cagr": 21.92,
+    "final": 156233871,
+    "total_return": 696.82,
+    "cagr": 21.91,
     "mdd": -34.32
   },
   "benchmark": {
-    "final": 303552501,
-    "total_return": 1417.76,
+    "final": 303724016,
+    "total_return": 1418.62,
     "cagr": 29.65,
     "mdd": -44.06
   },
@@ -90,10 +90,10 @@
     },
     {
       "year": 2026,
-      "strategy": 6.6,
+      "strategy": 6.5,
       "benchmark": -21.8,
       "kospi": 26.4,
-      "nasdaq": 2.5
+      "nasdaq": 3.4
     }
   ],
   "trades": [
@@ -1472,14 +1472,14 @@
     {
       "date": "2026-12-08",
       "name": "테슬라",
-      "pnl": -4192293,
-      "pct": -13.23,
+      "pnl": -4736104,
+      "pct": -14.95,
       "why": "손절"
     }
   ],
   "trade_count": 197,
   "win_rate": 35.5,
-  "avg_trade_pct": 8.85,
+  "avg_trade_pct": 8.84,
   "by_symbol": {
     "삼성전자": {
       "trades": 6,
@@ -1619,7 +1619,7 @@
     "테슬라": {
       "trades": 7,
       "win_rate": 28.6,
-      "pnl": -6753952
+      "pnl": -7297763
     },
     "브로드컴": {
       "trades": 7,
@@ -20640,10 +20640,10 @@
     },
     {
       "date": "2026-12-08",
-      "strategy": 156288855,
-      "benchmark": 303552501,
+      "strategy": 156233871,
+      "benchmark": 303724016,
       "kospi": 54555237,
-      "nasdaq": 99268134
+      "nasdaq": 100101686
     }
   ]
 }

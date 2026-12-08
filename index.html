@@ -32,6 +32,7 @@ body:not([data-tab="admin"]) .t-admin{display:none!important}
 .chat{max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
 .msg{margin:6px 0;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word;background:var(--bg)}
 .msg.me{background:var(--text);color:var(--bg);margin-left:24px}
+.mwide{width:100%;box-sizing:border-box;padding:12px 14px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:15px}.mfull{width:100%;margin-top:8px;padding:12px;font-size:14px}.cin select{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:14px}
 .cin{display:flex;gap:8px;margin-top:8px}.cin input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:14px}.cin button{border:1px solid var(--line);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}.cin button:disabled{opacity:.5}
 .msg .w{font-size:11px;color:var(--sub);margin-bottom:2px}.msg.me .w{color:var(--bg);opacity:.7}
 .mbar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;min-width:2px}
@@ -1131,7 +1132,8 @@ async function main(){
     const vbt = await load("v_bt").catch(() => null);
     const majority = await load("majority").catch(() => null);
     const adm = await load("master").catch(() => null);
-    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs, abt, vbt, majority, adm};
+    const mchat = await load("master_chat").catch(() => null);
+    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs, abt, vbt, majority, adm, mchat};
     render();
   }catch(e){
     $("updated").textContent = "";
@@ -1252,12 +1254,12 @@ function renderAdmin(){
   h += '<div class="sub" style="margin-top:8px">이 탭은 상태를 보는 곳이에요 (읽기 전용). 켜고 끄는 건 PC 에서 하세요.</div>';
   const b2 = $("abox2"); if(b2) b2.innerHTML = h;
 }
-{ const _r3 = render; render = function(){ try{ _r3(); } finally { try{ renderAdmin(); }catch(e){ const b = $("abox"); if(b) b.innerHTML = '<div class="err">관리자 탭 표시 오류: ' + esc(e.message) + "</div>"; } } }; }
+{ const _r3 = render; render = function(){ try{ _r3(); } finally { try{ renderAdmin(); mDraw(); }catch(e){ const b = $("abox"); if(b) b.innerHTML = '<div class="err">관리자 탭 표시 오류: ' + esc(e.message) + "</div>"; } } }; }
 
 /* ---------- 마스터 대화창: 깃허브 가지로 주고받아요 (질문은 chat-in 가지, 답은 chat 가지) ---------- */
 const MREPO = "HaimWhite/ai-trader";
 const MAPI = () => { try{ return localStorage.getItem("mapi") || "https://api.github.com"; }catch(e){ return "https://api.github.com"; } };
-let MTOK = ""; try{ MTOK = localStorage.getItem("mtoken") || ""; }catch(e){}
+let MTOK = "";
 let MCHAT = {chat: [], alive: "", busy: ""}, MPEND = [], MERR = "", MSENDING = false;
 const b64 = s => btoa(unescape(encodeURIComponent(s)));
 const unb64 = s => decodeURIComponent(escape(atob(String(s).replace(/\s/g, ""))));
@@ -1300,38 +1302,97 @@ async function mPoll(){
   }catch(e){ MERR = "대화를 읽지 못했어요 (네트워크)"; }
   mDraw();
 }
+function mHist(){
+  let c = []; try{ c = JSON.parse(localStorage.getItem("mhist") || "[]"); }catch(e){}
+  return Array.isArray(c) ? c : [];
+}
+function mMerge(lists){
+  const seen = new Set(), out = [];
+  lists.flat().forEach(c => {
+    if(!c || !c.text) return;
+    const k1 = c.who + "|" + c.t + "|" + String(c.text).slice(0, 40), k2 = c.id ? "i" + c.id + c.who : null;
+    if(seen.has(k1) || (k2 && seen.has(k2))) return;
+    seen.add(k1); if(k2) seen.add(k2);
+    out.push(c);
+  });
+  return out.sort((a, b) => String(a.t).localeCompare(String(b.t)));
+}
 function mDraw(){
   const box = $("mmsgs"), st = $("mstat");
   if(!box) return;
-  const chat = MCHAT.chat || [], ids = new Set(chat.map(c => c.id).filter(Boolean));
+  const remote = MCHAT.chat || [], ids = new Set(remote.map(c => c.id).filter(Boolean));
   MPEND = MPEND.filter(p => !ids.has(p.id) && Date.now() - p.ts < 20 * 60e3);
-  const list = chat.concat(MPEND.map(p => ({who: "하임님", t: p.t, text: p.text})));
+  const pend = MPEND.map(p => ({who: "하임님", t: p.t, text: p.text, id: p.id}));
+  const all = mMerge([mHist(), (D.mchat || []), ((D.adm && D.adm.chat) || []), remote, pend]);
+  try{ localStorage.setItem("mhist", JSON.stringify(all.slice(-200))); }catch(e){}
   const near = box.scrollTop + box.clientHeight >= box.scrollHeight - 40;
-  let html = list.map(c => `<div class="msg ${c.who === "하임님" ? "me" : ""}"><div class="w">${esc(c.who)} · ${esc(c.t)}</div>${esc(c.text)}</div>`).join("");
-  if(!list.length) html = '<div class="empty">아직 대화가 없어요. 아래에 "오늘 결과 어때?" 처럼 물어보세요.</div>';
+  let html = "", day = "";
+  all.slice(-300).forEach(c => {
+    const d = String(c.t).slice(0, 10);
+    if(d !== day){ day = d; html += `<div class="sub" style="text-align:center;margin:8px 0 2px">${esc(d)}</div>`; }
+    html += `<div class="msg ${c.who === "하임님" ? "me" : ""}"><div class="w">${esc(c.who)} · ${esc(String(c.t).slice(11))}</div>${esc(c.text)}</div>`;
+  });
+  if(!all.length) html = '<div class="empty">아직 대화가 없어요. 아래에 "오늘 결과 어때?" 처럼 물어보세요.</div>';
   if(MCHAT.busy) html += '<div class="msg"><div class="w">마스터</div>생각하는 중이에요...</div>';
   else if(MPEND.length) html += '<div class="msg"><div class="w">마스터</div>질문을 보냈어요. 마스터가 확인하면 답이 나와요 (보통 1분 안).</div>';
   box.innerHTML = html;
   if(near || MPEND.length) box.scrollTop = box.scrollHeight;
   const age = MCHAT.alive ? (Date.now() - Date.parse(String(MCHAT.alive).replace(" ", "T"))) / 6e4 : null;
-  st.textContent = MERR || (age == null ? "마스터 상태를 아직 못 받았어요." : age < 12 ? "마스터 작동 중 (" + Math.max(0, Math.round(age)) + "분 전 확인)" : "마스터가 응답하지 않아요 (PC 가 꺼졌거나 마스터 작업이 멈췄어요). 질문은 남겨 두면 켜질 때 답해요.");
+  st.textContent = MERR || (age == null ? "마스터 상태를 아직 못 받았어요. (지난 대화 " + all.length + "개)" : age < 12 ? "마스터 작동 중 (" + Math.max(0, Math.round(age)) + "분 전 확인) · 지난 대화 " + all.length + "개" : "마스터가 응답하지 않아요 (PC 가 켜졌는지, 마스터 작업이 돌고 있는지 확인해 주세요). 질문은 남겨 두면 켜질 때 답해요.");
   st.style.color = MERR || (age != null && age >= 12) ? "var(--up)" : "var(--sub)";
+}
+function mTokStore(){
+  try{
+    const o = JSON.parse(localStorage.getItem("mtokens") || "{}"), leg = localStorage.getItem("mtoken");
+    if(leg && !Object.keys(o).length){ o["기본"] = leg; localStorage.setItem("mtokens", JSON.stringify(o)); localStorage.setItem("mtoksel", "기본"); }
+    return o;
+  }catch(e){ return {}; }
+}
+function mTokPick(){
+  const o = mTokStore();
+  let sel = ""; try{ sel = localStorage.getItem("mtoksel") || ""; }catch(e){}
+  if(!o[sel]) sel = Object.keys(o)[0] || "";
+  MTOK = sel ? o[sel] : "";
+  return [o, sel];
 }
 function mTokenUI(){
   const t = $("mtok");
   if(!t) return;
-  if(MTOK){
-    t.innerHTML = '<button class="tb" id="mclear" style="margin-top:6px">이 기기에서 토큰 지우기</button>';
-    $("mclear").onclick = () => { MTOK = ""; try{ localStorage.removeItem("mtoken"); }catch(e){} mInit(); };
-    return;
-  }
-  t.innerHTML = '<div class="sub" style="margin:8px 0 4px">질문을 보내려면 깃허브 토큰이 한 번 필요해요 (읽기만 할 때는 필요 없어요).</div><div class="cin"><input id="mtokin" type="password" placeholder="토큰 붙여넣기 (github_pat_...)"><button id="mtoksave">저장</button></div>' +
+  const [o, sel] = mTokPick(), names = Object.keys(o);
+  let s = "";
+  if(names.length) s += '<div class="sub" style="margin:12px 0 4px">사용 중인 토큰 (이름으로 골라요)</div><div class="cin"><select id="mtoksel">' + names.map(n => `<option value="${esc(n)}"${n === sel ? " selected" : ""}>${esc(n)}</option>`).join("") + '</select><button id="mtokdel">삭제</button></div>';
+  else s += '<div class="sub" style="margin:12px 0 4px">질문을 보내려면 깃허브 토큰이 한 번 필요해요 (읽기만 할 때는 필요 없어요).</div>';
+  s += `<details ${names.length ? "" : "open"} style="margin-top:8px"><summary class="sub" style="cursor:pointer">${names.length ? "새 토큰 추가" : "토큰 저장하기"}</summary>` +
+    '<input id="mtokname" class="mwide" placeholder="이름 (예: 폰, 집 PC)" maxlength="20" autocomplete="off">' +
+    '<div class="cin"><input id="mtokin" class="mwide" style="margin-top:0" type="password" placeholder="토큰 붙여넣기 (github_pat_...)" autocomplete="off"><button id="mtokshow">보기</button></div>' +
+    '<button class="tb mfull" id="mtoksave">이름으로 저장</button></details>' +
     '<details style="margin-top:8px"><summary class="sub" style="cursor:pointer">토큰 만드는 방법</summary><div class="sub" style="margin-top:6px">1) GitHub 로그인 → 오른쪽 위 프로필 → Settings → 맨 아래 Developer settings<br>2) Personal access tokens → Fine-grained tokens → Generate new token<br>3) Repository access: <b>Only select repositories</b> → ai-trader 하나만 선택<br>4) Permissions → Repository permissions → <b>Contents: Read and write</b><br>5) 만료일은 90일 정도로 정하고 생성 → 나온 글자를 위 칸에 붙여넣기<br>이 기기의 브라우저에만 저장되고, 다른 곳으로 보내지 않아요. 그 토큰으로는 ai-trader 저장소만 건드릴 수 있어서, 잃어버렸다면 GitHub 에서 바로 삭제(Revoke)하세요.</div></details>';
-  $("mtoksave").onclick = () => { const v = $("mtokin").value.trim(); if(!v) return; MTOK = v; try{ localStorage.setItem("mtoken", v); }catch(e){} mInit(); mPoll(); };
+  t.innerHTML = s;
+  $("mtokshow").onclick = () => { const i = $("mtokin"); i.type = i.type === "password" ? "text" : "password"; $("mtokshow").textContent = i.type === "password" ? "보기" : "숨기기"; };
+  $("mtoksave").onclick = () => {
+    const v = $("mtokin").value.trim();
+    let nm = $("mtokname").value.trim();
+    if(v.length < 20){ MERR = "토큰이 너무 짧아요. 만든 토큰 전체를 붙여넣어 주세요."; mDraw(); return; }
+    if(!nm) nm = "토큰" + (names.length + 1);
+    const all = mTokStore(); all[nm] = v;
+    try{ localStorage.setItem("mtokens", JSON.stringify(all)); localStorage.setItem("mtoksel", nm); }catch(e){}
+    MERR = ""; mTokenUI(); mDraw(); mPoll();
+  };
+  if(names.length){
+    $("mtoksel").onchange = e => { try{ localStorage.setItem("mtoksel", e.target.value); }catch(x){} mTokPick(); MERR = ""; mDraw(); mPoll(); };
+    $("mtokdel").onclick = () => {
+      const all = mTokStore(), cur = $("mtoksel").value;
+      if(!confirm("'" + cur + "' 토큰을 이 기기에서 지울까요? (깃허브의 토큰 자체는 그대로예요)")) return;
+      delete all[cur];
+      try{ localStorage.setItem("mtokens", JSON.stringify(all)); localStorage.removeItem("mtoken"); localStorage.removeItem("mtoksel"); }catch(e){}
+      mTokPick(); mTokenUI(); mDraw();
+    };
+  }
 }
 function mInit(){
   const c = $("achat");
   if(!c) return;
+  mTokPick();
   c.innerHTML = '<h2>마스터와의 대화</h2><div class="sub" id="mstat">불러오는 중...</div><div class="chat" id="mmsgs" style="margin-top:6px"></div>' +
     '<div class="cin"><input id="minput" placeholder="예) 오늘 결과 어때? / 문제 있어? / 예상 알려줘 / 뭐 살까?" maxlength="300"><button id="msend">보내기</button></div><div id="mtok"></div>' +
     '<div class="sub" style="margin-top:6px">답은 PC 의 마스터가 만들어서 올려요 (PC 가 켜져 있어야 해요). 저장된 숫자를 그대로 알려 주고, 가상 계좌 기준이에요.</div>';
@@ -1354,6 +1415,7 @@ function mInit(){
   mTokenUI(); mDraw(); mPoll();
 }
 mInit();
+setTimeout(mPoll, 400);
 setInterval(mPoll, 5000);
 document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setTimeout(mPoll, 80)));
 
