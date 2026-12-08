@@ -32,6 +32,7 @@ body:not([data-tab="admin"]) .t-admin{display:none!important}
 .chat{max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
 .msg{margin:6px 0;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word;background:var(--bg)}
 .msg.me{background:var(--text);color:var(--bg);margin-left:24px}
+.cin{display:flex;gap:8px;margin-top:8px}.cin input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:14px}.cin button{border:1px solid var(--line);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}.cin button:disabled{opacity:.5}
 .msg .w{font-size:11px;color:var(--sub);margin-bottom:2px}.msg.me .w{color:var(--bg);opacity:.7}
 .mbar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;min-width:2px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0}
@@ -161,6 +162,8 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
   <div class="box t-ai" id="newsbox" style="display:none"><h2>뉴스 판단 비교 · 키워드 vs Ollama (그림자 기록)</h2><div class="sub" id="newssum"></div><div class="scroll" id="newstable" style="margin-top:6px"></div><div class="sub" id="newsverdict" style="margin:6px 0"></div><div class="sub" id="newsdiffh"></div><div id="newsdiff"></div></div>
   <div class="box t-ai" id="aibox" style="display:none"><h2>AI 가상 트레이더 (Ollama 모델별) vs 본 전략</h2><div class="sub" id="aisum"></div><div id="aichart" style="margin-top:8px"></div><div class="rng" id="aisel" style="position:static;margin:10px 0 0"></div><div class="scroll" id="aihold" style="margin-top:8px"></div><div id="aibt" style="margin:12px 0 4px"></div><div class="sub" id="aidec" style="margin:10px 0 4px"></div><div class="scroll tall" id="aidectable"></div></div>
   <div class="box t-admin" id="abox"><div class="empty">불러오는 중...</div></div>
+  <div class="box t-admin" id="achat"></div>
+  <div class="box t-admin" id="abox2"></div>
   <div class="box t-ai" id="mbox"><div class="empty">불러오는 중...</div></div>
   <div class="box t-ai" id="rsbox" style="display:none"><h2>리서치 R · 종목별 뉴스 요약과 적중률</h2><div class="sub" id="rssum"></div><div class="scroll tall" id="rstable" style="margin-top:8px"></div><div class="sub" id="rshit" style="margin:10px 0 4px"></div><div class="scroll" id="rsdone"></div></div>
   <div class="box t-ai" id="cebox" style="display:none"><h2>코드이터 · 깃허브를 돌아다니며 스스로 강화하는 주식 전략</h2><div class="sub" id="cesum"></div><div class="scroll" id="cetable" style="margin-top:8px"></div><div id="cechart" style="margin-top:8px"></div><div id="cefwd" style="margin-top:8px"></div><div id="cevbt" style="margin-top:10px"></div><div class="sub" id="ceenghd" style="margin:10px 0 4px"></div><div class="scroll" id="ceeng"></div><div id="cenotes"></div><div class="sub" id="ceknowhd" style="margin:12px 0 4px"></div><div class="scroll" id="ceknow"></div><div id="cetools"></div><div class="sub" id="ceideash" style="margin:10px 0 4px"></div><div id="ceideas"></div></div>
@@ -1225,9 +1228,7 @@ function renderAdmin(){
     card("확인할 문제", nprob + "건", nprob ? "아래 목록을 보세요" : "이상 없음", nprob ? "up" : "")
   ].join("") + "</div>";
   if(nprob) h += '<div class="scroll">' + table(["확인이 필요한 점"], a.problems.map(t => `<tr><td class="r" style="color:var(--text)">${esc(t)}</td></tr>`)) + "</div>";
-  h += '<h2 style="margin-top:14px">마스터와의 대화 (디스코드)</h2><div class="sub">디스코드 DM 에서 <b>마스터 ...</b> 로 말을 걸면 답하고, 그 내용이 여기에 나와요. 대시보드에서는 보기만 돼요.</div>';
-  const chat = (a && a.chat) || [];
-  h += chat.length ? '<div class="chat" id="chatbox">' + chat.map(c => `<div class="msg ${c.who === "하임님" ? "me" : ""}"><div class="w">${esc(c.who)} · ${esc(c.t)}</div>${esc(c.text)}</div>`).join("") + "</div>" : '<div class="empty">아직 대화가 없어요. 디스코드에서 "마스터 오늘 결과 어때?" 처럼 보내 보세요.</div>';
+  box.innerHTML = h; h = "";
   if(a && a.report) h += '<details style="margin-top:10px"><summary class="sub" style="cursor:pointer">지금 기준 총괄 보고 보기</summary><div class="msg" style="margin-top:6px">' + esc(a.report) + "</div></details>";
   h += '<h2 style="margin-top:14px">통합 현황 · 계좌 한눈에</h2><div class="sub">갱신 ' + esc(P.updated || "-") + "</div>";
   const accs = (P.accounts || []).slice().sort((a, b) => b.ret - a.ret);
@@ -1249,10 +1250,112 @@ function renderAdmin(){
   if((bt.models || []).length) h += '<div class="sub" style="margin-top:6px">AI 백테스트 진행: ' + bt.models.map(x => esc(x.model) + " " + x.done + "/" + (x.total || "?") + "주").join(" · ") + "</div>";
   if((P.ollama || []).length) h += '<div class="sub" style="margin-top:4px">설치된 Ollama 모델: ' + P.ollama.map(esc).join(", ") + "</div>";
   h += '<div class="sub" style="margin-top:8px">이 탭은 상태를 보는 곳이에요 (읽기 전용). 켜고 끄는 건 PC 에서 하세요.</div>';
-  box.innerHTML = h;
-  const cb = $("chatbox"); if(cb) cb.scrollTop = cb.scrollHeight;
+  const b2 = $("abox2"); if(b2) b2.innerHTML = h;
 }
 { const _r3 = render; render = function(){ try{ _r3(); } finally { try{ renderAdmin(); }catch(e){ const b = $("abox"); if(b) b.innerHTML = '<div class="err">관리자 탭 표시 오류: ' + esc(e.message) + "</div>"; } } }; }
+
+/* ---------- 마스터 대화창: 깃허브 가지로 주고받아요 (질문은 chat-in 가지, 답은 chat 가지) ---------- */
+const MREPO = "HaimWhite/ai-trader";
+const MAPI = () => { try{ return localStorage.getItem("mapi") || "https://api.github.com"; }catch(e){ return "https://api.github.com"; } };
+let MTOK = ""; try{ MTOK = localStorage.getItem("mtoken") || ""; }catch(e){}
+let MCHAT = {chat: [], alive: "", busy: ""}, MPEND = [], MERR = "", MSENDING = false;
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+const unb64 = s => decodeURIComponent(escape(atob(String(s).replace(/\s/g, ""))));
+const ghx = (path, opt) => fetch(MAPI() + path, Object.assign({}, opt, {headers: Object.assign({"Authorization": "Bearer " + MTOK, "Accept": "application/vnd.github+json"}, (opt && opt.headers) || {})}));
+async function mEnsureBranch(){
+  let r = await ghx(`/repos/${MREPO}/git/ref/heads/chat-in`);
+  if(r.ok) return;
+  if(r.status === 401 || r.status === 403) throw new Error("토큰이 맞지 않거나 권한이 없어요 (" + r.status + ")");
+  if(r.status !== 404) throw new Error("가지 확인 실패 (" + r.status + ")");
+  const repo = await (await ghx(`/repos/${MREPO}`)).json();
+  const base = await (await ghx(`/repos/${MREPO}/git/ref/heads/${repo.default_branch || "main"}`)).json();
+  r = await ghx(`/repos/${MREPO}/git/refs`, {method: "POST", body: JSON.stringify({ref: "refs/heads/chat-in", sha: base.object.sha})});
+  if(!r.ok) throw new Error("대화용 가지를 만들지 못했어요 (" + r.status + "). 토큰에 Contents 쓰기 권한이 있는지 확인하세요.");
+}
+async function mSend(text){
+  await mEnsureBranch();
+  for(let k = 0; k < 3; k++){
+    let sha, items = [];
+    const g = await ghx(`/repos/${MREPO}/contents/inbox.json?ref=chat-in`);
+    if(g.ok){ const j = await g.json(); sha = j.sha; try{ items = JSON.parse(unb64(j.content)); }catch(e){ items = []; } }
+    else if(g.status !== 404) throw new Error("질문 목록을 읽지 못했어요 (" + g.status + ")");
+    const d = new Date(), pad = n => String(n).padStart(2, "0");
+    const msg = {id: String(Date.now()) + (100 + Math.floor(Math.random() * 900)), t: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`, text};
+    items = items.concat([msg]).slice(-30);
+    const body = {message: "chat", content: b64(JSON.stringify(items)), branch: "chat-in"};
+    if(sha) body.sha = sha;
+    const p = await ghx(`/repos/${MREPO}/contents/inbox.json`, {method: "PUT", body: JSON.stringify(body)});
+    if(p.ok) return msg;
+    if(p.status !== 409 && p.status !== 422) throw new Error("보내지 못했어요 (" + p.status + ")");
+  }
+  throw new Error("보내기가 계속 겹쳐요. 잠시 뒤 다시 보내 주세요.");
+}
+async function mPoll(){
+  if(!$("mmsgs") || document.body.dataset.tab !== "admin" || document.visibilityState !== "visible") return;
+  try{
+    const r = MTOK ? await fetch(MAPI() + `/repos/${MREPO}/contents/outbox.json?ref=chat`, {headers: {"Authorization": "Bearer " + MTOK, "Accept": "application/vnd.github.raw+json"}})
+                   : await fetch(`https://raw.githubusercontent.com/${MREPO}/chat/outbox.json?t=${Date.now()}`);
+    if(r.ok){ MCHAT = await r.json(); MERR = ""; }
+    else if(r.status !== 404) MERR = "대화를 읽지 못했어요 (" + r.status + ")";
+  }catch(e){ MERR = "대화를 읽지 못했어요 (네트워크)"; }
+  mDraw();
+}
+function mDraw(){
+  const box = $("mmsgs"), st = $("mstat");
+  if(!box) return;
+  const chat = MCHAT.chat || [], ids = new Set(chat.map(c => c.id).filter(Boolean));
+  MPEND = MPEND.filter(p => !ids.has(p.id) && Date.now() - p.ts < 20 * 60e3);
+  const list = chat.concat(MPEND.map(p => ({who: "하임님", t: p.t, text: p.text})));
+  const near = box.scrollTop + box.clientHeight >= box.scrollHeight - 40;
+  let html = list.map(c => `<div class="msg ${c.who === "하임님" ? "me" : ""}"><div class="w">${esc(c.who)} · ${esc(c.t)}</div>${esc(c.text)}</div>`).join("");
+  if(!list.length) html = '<div class="empty">아직 대화가 없어요. 아래에 "오늘 결과 어때?" 처럼 물어보세요.</div>';
+  if(MCHAT.busy) html += '<div class="msg"><div class="w">마스터</div>생각하는 중이에요...</div>';
+  else if(MPEND.length) html += '<div class="msg"><div class="w">마스터</div>질문을 보냈어요. 마스터가 확인하면 답이 나와요 (보통 1분 안).</div>';
+  box.innerHTML = html;
+  if(near || MPEND.length) box.scrollTop = box.scrollHeight;
+  const age = MCHAT.alive ? (Date.now() - Date.parse(String(MCHAT.alive).replace(" ", "T"))) / 6e4 : null;
+  st.textContent = MERR || (age == null ? "마스터 상태를 아직 못 받았어요." : age < 12 ? "마스터 작동 중 (" + Math.max(0, Math.round(age)) + "분 전 확인)" : "마스터가 응답하지 않아요 (PC 가 꺼졌거나 마스터 작업이 멈췄어요). 질문은 남겨 두면 켜질 때 답해요.");
+  st.style.color = MERR || (age != null && age >= 12) ? "var(--up)" : "var(--sub)";
+}
+function mTokenUI(){
+  const t = $("mtok");
+  if(!t) return;
+  if(MTOK){
+    t.innerHTML = '<button class="tb" id="mclear" style="margin-top:6px">이 기기에서 토큰 지우기</button>';
+    $("mclear").onclick = () => { MTOK = ""; try{ localStorage.removeItem("mtoken"); }catch(e){} mInit(); };
+    return;
+  }
+  t.innerHTML = '<div class="sub" style="margin:8px 0 4px">질문을 보내려면 깃허브 토큰이 한 번 필요해요 (읽기만 할 때는 필요 없어요).</div><div class="cin"><input id="mtokin" type="password" placeholder="토큰 붙여넣기 (github_pat_...)"><button id="mtoksave">저장</button></div>' +
+    '<details style="margin-top:8px"><summary class="sub" style="cursor:pointer">토큰 만드는 방법</summary><div class="sub" style="margin-top:6px">1) GitHub 로그인 → 오른쪽 위 프로필 → Settings → 맨 아래 Developer settings<br>2) Personal access tokens → Fine-grained tokens → Generate new token<br>3) Repository access: <b>Only select repositories</b> → ai-trader 하나만 선택<br>4) Permissions → Repository permissions → <b>Contents: Read and write</b><br>5) 만료일은 90일 정도로 정하고 생성 → 나온 글자를 위 칸에 붙여넣기<br>이 기기의 브라우저에만 저장되고, 다른 곳으로 보내지 않아요. 그 토큰으로는 ai-trader 저장소만 건드릴 수 있어서, 잃어버렸다면 GitHub 에서 바로 삭제(Revoke)하세요.</div></details>';
+  $("mtoksave").onclick = () => { const v = $("mtokin").value.trim(); if(!v) return; MTOK = v; try{ localStorage.setItem("mtoken", v); }catch(e){} mInit(); mPoll(); };
+}
+function mInit(){
+  const c = $("achat");
+  if(!c) return;
+  c.innerHTML = '<h2>마스터와의 대화</h2><div class="sub" id="mstat">불러오는 중...</div><div class="chat" id="mmsgs" style="margin-top:6px"></div>' +
+    '<div class="cin"><input id="minput" placeholder="예) 오늘 결과 어때? / 문제 있어? / 예상 알려줘 / 뭐 살까?" maxlength="300"><button id="msend">보내기</button></div><div id="mtok"></div>' +
+    '<div class="sub" style="margin-top:6px">답은 PC 의 마스터가 만들어서 올려요 (PC 가 켜져 있어야 해요). 저장된 숫자를 그대로 알려 주고, 가상 계좌 기준이에요.</div>';
+  const send = async () => {
+    const inp = $("minput"), text = inp.value.trim();
+    if(!text || MSENDING) return;
+    if(!MTOK){ MERR = "먼저 아래에서 토큰을 저장해 주세요."; mDraw(); return; }
+    MSENDING = true; $("msend").disabled = true; MERR = "";
+    try{
+      const m = await mSend(text);
+      MPEND.push({id: m.id, t: m.t, text, ts: Date.now()});
+      inp.value = "";
+      mDraw();
+      setTimeout(mPoll, 5000);
+    }catch(e){ MERR = e.message; mDraw(); }
+    MSENDING = false; $("msend").disabled = false;
+  };
+  $("msend").onclick = send;
+  $("minput").addEventListener("keydown", e => { if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); send(); } });
+  mTokenUI(); mDraw(); mPoll();
+}
+mInit();
+setInterval(mPoll, 5000);
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setTimeout(mPoll, 80)));
 
 window.addEventListener("resize", () => { if(D.latest) render(); });
 

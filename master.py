@@ -1,7 +1,8 @@
 """마스터 컨트롤: 모든 주식 계좌를 총괄하는 하임님의 비서. 디스코드 DM 으로 오류·의견·결과·예상을 알려 주고, 물어보면 대답해요.
 - 알려 주는 것: ① 문제(작업 실패, 데이터 갱신 멈춤, Ollama 꺼짐, 계좌 기록 멈춤)가 생기면 바로  ② 평일 17:30 이후 하루 한 번 총괄 보고(결과·문제·의견·예상)
-- 대화: 디스코드 DM 에서 '마스터 ...' 로 시작하는 글에 답해요. 예) 마스터 오늘 결과 어때? / 마스터 문제 있어? / 마스터 예상 알려줘 / 마스터 뭐 살까?
-  (그냥 쓴 글은 다른 기능(승인·거절·파인튜닝 진행)이 쓰는 답장이라 마스터는 '마스터'로 시작한 글만 읽어요)
+- 대화: 대시보드 '관리자' 탭의 대화창에서 물어보면 답해요. 예) 오늘 결과 어때? / 문제 있어? / 예상 알려줘 / 뭐 살까?
+  (대시보드가 깃허브의 chat-in 가지에 질문을 적어 두면, 이 프로그램이 15초마다 가져가서 답을 chat 가지에 올려요. PC 에 토큰은 필요 없고, 대시보드를 쓰는 기기에만 토큰이 필요해요)
+  디스코드에서의 대화는 기본으로 꺼 뒀어요 (config.MASTER_DISCORD_CHAT = True 로 켜면 '마스터 ...' 글에도 답해요). 알림·보고는 계속 디스코드로 와요.
 - 대답 방식: 자주 묻는 것(결과·문제·의견·예상·코드이터)은 저장된 숫자를 그대로 보여 주고, 그 밖의 질문은 Ollama 가 같은 자료를 보고 대답해요.
   Ollama 답에 자료에 없는 숫자가 있으면 버리고 자료 요약만 보여 줘요.
 - 모두 가상 계좌 기준의 정보예요. 투자 권유나 수익 보장이 아니에요.
@@ -27,7 +28,9 @@ STATE = config.DATA_DIR / "master_state.json"
 OUT = config.DATA_DIR / "master.json"   # 대시보드 '관리자' 탭이 읽는 파일 (핵심 숫자, 문제, 대화 기록)
 PUBLISH_GAP = 120   # 대화가 있을 때 대시보드에 올리는 최소 간격(초)
 REPORT_AFTER = "17:30"   # 평일 이 시각 이후 첫 확인 때 하루 한 번 총괄 보고
-POLL_SEC = 30            # 디스코드 새 글 확인 간격
+POLL_SEC = 15            # 새 질문 확인 간격(초)
+HEARTBEAT_SEC = 240      # 질문이 없어도 이 간격마다 '마스터 작동 중' 표시를 올려요
+IN_BRANCH, OUT_BRANCH = "chat-in", "chat"   # 대시보드가 질문을 적는 가지 / 마스터가 답을 올리는 가지
 CHECK_MIN = 10           # 문제 점검 간격
 SKIP_EXACT = {"승인", "거절", "파인튜닝진행", "파인튜닝보류"}   # 다른 기능이 쓰는 답장 (마스터는 건드리지 않아요)
 
@@ -258,6 +261,88 @@ def answer(q):
     return "질문을 정확히 못 알아들었어요. 그래서 요약을 보여 드릴게요.\n\n" + results_text() + "\n\n" + HELP
 
 
+# ---------------- 대시보드 대화창 (깃허브 가지로 주고받기) ----------------
+def _git(args, data=None, timeout=60):
+    r = subprocess.run(["git"] + args, cwd=str(config.BASE_DIR), input=data, capture_output=True, timeout=timeout,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or b"").decode("utf-8", "ignore")[:120])
+    return r.stdout
+
+
+def fetch_inbox():
+    """대시보드가 chat-in 가지에 적어 둔 질문 목록. 가지가 아직 없거나 실패하면 None."""
+    try:
+        _git(["fetch", "origin", IN_BRANCH, "--quiet"], timeout=40)
+        d = json.loads(_git(["show", "FETCH_HEAD:inbox.json"]).decode("utf-8"))
+        return d if isinstance(d, list) else []
+    except Exception:
+        return None
+
+
+def push_outbox(ob):
+    """마스터의 답과 '작동 중' 표시를 chat 가지에 올려요 (monitor 가 live 가지를 올리는 것과 같은 방식)."""
+    data = json.dumps(ob, ensure_ascii=False).encode("utf-8")
+    blob = _git(["hash-object", "-w", "--stdin"], data).decode().strip()
+    tree = _git(["mktree"], f"100644 blob {blob}\toutbox.json\n".encode("utf-8")).decode().strip()
+    commit = _git(["commit-tree", tree, "-m", "master chat"]).decode().strip()
+    _git(["push", "--force", "origin", f"{commit}:refs/heads/{OUT_BRANCH}"], timeout=60)
+
+
+def _outbox(st):
+    return st.setdefault("outbox", {"chat": []})
+
+
+def add_outbox(st, who, text, **kw):
+    ob = _outbox(st)
+    ob["chat"] = (ob.get("chat", []) + [{"t": datetime.now().strftime("%Y-%m-%d %H:%M"), "who": who, "text": str(text)[:1500], **kw}])[-60:]
+    st["dirty"] = True
+
+
+def relay_once(st):
+    """새 질문에 답하고 결과를 올려요. 처리한 질문 수를 돌려줘요."""
+    inbox = fetch_inbox()
+    now = time.time()
+    n = 0
+    if inbox:
+        done = st.setdefault("done", [])
+        for m in sorted((x for x in inbox if isinstance(x, dict) and x.get("id") and x["id"] not in done), key=lambda x: str(x.get("id")))[:5]:
+            text = str(m.get("text", "")).strip()[:500]
+            done.append(m["id"])
+            if not text:
+                continue
+            ob = _outbox(st)
+            add_outbox(st, "하임님", text, id=m["id"])
+            ob["busy"] = m["id"]
+            ob["alive"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            try:
+                push_outbox(ob)   # 먼저 '질문 받았어요(생각 중)' 를 보여 줘요
+            except Exception as e:
+                print("답 올리기 실패(계속):", str(e)[:80])
+            try:
+                reply = answer(text)
+            except Exception as e:
+                reply = "대답을 만들다 오류가 났어요: " + str(e)[:80]
+            add_outbox(st, "마스터", reply, re=m["id"])
+            ob["busy"] = ""
+            log_chat("하임님", text)
+            log_chat("마스터", reply)
+            n += 1
+        st["done"] = done[-300:]
+    if n or st.get("dirty") or now - st.get("last_push", 0) >= HEARTBEAT_SEC:
+        ob = _outbox(st)
+        ob["alive"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        ob.setdefault("busy", "")
+        try:
+            push_outbox(ob)
+            st["last_push"], st["dirty"] = now, False
+        except Exception as e:
+            print("대화창 상태 올리기 실패(계속):", str(e)[:80])
+    if n:
+        _write_json(STATE, st)
+    return n
+
+
 def _first_snowflake():
     return str(int((time.time() * 1000 - 1420070400000)) << 22)
 
@@ -302,6 +387,7 @@ def alerts_once(st):
         txt = "하임님, 마스터가 확인이 필요한 점을 찾았어요.\n" + "\n".join("• " + t for _, t in new)
         notify.send(txt, mention=True)
         log_chat("알림", txt)
+        add_outbox(st, "알림", txt)
         for k, _ in new:
             sent[k] = today
     st["alerts"] = {k: v for k, v in sent.items() if v == today}
@@ -315,14 +401,16 @@ def report_due(st):
 
 def chat_loop():
     """PC 가 켜진 동안 계속 돌아요. 하루가 지나거나 4시간이 지나면 스스로 끝나고 작업 스케줄러가 다시 켜요."""
-    print("마스터 대화를 시작합니다. 디스코드 DM 에서 '마스터 ...' 로 말을 걸어 주세요. (끄려면 이 창을 닫으세요)")
+    print("마스터 대화를 시작합니다. 대시보드 '관리자' 탭의 대화창에서 말을 걸어 주세요. (끄려면 이 창을 닫으세요)")
     end = time.time() + 4 * 3600
     last_check = 0.0
     st = _read_json(STATE, {})
     while time.time() < end:
         try:
             st = _read_json(STATE, st) if not st else st
-            chat_once(st)
+            if getattr(config, "MASTER_DISCORD_CHAT", False):
+                chat_once(st)
+            relay_once(st)
             if time.time() - last_check >= CHECK_MIN * 60:
                 last_check = time.time()
                 alerts_once(st)
@@ -330,6 +418,7 @@ def chat_loop():
                     rt = report_text()
                     notify.send(rt, mention=True)
                     log_chat("보고", rt)
+                    add_outbox(st, "보고", rt)
                     st["report_day"] = datetime.now().strftime("%Y-%m-%d")
                 _write_json(STATE, st)
                 snapshot()
