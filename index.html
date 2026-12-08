@@ -27,6 +27,11 @@ h1{font-size:20px;margin:0 0 4px}
 .tabs button.on{background:var(--text);color:var(--bg)}
 body[data-tab="ai"] .t-stock{display:none!important}
 body[data-tab="stock"] .t-ai{display:none!important}
+body[data-tab="master"] .t-stock,body[data-tab="master"] .t-ai{display:none!important}
+body:not([data-tab="master"]) .t-master{display:none!important}
+.mbar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;min-width:2px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0}
+.mgrid .card{padding:10px 12px}
 .rng{top:54px}
 .rng{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
 .rng button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 12px;border-radius:16px;font-size:13px;cursor:pointer}
@@ -105,7 +110,7 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 <body>
 <div class="wrap">
   <div class="top"><h1>AI 트레이더 대시보드</h1><button class="tb" id="theme">테마: 자동</button></div>
-  <div class="tabs" id="tabs"><button data-t="stock" class="on">주식</button><button data-t="ai">AI 연구</button></div>
+  <div class="tabs" id="tabs"><button data-t="stock" class="on">주식</button><button data-t="ai">AI 연구</button><button data-t="master">마스터</button></div>
   <div class="sub" id="updated">불러오는 중...</div>
   <div id="error"></div>
   <div id="stale"></div>
@@ -151,6 +156,7 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
   <div class="box t-ai" id="vbar" style="display:none"><h2>지금 쓰는 버전</h2><div id="celine" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"></div><div class="sub" id="vhelp"></div></div>
   <div class="box t-ai" id="newsbox" style="display:none"><h2>뉴스 판단 비교 · 키워드 vs Ollama (그림자 기록)</h2><div class="sub" id="newssum"></div><div class="scroll" id="newstable" style="margin-top:6px"></div><div class="sub" id="newsverdict" style="margin:6px 0"></div><div class="sub" id="newsdiffh"></div><div id="newsdiff"></div></div>
   <div class="box t-ai" id="aibox" style="display:none"><h2>AI 가상 트레이더 (Ollama 모델별) vs 본 전략</h2><div class="sub" id="aisum"></div><div id="aichart" style="margin-top:8px"></div><div class="rng" id="aisel" style="position:static;margin:10px 0 0"></div><div class="scroll" id="aihold" style="margin-top:8px"></div><div id="aibt" style="margin:12px 0 4px"></div><div class="sub" id="aidec" style="margin:10px 0 4px"></div><div class="scroll tall" id="aidectable"></div></div>
+  <div class="box t-master" id="mbox"><div class="empty">불러오는 중...</div></div>
   <div class="box t-ai" id="rsbox" style="display:none"><h2>리서치 R · 종목별 뉴스 요약과 적중률</h2><div class="sub" id="rssum"></div><div class="scroll tall" id="rstable" style="margin-top:8px"></div><div class="sub" id="rshit" style="margin:10px 0 4px"></div><div class="scroll" id="rsdone"></div></div>
   <div class="box t-ai" id="cebox" style="display:none"><h2>코드이터 · 깃허브를 돌아다니며 스스로 강화하는 주식 전략</h2><div class="sub" id="cesum"></div><div class="scroll" id="cetable" style="margin-top:8px"></div><div id="cechart" style="margin-top:8px"></div><div id="cefwd" style="margin-top:8px"></div><div id="cevbt" style="margin-top:10px"></div><div class="sub" id="ceenghd" style="margin:10px 0 4px"></div><div class="scroll" id="ceeng"></div><div id="cenotes"></div><div class="sub" id="ceknowhd" style="margin:12px 0 4px"></div><div class="scroll" id="ceknow"></div><div id="cetools"></div><div class="sub" id="ceideash" style="margin:10px 0 4px"></div><div id="ceideas"></div></div>
   <div class="box t-stock"><h2>최근 거래 (최대 30건)</h2><div class="scroll" id="trades"></div></div>
@@ -1115,7 +1121,8 @@ async function main(){
     const rs = await load("research").catch(() => null);
     const abt = await load("ai_bt").catch(() => null);
     const vbt = await load("v_bt").catch(() => null);
-    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs, abt, vbt};
+    const master = await load("master").catch(() => null);
+    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs, abt, vbt, master};
     render();
   }catch(e){
     $("updated").textContent = "";
@@ -1144,12 +1151,80 @@ function scrollHints(){
   });
 }
 { const _render = render; render = function(){ _render(); try{ scrollHints(); }catch(e){} }; }
+
+/* ---------- 마스터 탭: 총괄 계좌 + 통합 제어판 ---------- */
+function mAgo(t){
+  const ms = Date.now() - Date.parse(String(t).replace(" ", "T"));
+  if(!isFinite(ms)) return "-";
+  const h = ms / 36e5;
+  return h < 1 ? Math.max(1, Math.round(h * 60)) + "분 전" : h < 48 ? h.toFixed(1) + "시간 전" : Math.round(h / 24) + "일 전";
+}
+function mChart(series, el){
+  const all = series.flatMap(s => s.pts.map(p => p[0])), dates = [...new Set(all)].sort();
+  if(dates.length < 2){ el.innerHTML = '<div class="empty">그래프는 며칠 기록이 쌓이면 나와요.</div>'; return; }
+  const W = el.clientWidth || 600, H = 200, L = 46, R = 10, T = 12, B = 22;
+  const vals = series.flatMap(s => s.pts.map(p => p[1])), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals) || 1;
+  const x = d => L + (W - L - R) * dates.indexOf(d) / (dates.length - 1), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let g = ticks(lo, hi, 4).map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--sub)">${v.toFixed(1)}%</text>`).join("");
+  g += `<text x="${L}" y="${H - 6}" font-size="11" fill="var(--sub)">${dates[0]}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="11" fill="var(--sub)">${dates[dates.length - 1]}</text>`;
+  series.forEach(s => { g += `<polyline fill="none" stroke-width="2" stroke-linejoin="round" stroke="${s.c}" ${s.dash ? 'stroke-dasharray="5 4"' : ""} points="${s.pts.map(p => x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1)).join(" ")}"/>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">${g}</svg><div style="margin-top:4px">${legend(series.map(s => [s.name, s.c, s.dash]))}</div>`;
+}
+function renderMaster(){
+  const m = D.master, box = $("mbox");
+  if(!box) return;
+  if(!m){
+    box.innerHTML = '<h2>마스터 컨트롤</h2><div class="empty">아직 마스터 기록이 없어요. PC에서 <b>python master.py</b> 를 한 번 실행한 뒤 <b>.\\update_all.bat</b> 을 실행하세요.</div>';
+    return;
+  }
+  const P = m.panel || {}, R = m.rules || {};
+  let h = '<h2>마스터 총괄 · 모든 판단을 모아 합의로 매매하는 가상 계좌</h2>';
+  h += `<div class="sub">${esc(m.report || "")}</div>`;
+  h += `<div class="sub" style="margin-top:4px">규칙: 본 전략(무게 ${R.w_main}) · 코드이터 V 추세 · 모든 AI 계좌 · 리서치 의견이 표를 던지고, 합의 점수가 ${R.buy_min >= 0 ? "+" : ""}${R.buy_min} 이상이면 사고 ${R.sell_max >= 0 ? "+" : ""}${R.sell_max} 이하로 식거나 -7% 손실이면 팔아요. Ollama 를 쓰지 않는 규칙 계좌라 항상 켜져 있어요. 가상 계좌예요.</div>`;
+  const eq = m.history && m.history.length ? m.history[m.history.length - 1].equity : null;
+  h += '<div class="mgrid">' + [["마스터 총 자산", eq != null ? won(eq) : "-", eq != null ? sign((eq / 2e7 - 1) * 100) : ""], ["보유", (m.positions || []).length + "종목", ""], ["거래", (m.n_trades || 0) + "건", "승 " + (m.wins || 0) + " / 매도 " + (m.n_sells || 0)], ["참여 표 무게", String(m.total_weight ?? "-"), "계좌 수가 늘면 같이 늘어요"]]
+    .map(([l, v, s]) => `<div class="card"><div class="l">${l}</div><div class="v">${v}</div><div class="s ${cls(parseFloat(s) || 0)}">${s}</div></div>`).join("") + "</div>";
+  h += '<h2 style="margin-top:14px">오늘의 합의 순위 (위 10개)</h2><div class="scroll">' + table(["종목", "점수", "", "찬성", "반대", "보유"], (m.picks || []).map(p =>
+    `<tr><td>${esc(p.name)}</td><td class="${cls(p.score)}">${(p.score > 0 ? "+" : "") + p.score.toFixed(2)}</td><td style="text-align:left"><span class="mbar" style="width:${Math.min(80, Math.abs(p.score) * 80)}px;background:var(${p.score >= 0 ? "--up" : "--down"})"></span></td><td class="r">${esc(p.yes || "-")}</td><td class="r">${esc(p.no || "-")}</td><td>${p.held ? "보유" : ""}</td></tr>`)) + "</div>";
+  if((m.conflicts || []).length){
+    h += '<h2 style="margin-top:14px">의견이 갈리는 종목</h2><div class="scroll">' + table(["종목", "점수", "찬성", "반대"], m.conflicts.map(p =>
+      `<tr><td>${esc(p.name)}</td><td class="${cls(p.score)}">${(p.score > 0 ? "+" : "") + p.score.toFixed(2)}</td><td class="r">${esc(p.yes)}</td><td class="r">${esc(p.no)}</td></tr>`)) + "</div>";
+  }
+  h += '<h2 style="margin-top:14px">마스터 계좌 vs 본 전략 (수익률 %)</h2><div id="mchart"></div>';
+  h += '<h2 style="margin-top:14px">통합 제어판 · 계좌 한눈에</h2><div class="sub">갱신 ' + esc(P.updated || "-") + "</div>";
+  const accs = (P.accounts || []).slice().sort((a, b) => b.ret - a.ret);
+  h += '<div class="scroll">' + table(["계좌", "총 자산", "수익률", "보유", "대기 주문", "거래", "마지막 기록"], accs.map(a =>
+    `<tr><td>${esc(a.label)}</td><td>${won(a.equity)}</td><td class="${cls(a.ret)}">${sign(a.ret)}</td><td>${a.pos}</td><td>${a.pend}</td><td>${a.trades}</td><td>${esc(a.last)}</td></tr>`)) + "</div>";
+  h += '<h2 style="margin-top:14px">작업 상태</h2><div class="scroll">' + table(["작업", "마지막 성공", "상태", "메모"], (P.tasks || []).map(t =>
+    `<tr><td>${esc(t.name)}</td><td>${mAgo(t.time)}</td><td class="${t.ok ? "" : "up"}">${t.ok ? "정상" : "실패"}</td><td class="r">${esc(t.note || "")}</td></tr>`)) + "</div>";
+  const ce = P.codeeater || {}, kn = P.knowledge || {}, bt = P.bt || {}, nw = P.news || {};
+  h += '<h2 style="margin-top:14px">코드이터 · 모델 · 데이터</h2><div class="mgrid">' + [
+    ["코드이터 V", ce.v != null ? "V" + ce.v : "-", `총 ${ce.versions || 0}개 버전`],
+    ["이번 주 탐색", (ce.tests ?? "-") + "개 시험", `후보 ${ce.cands ?? 0}개 · 필요 개선폭 ${ce.need != null ? ce.need + "%" : "-"}`],
+    ["배운 팁", (kn.tips ?? 0) + "개", `읽은 코드 ${kn.read ?? 0}개`],
+    ["학습 데이터", (kn.train ?? 0) + "개", kn.train_status ? "상태 " + kn.train_status : "1000개마다 파인튜닝 질문"],
+    ["모델", (kn.m || []).join(", ") || "M 없음", "FT: " + ((kn.ft || []).join(", ") || "없음")],
+    ["뉴스 보관함", (nw.days ?? 0) + "일", nw.last ? "마지막 " + nw.last : "아직 없음"],
+    ["리서치 기록", (nw.research_days ?? 0) + "일", nw.research_date ? "마지막 " + nw.research_date : ""],
+    ["AI 백테스트", (bt.weeks || 0) + "주 기준", bt.period ? bt.period[0] + " ~ " + bt.period[1] : "아직 없음"]
+  ].map(([l, v, s]) => `<div class="card"><div class="l">${l}</div><div class="v" style="font-size:16px">${esc(String(v))}</div><div class="s sub">${esc(String(s))}</div></div>`).join("") + "</div>";
+  if((bt.models || []).length) h += '<div class="sub" style="margin-top:6px">AI 백테스트 진행: ' + bt.models.map(x => esc(x.model) + " " + x.done + "/" + (x.total || "?") + "주").join(" · ") + "</div>";
+  if((P.ollama || []).length) h += '<div class="sub" style="margin-top:4px">설치된 Ollama 모델: ' + P.ollama.map(esc).join(", ") + "</div>";
+  h += '<div class="sub" style="margin-top:8px">이 탭은 상태를 보는 곳이에요 (읽기 전용). 켜고 끄는 건 PC 에서 하세요. 갱신: python master.py --panel</div>';
+  box.innerHTML = h;
+  const main = (D.history || []).map(r => [r.date, r.return_pct ?? ((r.equity / 2e7 - 1) * 100)]);
+  const mm = (m.history || []).map(r => [r.date, r.return_pct ?? ((r.equity / 2e7 - 1) * 100)]);
+  mChart([{name: "마스터", c: "var(--up)", pts: mm}, {name: "본 전략", c: "var(--sub)", pts: main, dash: true}].filter(s => s.pts.length), $("mchart"));
+}
+{ const _r2 = render; render = function(){ try{ _r2(); } finally { try{ renderMaster(); }catch(e){ const b = $("mbox"); if(b) b.innerHTML = '<div class="err">마스터 탭 표시 오류: ' + esc(e.message) + "</div>"; } } }; }
+
 window.addEventListener("resize", () => { if(D.latest) render(); });
 
 (function(){
   let t = "stock";
-  try{ t = localStorage.getItem("tab") || (location.hash === "#ai" ? "ai" : "stock"); }catch(e){ t = location.hash === "#ai" ? "ai" : "stock"; }
-  if(location.hash === "#ai") t = "ai"; else if(location.hash === "#stock") t = "stock";
+  const hs = {"#ai": "ai", "#master": "master", "#stock": "stock"};
+  try{ t = localStorage.getItem("tab") || hs[location.hash] || "stock"; }catch(e){ t = hs[location.hash] || "stock"; }
+  if(hs[location.hash]) t = hs[location.hash];
   function setTab(x, rerender){
     document.body.dataset.tab = x;
     document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === x));

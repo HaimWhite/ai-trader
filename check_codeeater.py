@@ -45,7 +45,7 @@ def main():
     if kn:
         s = kn.get("stats", {})
         md = (kn.get("models") or [None])[-1]
-        print(f"📚 지식 창고: 읽은 코드 {s.get('read', 0)}개 · 거른 위험 코드 {s.get('rejected', 0)}개 · 저장 팁 {len(kn.get('tips', []))}개 · 모델 {('M' + str(md['m'])) if md else '아직 없음'} · 학습 데이터 {(kn.get('train') or {}).get('count', 0)}/300 · 플러그인 초안 {len(kn.get('drafts', []))}개")
+        print(f"📚 지식 창고: 읽은 코드 {s.get('read', 0)}개 · 거른 위험 코드 {s.get('rejected', 0)}개 · 저장 팁 {len(kn.get('tips', []))}개 · 모델 {('M' + str(md['m'])) if md else '아직 없음'} · 학습 데이터 {(kn.get('train') or {}).get('count', 0)}/{__import__('codeknow').TRAIN_ALERT} · 플러그인 초안 {len(kn.get('drafts', []))}개")
         if s.get("read", 0) >= 10 and not kn.get("tips"):
             print("⚠️ 코드를 10개 넘게 읽었는데 저장된 팁이 없어요. Ollama 채점이 실패하고 있을 수 있어요 (python check_ollama.py).")
     else:

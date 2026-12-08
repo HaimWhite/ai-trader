@@ -142,3 +142,4 @@ AI 백테스트: 2021-06-18 ~ 2026-12-04, 매주 금요일 286번 판단, 일감 8개 (본 전략 
  7 files changed, 8 insertions(+), 7 deletions(-)
 To https://github.com/HaimWhite/ai-trader.git
    3ebef3a..69695b6  main -> main
+===== 2026-12-08 18:00:00.76 (ai backtest, leftover time) ===== 

@@ -345,6 +345,11 @@ def main():
             ai_trader.run(frames, lframes)
     except Exception as e:
         print("AI 가상 트레이더 실패(무시):", str(e)[:80])
+    try:   # 마스터 총괄 계좌(모든 판단을 모아 합의로 매매) + 통합 제어판 갱신
+        import master
+        master.run(frames, lframes, panel_only=not trading_allowed)
+    except Exception as e:
+        print("마스터 컨트롤 실패(무시):", str(e)[:80])
 
 
 def report():

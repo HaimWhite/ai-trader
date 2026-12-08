@@ -11,7 +11,7 @@ from datetime import datetime
 
 import config
 
-FILES = ["account.json", "trades.json", "history.json", "alerts.json", "forecasts.json", "tuning.json", "review.json", "ai_account.json", "ai_trades.json", "ai_history.json", "ai_decisions.json", "codeeater.json", "news_shadow.json", "ce_knowledge.json", "ce_train.jsonl", "plugin_state.json", "live_apply.json", "live_override.json", "research.json", "research_state.json", "ai_bt.json"]
+FILES = ["account.json", "trades.json", "history.json", "alerts.json", "forecasts.json", "tuning.json", "review.json", "ai_account.json", "ai_trades.json", "ai_history.json", "ai_decisions.json", "codeeater.json", "news_shadow.json", "ce_knowledge.json", "ce_train.jsonl", "plugin_state.json", "live_apply.json", "live_override.json", "research.json", "research_state.json", "ai_bt.json", "master.json", "ai_account_master.json", "ai_trades_master.json", "ai_history_master.json", "ai_decisions_master.json"]
 EXTRA = ["symbols.csv", "symbols_watch.csv"]       # ai-trader 폴더 안의 설정 파일
 KEEP_DAYS = 60
 

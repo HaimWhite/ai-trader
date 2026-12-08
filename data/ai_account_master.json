@@ -1,0 +1,18 @@
+{
+  "cash": 20000000,
+  "positions": {},
+  "pending": {
+    "068270": {
+      "side": "BUY",
+      "reason": "합의 +0.54 (본 전략, Ollama(기본), codeeater-latest, R+qwen3-8b, V+codeeater-ft-latest,",
+      "date": "2026-12-08",
+      "created": "2026-12-08 19:49"
+    },
+    "086280": {
+      "side": "BUY",
+      "reason": "합의 +0.46 (본 전략, R+codeeater-ft-latest, V+codeeater-trader-latest, V4 추세, 리서치 호재)",
+      "date": "2026-12-08",
+      "created": "2026-12-08 19:49"
+    }
+  }
+}
