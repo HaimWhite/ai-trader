@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-08",
+    "note": "투표 참여 14표 무게, 매수선 +0.40, 매도선 +0.10",
+    "orders": [
+      {
+        "side": "BUY",
+        "code": "068270",
+        "reason": "합의 +0.57 (본 전략, Ollama(기본), codeeater-latest, master, R+qwen3-8b, V+codeeater-ft",
+        "name": "셀트리온"
+      },
+      {
+        "side": "BUY",
+        "code": "086280",
+        "reason": "합의 +0.50 (본 전략, master, R+codeeater-ft-latest, V+codeeater-trader-latest, V4 추세,",
+        "name": "현대글로비스"
+      }
+    ]
+  }
+]
