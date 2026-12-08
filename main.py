@@ -348,6 +348,8 @@ def main():
     try:   # 다수결 계좌(여러 계좌의 의견을 모아 합의로 매매) + 통합 현황 갱신
         import majority
         majority.run(frames, lframes, panel_only=not trading_allowed)
+        import master
+        master.snapshot()   # 대시보드 '관리자' 탭의 핵심 숫자·문제 목록 갱신
     except Exception as e:
         print("다수결 계좌 실패(무시):", str(e)[:80])
 

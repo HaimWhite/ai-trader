@@ -323,6 +323,8 @@ def poll():
     unknown = False
     for m in replies or []:   # 가장 먼저 온 분명한 답을 따름
         w = _norm(m.get("content"))
+        if w.startswith("마스터"):   # '마스터 ...' 는 마스터(master.py)와 나누는 대화예요
+            continue
         if re.search(r"(도구|v)\d+|파인튜닝", w):   # '승인 도구1', '승인 V6' 같은 답장은 plugins / live_apply 가 처리해요
             continue
         if w in APPROVE:

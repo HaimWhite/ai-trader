@@ -193,7 +193,8 @@ def report(picks, out, day):
 def _equity_row(label, kind, account, history, trades_n):
     h = history or []
     eq = h[-1]["equity"] if h else config.INITIAL_CASH
-    return {"label": label, "kind": kind, "equity": eq, "ret": round((eq / config.INITIAL_CASH - 1) * 100, 2), "pos": len((account or {}).get("positions") or {}),
+    day = round((h[-1]["equity"] / h[-2]["equity"] - 1) * 100, 2) if len(h) >= 2 and h[-2]["equity"] else None   # 직전 기록 대비 변동 %
+    return {"label": label, "kind": kind, "equity": eq, "day": day, "ret": round((eq / config.INITIAL_CASH - 1) * 100, 2), "pos": len((account or {}).get("positions") or {}),
             "pend": len((account or {}).get("pending") or {}), "trades": trades_n, "last": h[-1]["date"] if h else "-"}
 
 

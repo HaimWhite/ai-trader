@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 20:56",
+  "updated": "2026-12-08 21:22",
   "model": "다수결",
   "cash": 20000000,
   "history": [
@@ -40,13 +40,13 @@
       "side": "BUY",
       "reason": "합의 +0.57 (본 전략, Ollama(기본), codeeater-latest, master, R+qwen3-8b, V+codeeater-ft",
       "date": "2026-12-08",
-      "created": "2026-12-08 20:56"
+      "created": "2026-12-08 21:22"
     },
     "086280": {
       "side": "BUY",
       "reason": "합의 +0.50 (본 전략, master, R+codeeater-ft-latest, V+codeeater-trader-latest, V4 추세,",
       "date": "2026-12-08",
-      "created": "2026-12-08 20:56"
+      "created": "2026-12-08 21:22"
     }
   },
   "picks": [
@@ -178,12 +178,13 @@
   ],
   "report": "2026-12-08 기준 합의 점수 1위는 셀트리온 (+0.57)예요. 매수선(+0.40) 이상은 2종목: 셀트리온 +0.57, 현대글로비스 +0.50. 내일 시가 주문: BUY 셀트리온, BUY 현대글로비스",
   "panel": {
-    "updated": "2026-12-08 20:56",
+    "updated": "2026-12-08 21:22",
     "accounts": [
       {
         "label": "본 전략",
         "kind": "main",
         "equity": 18869632,
+        "day": 0.91,
         "ret": -5.65,
         "pos": 4,
         "pend": 0,
@@ -194,6 +195,7 @@
         "label": "Ollama(기본)",
         "kind": "ai",
         "equity": 18982730,
+        "day": -0.16,
         "ret": -5.09,
         "pos": 4,
         "pend": 3,
@@ -204,6 +206,7 @@
         "label": "codeeater-ft-latest",
         "kind": "ai",
         "equity": 19191434,
+        "day": -0.8,
         "ret": -4.04,
         "pos": 3,
         "pend": 1,
@@ -214,6 +217,7 @@
         "label": "codeeater-latest",
         "kind": "ai",
         "equity": 19324851,
+        "day": 0.16,
         "ret": -3.38,
         "pos": 3,
         "pend": 3,
@@ -224,6 +228,7 @@
         "label": "codeeater-trader-latest",
         "kind": "ai",
         "equity": 19644469,
+        "day": -0.02,
         "ret": -1.78,
         "pos": 5,
         "pend": 2,
@@ -234,6 +239,7 @@
         "label": "master",
         "kind": "ai",
         "equity": 20000000,
+        "day": null,
         "ret": 0.0,
         "pos": 0,
         "pend": 2,
@@ -244,6 +250,7 @@
         "label": "R+codeeater-ft-latest",
         "kind": "ai",
         "equity": 20160706,
+        "day": -0.39,
         "ret": 0.8,
         "pos": 2,
         "pend": 1,
@@ -254,6 +261,7 @@
         "label": "R+codeeater-trader-latest",
         "kind": "ai",
         "equity": 20064025,
+        "day": 1.51,
         "ret": 0.32,
         "pos": 3,
         "pend": 5,
@@ -264,6 +272,7 @@
         "label": "R+qwen3-8b",
         "kind": "ai",
         "equity": 19973280,
+        "day": 1.74,
         "ret": -0.13,
         "pos": 4,
         "pend": 5,
@@ -274,6 +283,7 @@
         "label": "V+codeeater-ft-latest",
         "kind": "ai",
         "equity": 19660383,
+        "day": -1.96,
         "ret": -1.7,
         "pos": 1,
         "pend": 2,
@@ -284,6 +294,7 @@
         "label": "V+codeeater-trader-latest",
         "kind": "ai",
         "equity": 19888642,
+        "day": 0.58,
         "ret": -0.56,
         "pos": 3,
         "pend": 3,
@@ -294,6 +305,7 @@
         "label": "다수결",
         "kind": "majority",
         "equity": 20000000,
+        "day": null,
         "ret": 0.0,
         "pos": 0,
         "pend": 2,
@@ -310,7 +322,7 @@
       },
       {
         "name": "backtest",
-        "time": "2026-12-08 19:50:06",
+        "time": "2026-12-08 20:56:30",
         "ok": true,
         "note": "20일/120일 이동평균 · 손절 -7% · 추적 손절 20% · 갭 잦은 종목 건너뜀(7%x3회) · 동시 보유 5종목"
       },
@@ -322,13 +334,13 @@
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-08 20:55:15",
+        "time": "2026-12-08 21:22:45",
         "ok": true,
         "note": "이번 주 2227개 시험, 후보 0개"
       },
       {
         "name": "main",
-        "time": "2026-12-08 20:48:41",
+        "time": "2026-12-08 21:15:10",
         "ok": true,
         "note": "거래 0건, 예약 0건"
       },
@@ -367,7 +379,7 @@
       "v": 4,
       "versions": 4,
       "tests": 2227,
-      "rounds": 3032,
+      "rounds": 3050,
       "cands": 0,
       "need": 11.1
     },
