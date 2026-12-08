@@ -8668,5 +8668,45 @@
   "ollama": 0,
   "summary": "AI 전략과 목표가 상향 언급 있지만, 주가 하락 및 반도체 악재 등 상반된 소식으로 판단 불가",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "금융자산 10억 이상 부자 증가로 KB금융에 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "부자 증가 관련 뉴스로 단기 영향 미미",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "금융자산 10억 이상 부자 증가로 KB금융에 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "금융자산 10억 이상 부자 증가로 KB금융에 호재",
+  "model": "codeeater:latest"
  }
 ]
