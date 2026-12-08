@@ -2,7 +2,7 @@
 Ollama 모델(Ollama, M, FT)이 '매주 금요일 종가까지의 데이터만 보고' 다음 거래일 시가에 낼 주문을 정하면 어떻게 됐을지 돌려 봐요.
 - 결과는 data/ai_bt.json 에 쌓이고, 대시보드 'AI 연구' 탭의 모델별 보유 종목 아래에 나와요.
 - 이어하기: 중간에 꺼져도 (PC 종료, 창 닫기, Ctrl+C) 다시 실행하면 멈춘 주부터 이어서 해요. 한 주 판단이 끝날 때마다 저장해요.
-- 시간: 모델 하나에 판단이 약 280번(주 단위, 기간 5년 반) 필요해서 모델당 1~3시간쯤 걸려요. 세 모델 합쳐 반나절 정도 잡으세요. 밤에 켜 두는 걸 추천해요.
+- 시간: 모델 하나에 판단이 약 550번(주 단위, 기간 약 10년 반) 필요해서 모델당 3~8시간쯤 걸려요. 모델이 여럿이라 며칠에 걸쳐 이어서 돌아요(남은 시간 모드가 알아서 이어 가요).
 - 한계(대시보드에도 적어 둬요): ① 모델이 옛날 시장을 학습 중에 봤을 수 있어요(종목 이름만 보여 주고 날짜는 숨기지만 완전하지 않아요) ② FT 는 같은 기간의 기록으로 학습했을 수 있어요 ③ 실제 매매 질문에 들어가는 '과거 유사 통계'와 리서치 요약은 뺐어요(그 시점의 정보만 쓰려고) ④ 주 1회 판단이라 실제(매일 판단)와는 달라요.
 - 대상: ① 일반 모델(Ollama, M, FT) ② V+모델 계좌(V+M, V+FT)를 코드이터 V 버전마다. 단기선·장기선이 같은 V 들은 V+ 조건이 같아서 한 번만 돌려요. R 계좌는 과거 뉴스가 없어서 제외.
 - V 버전 자체의 백테스트(숫자 전략, 몇 분)는 매번 먼저 돌아서 data/v_bt.json 에 저장돼요. 새 V 가 생기면 자동으로 늘어요.
@@ -415,6 +415,15 @@ def main(frames=None):
     jobs = make_jobs(models, only)
     inst = digests()
     out = load_out()
+    if out.get("period") and out["period"][0] != start.strftime("%Y-%m-%d") and out.get("models"):
+        # 백테스트 시작일이 바뀌면 예전 기록(다른 기간)에 이어 붙일 수 없어서, 예전 파일은 따로 보관하고 처음부터 다시 해요
+        try:
+            import shutil
+            shutil.copy(config.DATA_DIR / "ai_bt.json", config.DATA_DIR / f"ai_bt_{out['period'][0]}.json")
+        except Exception:
+            pass
+        print(f"백테스트 시작일이 {out['period'][0]} -> {start:%Y-%m-%d} 로 바뀌었어요. 예전 기록은 ai_bt_{out['period'][0]}.json 으로 보관하고 처음부터 다시 해요.")
+        out["models"] = {}
     for j in jobs:   # 이미 있는 기록에는 V 번호 표시만 새로 맞춰 둬요
         if j["key"] in out["models"] and j.get("vs"):
             out["models"][j["key"]]["vs"] = j["vs"]

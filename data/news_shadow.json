@@ -8508,5 +8508,165 @@
   "ollama": -2,
   "summary": "메모리값 정점 우려와 목표가 하향으로 주가 압박",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "실적과 호재 소식과 부담 소식이 혼합되어 판단 불가",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": -1,
+  "ollama": -1,
+  "summary": "AI 불안과 실적 전망으로 주가 하락 압력",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": -1,
+  "ollama": 1,
+  "summary": "금융지주·증권주 호재로 신한지주 단기 상승 기대",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "AI 전략 강조와 함께 악재 소식과 중립적 분석이 섞여 영향 미약",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "최근 호재와 악재 요소가 혼재되어 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "브로드컴 실적 발표 전 AI 불안과 연준 금리 우려로 주가 급락",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "최근 긍정적 소식과 중립적 소식 혼합으로 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "최근 뉴스 대부분 중립·불확실, 단기 변동성 낮음",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "실적과 호재 소식과 부담 소식이 혼합되어 판단 불가",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": -1,
+  "ollama": -1,
+  "summary": "AI 불안과 실적 전망으로 주가 하락 압력",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": -1,
+  "ollama": 1,
+  "summary": "금융지주·증권주 호재로 신한지주 단기 상승 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "AI 전략 강조와 함께 악재 소식과 중립적 분석이 섞여 영향 미약",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "실적과 호재 소식과 부담 소식이 혼합되어 판단 불가",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": -1,
+  "ollama": -1,
+  "summary": "AI 불안과 실적 전망으로 주가 하락 압력",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": -1,
+  "ollama": 1,
+  "summary": "금융지주·증권주 호재로 신한지주 단기 상승 기대",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-08",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "AI 전략과 목표가 상향 언급 있지만, 주가 하락 및 반도체 악재 등 상반된 소식으로 판단 불가",
+  "model": "codeeater:latest"
  }
 ]

@@ -266,7 +266,7 @@ def test_proposal():
 
 
 def _codeeater_checks():
-    for name, fn in (("본 전략 적용", "live_apply.poll"), ("도구", "plugins.poll"), ("파인튜닝", "codeknow.poll_finetune"), ("FT 버전", "codeknow.sync_ft")):   # 하나가 실패해도 나머지는 계속 확인
+    for name, fn in (("본 전략 적용", "live_apply.poll"), ("도구", "plugins.poll"), ("파인튜닝", "codeknow.poll_finetune"), ("FT 버전", "codeknow.sync_ft"), ("파인튜닝 파일", "ft_watch.poll")):   # 하나가 실패해도 나머지는 계속 확인
         try:
             mod, f = fn.split(".")
             for t in getattr(__import__(mod), f)():

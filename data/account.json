@@ -1,5 +1,5 @@
 {
-  "cash": 7208432,
+  "cash": 3777379,
   "positions": {
     "AAPL": {
       "name": "애플",
@@ -21,19 +21,17 @@
       "avg_price": 202702,
       "cost_basis": 3649183,
       "peak": 215000.0
+    },
+    "TSLA": {
+      "name": "테슬라",
+      "qty": 7,
+      "avg_price": 488441,
+      "cost_basis": 3431053,
+      "peak": 488441
     }
   },
   "blocked": [
     "MSFT"
   ],
-  "pending": {
-    "TSLA": {
-      "side": "BUY",
-      "reason": "20일선(521,730) > 120일선(518,264) 상승 추세",
-      "name": "테슬라",
-      "rank": 1.0066881140563206,
-      "date": "2026-12-04",
-      "created": "2026-12-07 16:00:02"
-    }
-  }
+  "pending": {}
 }
