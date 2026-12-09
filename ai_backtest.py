@@ -137,6 +137,62 @@ def strategy_on(dates):
     return [[d, round(config.INITIAL_CASH * v / base)] for d, v in zip(dates, rows)]
 
 
+# ---------- 생존자 편향 걷어내기용 기준선 ----------
+def baselines(frames, dates, paths=500, hold=4, seed=7):
+    """종목 목록이 '지금 시점에서 잘된 종목' 위주로 골라져서 과거 성적이 부풀려지는 걸 보정해 보려는 비교선이에요.
+    - ew: 목록 전체를 매주 동일 비중으로 들고 있었을 때 (수수료 제외 = 기준선에게 유리하게)
+    - rand: 같은 목록에서 AI 계좌와 같은 수(MAX_POSITIONS)의 종목을 무작위로 골라 4주씩 들고 있다가 다시 뽑기를 500번 한 결과의 10·25·50·75·90% 선 (수수료·세금·슬리피지 반영)
+    AI 나 전략이 이 두 선보다 얼마나 앞서는지가 '목록 덕이 아닌 실력'이에요. dates 는 모델 곡선과 같은 날짜(시작일 + 매주 금요일)."""
+    import numpy as np
+    codes = list(frames)
+    n = len(dates)
+    if n < 3:
+        return None
+    P = np.full((n, len(codes)), np.nan)
+    for j, c in enumerate(codes):
+        for i, d in enumerate(dates):
+            p = price_at(frames, c, pd.Timestamp(d))
+            if p is not None:
+                P[i, j] = p
+    R = P[1:] / P[:-1] - 1                      # (n-1) x 종목: 주간 수익률 (한쪽이라도 가격이 없으면 NaN)
+    ok = ~np.isnan(R)
+    Rz = np.where(ok, R, 0.0)
+    k = min(config.MAX_POSITIONS, len(codes))
+    cost = np.array([config.fee_rate(c) * 2 + config.sell_tax_rate(c) + 2 * config.SLIPPAGE_RATE for c in codes])   # 한 번 사고팔 때의 비용
+    base = float(config.INITIAL_CASH)
+    ew, v = [base], base
+    for t in range(n - 1):
+        m = ok[t].sum()
+        v *= 1 + (Rz[t].sum() / m if m else 0.0)
+        ew.append(round(v))
+    rng = np.random.default_rng(seed)
+    curves = np.empty((paths, n))
+    curves[:, 0] = 1.0
+    total = np.ones(paths)
+    slot = np.zeros((paths, k))
+    pick = np.zeros((paths, k), dtype=int)
+    for t in range(n - 1):
+        if t % hold == 0:   # 새로 뽑기: 지금 가격이 있고 다음 주 가격도 있는 종목 중에서
+            cand = np.flatnonzero(ok[t])
+            if len(cand) == 0:
+                cand = np.arange(len(codes))
+            kk = min(k, len(cand))
+            rnd = rng.random((paths, len(cand)))
+            sel = cand[np.argpartition(rnd, kk - 1, axis=1)[:, :kk]]
+            if kk < k:
+                sel = np.concatenate([sel, np.repeat(sel[:, :1], k - kk, axis=1)], axis=1)
+            pick = sel
+            total = total * (1 - cost[pick].mean(axis=1))
+            slot = np.repeat((total / k)[:, None], k, axis=1)
+        slot = slot * (1 + Rz[t][pick])
+        total = slot.sum(axis=1)
+        curves[:, t + 1] = total
+    q = np.percentile(curves, [10, 25, 50, 75, 90], axis=0) * base
+    return {"dates": [pd.Timestamp(d).strftime("%Y-%m-%d") for d in dates], "ew": ew,
+            "rand": {str(p): [round(float(x)) for x in row] for p, row in zip((10, 25, 50, 75, 90), q)},
+            "paths": paths, "k": k, "hold": hold, "n_stocks": len(codes)}
+
+
 def publish(out, start, days):
     out["updated"] = datetime.now().strftime("%Y-%m-%d %H:%M")
     out["period"] = [start.strftime("%Y-%m-%d"), (days[-1] if days else start).strftime("%Y-%m-%d")]
@@ -424,6 +480,11 @@ def main(frames=None):
             pass
         print(f"백테스트 시작일이 {out['period'][0]} -> {start:%Y-%m-%d} 로 바뀌었어요. 예전 기록은 ai_bt_{out['period'][0]}.json 으로 보관하고 처음부터 다시 해요.")
         out["models"] = {}
+    try:   # 종목 목록 편향 보정용 비교선 (AI 호출 없이 몇 초)
+        dts = [start] + [d for d in days if d != start]
+        out["baseline"] = baselines(frames, dts)
+    except Exception as e:
+        print("비교선 계산 실패(무시):", str(e)[:80])
     for j in jobs:   # 이미 있는 기록에는 V 번호 표시만 새로 맞춰 둬요
         if j["key"] in out["models"] and j.get("vs"):
             out["models"][j["key"]]["vs"] = j["vs"]

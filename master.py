@@ -28,7 +28,7 @@ STATE = config.DATA_DIR / "master_state.json"
 OUT = config.DATA_DIR / "master.json"   # 대시보드 '관리자' 탭이 읽는 파일 (핵심 숫자, 문제, 대화 기록)
 PUBLISH_GAP = 120   # 대화가 있을 때 대시보드에 올리는 최소 간격(초)
 REPORT_AFTER = "17:30"   # 평일 이 시각 이후 첫 확인 때 하루 한 번 총괄 보고
-POLL_SEC = 15            # 새 질문 확인 간격(초)
+POLL_SEC = 4             # 새 질문 확인 간격(초)
 HEARTBEAT_SEC = 240      # 질문이 없어도 이 간격마다 '마스터 작동 중' 표시를 올려요
 IN_BRANCH, OUT_BRANCH = "chat-in", "chat"   # 대시보드가 질문을 적는 가지 / 마스터가 답을 올리는 가지
 CHECK_MIN = 10           # 문제 점검 간격
@@ -319,10 +319,13 @@ def relay_once(st):
             add_outbox(st, "하임님", text, t=qt, id=m["id"])
             ob["busy"] = m["id"]
             ob["alive"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            try:
-                push_outbox(ob)   # 먼저 '질문 받았어요(생각 중)' 를 보여 줘요
-            except Exception as e:
-                print("답 올리기 실패(계속):", str(e)[:80])
+            qn = text.lower()
+            fast = any(any(k in qn for k in kws) for _, kws in INTENTS)   # 정해진 질문은 바로 답이 나와서 '생각 중' 표시를 건너뛰어요
+            if not fast:
+                try:
+                    push_outbox(ob)   # Ollama 가 오래 걸리는 질문만 먼저 '생각 중' 을 보여 줘요
+                except Exception as e:
+                    print("답 올리기 실패(계속):", str(e)[:80])
             try:
                 reply = answer(text)
             except Exception as e:
@@ -434,6 +437,48 @@ def chat_loop():
         time.sleep(POLL_SEC)
 
 
+def selftest():
+    """대시보드 대화가 안 될 때 어디서 막히는지 단계별로 확인해요: python master.py --selftest"""
+    ok = lambda b: "정상" if b else "문제"
+    print("[1] git 실행 / 저장소 위치:", config.BASE_DIR)
+    try:
+        print("    ", _git(["rev-parse", "--is-inside-work-tree"]).decode().strip(), "->", ok(True))
+    except Exception as e:
+        print("     문제:", e, "\n     -> ai-trader 폴더가 git 저장소가 아니거나 git 이 설치돼 있지 않아요.")
+        return
+    try:
+        url = _git(["remote", "get-url", "origin"]).decode().strip()
+        print("[2] origin 주소:", url, "->", ok("ai-trader" in url))
+    except Exception as e:
+        print("[2] origin 없음 ->", e)
+        return
+    try:
+        print("[3] 이름/이메일:", _git(["config", "user.name"]).decode().strip(), _git(["config", "user.email"]).decode().strip(), "-> 정상")
+    except Exception:
+        print("[3] git 이름/이메일이 설정돼 있지 않아요 (답을 올릴 때 커밋을 만들 수 없어요) -> 문제")
+        print('     해결: git config --global user.name "haimwhite"  그리고  git config --global user.email "본인메일"')
+    inbox = fetch_inbox()
+    if inbox is None:
+        print("[4] chat-in 가지 읽기: 아직 없거나 못 읽음. 대시보드에서 질문을 한 번 보내면 만들어져요. (보냈는데도 이 메시지면 토큰 권한 문제)")
+    else:
+        print(f"[4] chat-in 가지 읽기: 정상 (질문 {len(inbox)}개, 처리 안 한 것 {len([m for m in inbox if isinstance(m, dict) and m.get('id') not in _read_json(STATE, {}).get('done', [])])}개)")
+    try:
+        ob = dict(_outbox(_read_json(STATE, {})))
+        ob["alive"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        ob.setdefault("busy", "")
+        push_outbox(ob)
+        print("[5] chat 가지에 올리기: 정상 -> 대시보드 상태가 곧 '작동 중' 으로 바뀌어요")
+    except Exception as e:
+        print("[5] chat 가지에 올리기 실패 -> 문제:", e)
+        print("     깃허브 로그인(자격 증명)이 PC 에서 만료됐을 수 있어요. git push 가 되는지 확인하세요.")
+    try:
+        import llm
+        print("[6] Ollama:", "정상" if llm.chat("한 단어로", "안녕", timeout=30, model=config.OLLAMA_MODEL) else "응답 없음 (자유 질문만 영향)")
+    except Exception as e:
+        print("[6] Ollama 확인 실패:", str(e)[:80])
+    print("점검 끝. 이 결과를 붙여 주세요.")
+
+
 def main():
     if "--chat" in sys.argv:
         return chat_loop()
@@ -446,6 +491,8 @@ def main():
         d = snapshot()
         print("관리자 탭 자료를 갱신했어요:", json.dumps(d.get("key", {}), ensure_ascii=False)[:300])
         return
+    if "--selftest" in sys.argv:
+        return selftest()
     if "--problems" in sys.argv:
         return print(problems_text())
     if "--ask" in sys.argv:
