@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "time": "2026-12-09 16:11:04",
+    "side": "BUY",
+    "code": "068270",
+    "name": "셀트리온",
+    "price": 217217,
+    "qty": 18,
+    "fee": 586,
+    "tax": 0,
+    "pnl": 0,
+    "reason": "AI: 합의 +0.57 (본 전략, Ollama(기본), codeeater-latest, master, R+qwen3-8b, V+codeeater-ft"
+  },
+  {
+    "time": "2026-12-09 16:11:04",
+    "side": "BUY",
+    "code": "086280",
+    "name": "현대글로비스",
+    "price": 213713,
+    "qty": 18,
+    "fee": 577,
+    "tax": 0,
+    "pnl": 0,
+    "reason": "AI: 합의 +0.50 (본 전략, master, R+codeeater-ft-latest, V+codeeater-trader-latest, V4 추세,"
+  }
+]

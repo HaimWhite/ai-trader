@@ -1,24 +1,27 @@
 {
-  "cash": 20000000,
-  "positions": {},
-  "pending": {
+  "cash": 12242097,
+  "positions": {
     "068270": {
-      "side": "BUY",
-      "reason": "합의 +0.57 (본 전략, Ollama(기본), codeeater-latest, master, R+qwen3-8b, V+codeeater-ft",
-      "date": "2026-12-08",
-      "created": "2026-12-09 06:14"
+      "name": "셀트리온",
+      "qty": 18,
+      "avg_price": 217217,
+      "cost_basis": 3910492,
+      "peak": 217217
     },
     "086280": {
-      "side": "BUY",
-      "reason": "합의 +0.50 (본 전략, master, R+codeeater-ft-latest, V+codeeater-trader-latest, V4 추세,",
-      "date": "2026-12-08",
-      "created": "2026-12-08 22:25"
-    },
+      "name": "현대글로비스",
+      "qty": 18,
+      "avg_price": 213713,
+      "cost_basis": 3847411,
+      "peak": 213713
+    }
+  },
+  "pending": {
     "AAPL": {
       "side": "BUY",
       "reason": "합의 +0.43 (본 전략, Ollama(기본), codeeater-ft-latest, codeeater-trader-latest, R+code",
-      "date": "2026-12-08",
-      "created": "2026-12-09 06:14"
+      "date": "2026-12-09",
+      "created": "2026-12-09 16:11"
     }
   }
 }
