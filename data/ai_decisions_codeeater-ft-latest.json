@@ -87,5 +87,17 @@
         "name": "아마존"
       }
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "note": "전략 기준으로 SELL AMZN",
+    "orders": [
+      {
+        "side": "SELL",
+        "code": "AMZN",
+        "reason": "60일 -32.8%로 손실 확대 전환",
+        "name": "아마존"
+      }
+    ]
   }
 ]

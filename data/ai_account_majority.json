@@ -19,9 +19,9 @@
   "pending": {
     "AAPL": {
       "side": "BUY",
-      "reason": "합의 +0.43 (본 전략, Ollama(기본), codeeater-ft-latest, R+codeeater-trader-latest, V4 추",
-      "date": "2026-12-09",
-      "created": "2026-12-10 06:14"
+      "reason": "합의 +0.50 (본 전략, Ollama(기본), codeeater-ft-latest, R+codeeater-trader-latest, V+co",
+      "date": "2026-12-10",
+      "created": "2026-12-10 16:11"
     }
   }
 }

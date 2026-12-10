@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 09:03",
+  "updated": "2026-12-10 16:11",
   "model": "마스터",
   "cash": 20000000,
   "history": [
@@ -176,7 +176,7 @@
       "no": "codeeater-latest"
     }
   ],
-  "report": "2026-12-10 마스터 총괄 보고예요.\n\n[결과]\n본 전략은 -5.72%, 1위 계좌는 '다수결' (+0.99%)예요.\n• 다수결: 20,198,097원 (+0.99%), 보유 2종목\n• R+codeeater-ft-latest: 20,124,911원 (+0.62%), 보유 0종목\n• R+codeeater-trader-latest: 20,095,894원 (+0.48%), 보유 4종목\n• V+codeeater-trader-latest: 20,062,337원 (+0.31%), 보유 4종목\n• master: 20,000,000원 (+0.00%), 보유 0종목\n• R+qwen3-8b: 19,929,915원 (-0.35%), 보유 5종목\n• codeeater-trader-latest: 19,684,087원 (-1.58%), 보유 5종목\n• V+codeeater-ft-latest: 19,576,061원 (-2.12%), 보유 2종목\n• codeeater-ft-latest: 19,323,355원 (-3.38%), 보유 3종목\n• codeeater-latest: 19,277,198원 (-3.61%), 보유 2종목\n• Ollama(기본): 19,085,840원 (-4.57%), 보유 5종목\n• 본 전략: 18,856,678원 (-5.72%), 보유 4종목\n최근 본 전략 거래:  매수 현대글로비스,  매도 삼성바이오로직스,  매수 테슬라\n\n[문제]\n지금 확인된 문제가 없어요.\n\n[의견 · 다수결]\n2026-12-09 기준 합의 점수 1위는 셀트리온 (+0.57)예요. 매수선(+0.40) 이상은 3종목: 셀트리온 +0.57, 현대글로비스 +0.43, 애플 +0.43. 내일 시가 주문: BUY 애플\n• 셀트리온 +0.57 · 찬성: 본 전략, Ollama(기본), codeeater-latest, codeeater-trader-latest, master, V+codeeater-trader-latest, V4 추세, 리서치 호재 · 반대: V+codeeater-ft-latest\n• 현대글로비스 +0.43 · 찬성: 본 전략, master, V+codeeater-trader-latest, V4 추세, 리서치 호재\n• 애플 +0.43 · 찬성: 본 전략, Ollama(기본), codeeater-ft-latest, R+codeeater-trader-latest, V4 추세\n• 의견이 갈려요: 엔비디아 (찬성 codeeater-ft-latest, codeeater-latest, R+qwen3-8b / 반대 codeeater-trader-latest, R+codeeater-trader-latest, 리서치 악재)\n• 의견이 갈려요: 아마존 (찬성 V+codeeater-trader-latest, V4 추세 / 반대 codeeater-ft-latest)\n\n[예상]\n보유 4종목의 과거 비슷했던 날 100번 결과로 보면, 60거래일 뒤 중앙값이 평균 +1.1%, 오른 비율은 평균 54%예요.\n• 애플: 중앙 +3.0% / 오른 비율 58%\n• 셀트리온: 중앙 +1.9% / 오른 비율 57%\n• 현대글로비스: 중앙 +1.1% / 오른 비율 52%\n• 테슬라: 중앙 -1.7% / 오른 비율 47%\n과거 통계일 뿐 보장은 아니에요. 예상은 참고용으로만 봐 주세요.\n\n[코드이터]\n코드이터는 V4 (버전 4개)이고, 이번 주 시험 2259개, 후보 0개예요. 배운 팁 80개, 학습 데이터 1931개(상태 go), FT 버전 FT1, FT2.\n\n모두 가상 계좌 기준이에요. 물어보시려면 '마스터 ...'로 시작해서 보내 주세요.",
+  "report": "2026-12-10 마스터 총괄 보고예요.\n\n[결과]\n본 전략은 -5.62%, 1위 계좌는 '다수결' (+0.95%)예요.\n• 다수결: 20,189,097원 (+0.95%), 보유 2종목\n• V+codeeater-trader-latest: 20,183,314원 (+0.92%), 보유 5종목\n• R+codeeater-ft-latest: 20,104,293원 (+0.52%), 보유 2종목\n• R+codeeater-trader-latest: 20,079,920원 (+0.40%), 보유 5종목\n• master: 20,000,000원 (+0.00%), 보유 0종목\n• R+qwen3-8b: 19,815,477원 (-0.92%), 보유 5종목\n• codeeater-trader-latest: 19,703,186원 (-1.48%), 보유 5종목\n• V+codeeater-ft-latest: 19,524,787원 (-2.38%), 보유 1종목\n• codeeater-latest: 19,331,804원 (-3.34%), 보유 1종목\n• codeeater-ft-latest: 19,313,954원 (-3.43%), 보유 3종목\n• Ollama(기본): 19,184,721원 (-4.08%), 보유 5종목\n• 본 전략: 18,875,379원 (-5.62%), 보유 4종목\n최근 본 전략 거래:  매수 현대글로비스,  매도 삼성바이오로직스,  매수 테슬라\n\n[문제]\n지금 확인된 문제가 없어요.\n\n[의견 · 다수결]\n2026-12-10 기준 합의 점수 1위는 애플 (+0.50)예요. 매수선(+0.40) 이상은 3종목: 애플 +0.50, 셀트리온 +0.43, 현대글로비스 +0.43. 내일 시가 주문: BUY 애플\n• 애플 +0.50 · 찬성: 본 전략, Ollama(기본), codeeater-ft-latest, R+codeeater-trader-latest, V+codeeater-trader-latest, V4 추세\n• 셀트리온 +0.43 · 찬성: 본 전략, Ollama(기본), master, V+codeeater-trader-latest, V4 추세, 리서치 호재 · 반대: codeeater-latest\n• 현대글로비스 +0.43 · 찬성: 본 전략, master, V+codeeater-ft-latest, V+codeeater-trader-latest, V4 추세\n• 의견이 갈려요: 알파벳 (찬성 R+qwen3-8b / 반대 R+codeeater-trader-latest)\n• 의견이 갈려요: 기아 (찬성 codeeater-trader-latest, 리서치 호재 / 반대 R+codeeater-ft-latest)\n\n[예상]\n보유 4종목의 과거 비슷했던 날 100번 결과로 보면, 60거래일 뒤 중앙값이 평균 +0.3%, 오른 비율은 평균 52%예요.\n• 애플: 중앙 +2.2% / 오른 비율 56%\n• 셀트리온: 중앙 +1.8% / 오른 비율 58%\n• 현대글로비스: 중앙 +0.1% / 오른 비율 50%\n• 테슬라: 중앙 -3.0% / 오른 비율 45%\n과거 통계일 뿐 보장은 아니에요. 예상은 참고용으로만 봐 주세요.\n\n[코드이터]\n코드이터는 V4 (버전 4개)이고, 이번 주 시험 2265개, 후보 0개예요. 배운 팁 80개, 학습 데이터 1937개(상태 go), FT 버전 FT1, FT2.\n\n모두 가상 계좌 기준이에요. 물어보시려면 '마스터 ...'로 시작해서 보내 주세요.",
   "panel": {
     "updated": "2026-12-08 19:49",
     "accounts": [
@@ -412,9 +412,9 @@
     "main": {
       "label": "본 전략",
       "kind": "main",
-      "equity": 18856678,
-      "day": -1.04,
-      "ret": -5.72,
+      "equity": 18875379,
+      "day": -0.94,
+      "ret": -5.62,
       "pos": 4,
       "pend": 0,
       "trades": 20,
@@ -423,9 +423,9 @@
     "majority": {
       "label": "다수결",
       "kind": "majority",
-      "equity": 20198097,
-      "day": -0.18,
-      "ret": 0.99,
+      "equity": 20189097,
+      "day": -0.22,
+      "ret": 0.95,
       "pos": 2,
       "pend": 1,
       "trades": 2,
@@ -433,16 +433,16 @@
     },
     "n_ai": 10,
     "best_ai_ret": {
-      "label": "R+codeeater-ft-latest",
-      "val": 0.62
+      "label": "V+codeeater-trader-latest",
+      "val": 0.92
     },
     "best_ai_day": {
       "label": "codeeater-trader-latest",
-      "val": 0.84
+      "val": 0.94
     },
     "worst_ai_ret": {
       "label": "Ollama(기본)",
-      "val": -4.57
+      "val": -4.08
     }
   },
   "problems": []

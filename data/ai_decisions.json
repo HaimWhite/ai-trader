@@ -247,5 +247,23 @@
     "date": "2026-12-09",
     "note": "셀트리온, SK하이닉스, NFLX 손실 작게 자르고 000270 매수",
     "orders": []
+  },
+  {
+    "date": "2026-12-10",
+    "note": "SELL NFLX, BUY NVDA로 포트폴리오 재구성",
+    "orders": [
+      {
+        "side": "SELL",
+        "code": "NFLX",
+        "reason": "손실 확대 방지 및 자원 재배치",
+        "name": "넷플릭스"
+      },
+      {
+        "side": "BUY",
+        "code": "NVDA",
+        "reason": "과거 유사 날 기준 상승 가능성 높음",
+        "name": "엔비디아"
+      }
+    ]
   }
 ]
