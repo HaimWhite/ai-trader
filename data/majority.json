@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 16:11",
+  "updated": "2026-12-11 09:06",
   "model": "다수결",
   "cash": 12242097,
   "history": [
@@ -25,16 +25,16 @@
       "name": "셀트리온",
       "qty": 18,
       "avg": 217217,
-      "price": 220500.0,
-      "pct": 1.51
+      "price": 222000.0,
+      "pct": 2.2
     },
     {
       "code": "086280",
       "name": "현대글로비스",
       "qty": 18,
       "avg": 213713,
-      "price": 221000.0,
-      "pct": 3.41
+      "price": 220500.0,
+      "pct": 3.18
     }
   ],
   "n_trades": 2,
@@ -204,6 +204,13 @@
   "total_weight": 14.0,
   "conflicts": [
     {
+      "code": "AMZN",
+      "name": "아마존",
+      "score": 0.0,
+      "yes": "V+codeeater-trader-latest",
+      "no": "codeeater-ft-latest"
+    },
+    {
       "code": "GOOGL",
       "name": "알파벳",
       "score": 0.0,
@@ -225,13 +232,6 @@
       "no": "codeeater-trader-latest, R+codeeater-trader-latest, 리서치 악재"
     },
     {
-      "code": "AMZN",
-      "name": "아마존",
-      "score": 0.071,
-      "yes": "V+codeeater-trader-latest, V4 추세",
-      "no": "codeeater-ft-latest"
-    },
-    {
       "code": "TSLA",
       "name": "테슬라",
       "score": 0.071,
@@ -248,18 +248,18 @@
   ],
   "report": "2026-12-10 기준 합의 점수 1위는 애플 (+0.50)예요. 매수선(+0.40) 이상은 3종목: 애플 +0.50, 셀트리온 +0.43, 현대글로비스 +0.43. 내일 시가 주문: BUY 애플",
   "panel": {
-    "updated": "2026-12-10 16:11",
+    "updated": "2026-12-11 09:06",
     "accounts": [
       {
         "label": "본 전략",
         "kind": "main",
-        "equity": 18875379,
-        "day": -0.94,
-        "ret": -5.62,
+        "equity": 18769215,
+        "day": -0.56,
+        "ret": -6.15,
         "pos": 4,
         "pend": 0,
         "trades": 20,
-        "last": "2026-12-10"
+        "last": "2026-12-11"
       },
       {
         "label": "Ollama(기본)",
@@ -404,19 +404,19 @@
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-10 16:11:06",
+        "time": "2026-12-11 09:05:39",
         "ok": true,
-        "note": "이번 주 2265개 시험, 후보 0개"
+        "note": "이번 주 2269개 시험, 후보 0개"
       },
       {
         "name": "main",
-        "time": "2026-12-10 16:02:05",
+        "time": "2026-12-11 09:05:41",
         "ok": true,
         "note": "거래 0건, 예약 0건"
       },
       {
         "name": "monitor",
-        "time": "2026-12-10 14:00:30",
+        "time": "2026-12-11 09:05:20",
         "ok": true,
         "note": "감시 2종목"
       },
@@ -448,15 +448,15 @@
     "codeeater": {
       "v": 4,
       "versions": 4,
-      "tests": 2265,
-      "rounds": 4134,
+      "tests": 2269,
+      "rounds": 4474,
       "cands": 0,
       "need": 11.1
     },
     "knowledge": {
       "tips": 80,
       "read": 349,
-      "train": 1937,
+      "train": 1938,
       "train_status": "go",
       "m": [
         "codeeater-trader:m1"
@@ -485,7 +485,12 @@
         },
         {
           "model": "codeeater-trader:latest",
-          "done": 62,
+          "done": 547,
+          "total": 547
+        },
+        {
+          "model": "codeeater-ft:latest",
+          "done": 547,
           "total": 547
         }
       ]
@@ -501,8 +506,8 @@
       "qwen3:8b"
     ],
     "news": {
-      "days": 6,
-      "last": "26.12.10",
+      "days": 7,
+      "last": "26.12.11",
       "research_days": 9,
       "research_date": "2026-12-10"
     }
