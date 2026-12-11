@@ -40,5 +40,17 @@
         "name": "애플"
       }
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "note": "투표 참여 14표 무게, 매수선 +0.40, 매도선 +0.10",
+    "orders": [
+      {
+        "side": "BUY",
+        "code": "AAPL",
+        "reason": "합의 +0.50 (본 전략, Ollama(기본), codeeater-ft-latest, R+codeeater-trader-latest, V+co",
+        "name": "애플"
+      }
+    ]
   }
 ]
