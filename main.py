@@ -330,7 +330,10 @@ def main():
                                   news_list if config.USE_NEWS else None, news_blocked, warnings,
                                   pending_list if trading_allowed else None, prev=prev, holdings=hold_rows)
     # 거래가 있었거나 시세 조회에 실패했을 때만 푸시 알림이 울리게 보냄
-    notify.send(text, mention=bool(new_trades) or bool(failed) or bool(warnings))
+    if trading_allowed or failed or warnings or new_trades:   # 장중 점검(평일 09:00 갱신 등)은 이상이 없으면 알리지 않아요 (08:55 '장이 열렸습니다' 와 겹치지 않게)
+        notify.send(text, mention=bool(new_trades) or bool(failed) or bool(warnings))
+    else:
+        print("장중 점검이라 디스코드 알림은 건너뛰었어요 (이상 없음).")
     status.beat("main", True, f"거래 {len(new_trades)}건, 예약 {len(pending_list)}건")
     lframes = None
     try:   # 타임머신: 지금과 비슷했던 과거 100번의 예상 수익률 (대시보드 '타임머신' 칸)

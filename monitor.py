@@ -61,7 +61,10 @@ def publish_live(broker, quotes, t, fc=None, extra=None):
     uf = config.DATA_DIR / "us_quotes.json"
     if uf.exists():   # 어젯밤 미국 장중 감시가 남긴 마지막 시세 (있으면 16:00 종가 기록보다 최신)
         try:
-            us_last = json.load(open(uf, encoding="utf-8")).get("quotes", {})
+            uj = json.load(open(uf, encoding="utf-8"))
+            age = (t - datetime.strptime(uj.get("updated", "2000-01-01 00:00:00"), "%Y-%m-%d %H:%M:%S")).total_seconds() / 3600
+            # 20시간보다 오래된 시세는 쓰지 않아요 (며칠 전 값이 남아 있으면 일봉 종가보다 오히려 낡아서 손익이 틀어져요)
+            us_last = uj.get("quotes", {}) if 0 <= age <= 20 else {}
         except Exception:
             us_last = {}
     prices, holdings = {}, []

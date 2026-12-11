@@ -37,7 +37,7 @@ REPEAT_TASKS = [
 CE_TASKS = {
     "AITraderCodeEaterScout": "PC 가 켜진 동안 코드이터 쉬지 않고 탐색 (15분마다 확인, 창 없이 조용히)",
     "AITraderCodeEaterWeekly": "금요일 16:15 코드이터 고르기·적용 (버전 상승 + 알림)",
-    "AITraderMaster": "마스터: PC 가 켜진 동안 디스코드 DM 대화('마스터 ...')·문제 알림·평일 17:30 총괄 보고 (15분마다 확인, 창 없이 조용히)",
+    "AITraderMaster": "관리자: PC 가 켜진 동안 디스코드 DM 대화('관리자 ...')·문제 알림·평일 17:30 총괄 보고 (5분마다 확인, 창 없이 조용히)",
 }
 CE_PS = r"""
 foreach ($n in 'AITraderCodeEaterScout','AITraderCodeEaterWeekly','AITraderMaster') { Unregister-ScheduledTask -TaskName $n -Confirm:$false -ErrorAction SilentlyContinue }
@@ -57,7 +57,7 @@ Write-Output 'AITraderCodeEaterWeekly registered'
 $a3 = New-ScheduledTaskAction -Execute 'pythonw.exe' -Argument 'master.py --chat' -WorkingDirectory $d
 $t3a = New-ScheduledTaskTrigger -AtLogOn
 $t3a.Delay = 'PT3M'
-$t3b = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes 15) -RepetitionDuration (New-TimeSpan -Days 3650)
+$t3b = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes 5) -RepetitionDuration (New-TimeSpan -Days 3650)
 Register-ScheduledTask -TaskName AITraderMaster -Action $a3 -Trigger @($t3a,$t3b) -Settings $s1 | Out-Null
 Write-Output 'AITraderMaster registered'
 """

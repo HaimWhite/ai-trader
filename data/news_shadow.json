@@ -12228,5 +12228,85 @@
   "ollama": -2,
   "summary": "젠슨 황 의회 청문회와 AI 칩 밀수 의혹으로 주가 급락",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-11",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 기기 발표로 주가 하락 우려, 단기 약세 악재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-11",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "차세대 배터리 기술 수상 및 상승 마감으로 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-11",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 기기 판매 가능성 언급과 함께 하락세 지속",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-11",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "외국인 대규모 매수 및 기술 수상으로 호재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-11",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 기기 발표로 주가 하락 우려, 단기 약세 악재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-11",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "차세대 배터리 기술 수상 및 상승 마감으로 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-11",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 기기 발표로 주가 하락 우려, 단기 약세 악재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-11",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "차세대 배터리 기술 수상 및 상승 마감으로 호재",
+  "model": "codeeater:latest"
  }
 ]

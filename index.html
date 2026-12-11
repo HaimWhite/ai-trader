@@ -1220,7 +1220,7 @@ function renderMajority(){
 }
 { const _r2 = render; render = function(){ try{ _r2(); } finally { try{ renderMajority(); }catch(e){ const b = $("mbox"); if(b) b.innerHTML = '<div class="err">다수결 표시 오류: ' + esc(e.message) + "</div>"; } } }; }
 
-/* ---------- 관리자 탭: 핵심 숫자 + 문제 + 마스터 대화 + 통합 현황 ---------- */
+/* ---------- 관리자 탭: 핵심 숫자 + 문제 + 관리자 대화 + 통합 현황 ---------- */
 function renderAdmin(){
   const box = $("abox"), a = D.adm, m = D.majority, P = (m && m.panel) || {};
   if(!box) return;
@@ -1229,7 +1229,7 @@ function renderAdmin(){
   const dayPct = r => r && r.day != null ? sign(r.day) : "-";
   const card = (l, v, s, c) => `<div class="card"><div class="l">${l}</div><div class="v ${c || ""}">${v}</div><div class="s sub">${s || ""}</div></div>`;
   let h = "<h2>관리자 · 오늘 꼭 볼 것</h2>";
-  h += `<div class="sub">${a ? "마스터 갱신 " + esc(a.updated || "-") : "아직 마스터 자료가 없어요. PC에서 python master.py --snapshot 을 실행한 뒤 .\\update_all.bat 을 실행하세요."}</div>`;
+  h += `<div class="sub">${a ? "관리자 갱신 " + esc(a.updated || "-") : "아직 관리자 자료가 없어요. PC에서 python master.py --snapshot 을 실행한 뒤 .\\update_all.bat 을 실행하세요."}</div>`;
   const nprob = a && a.problems ? a.problems.length : 0;
   h += '<div class="mgrid">' + [
     card("오늘 수익률 (본 전략)", mainRow ? dayPct(mainRow) : "-", mainRow ? won(mainRow.equity) : "", mainRow && mainRow.day != null ? cls(mainRow.day) : ""),
@@ -1266,7 +1266,7 @@ function renderAdmin(){
 }
 { const _r3 = render; render = function(){ try{ _r3(); } finally { try{ renderAdmin(); mDraw(); }catch(e){ const b = $("abox"); if(b) b.innerHTML = '<div class="err">관리자 탭 표시 오류: ' + esc(e.message) + "</div>"; } } }; }
 
-/* ---------- 마스터 대화창: 깃허브 가지로 주고받아요 (질문은 chat-in 가지, 답은 chat 가지) ---------- */
+/* ---------- 관리자 대화창: 깃허브 가지로 주고받아요 (질문은 chat-in 가지, 답은 chat 가지) ---------- */
 const MREPO = "HaimWhite/ai-trader";
 const MAPI = () => { try{ return localStorage.getItem("mapi") || "https://api.github.com"; }catch(e){ return "https://api.github.com"; } };
 let MTOK = "";
@@ -1320,7 +1320,7 @@ function mMerge(lists){
   const seen = new Set(), out = [];
   lists.flat().forEach(c => {
     if(!c || !c.text) return;
-    const k1 = c.who + "|" + c.t + "|" + String(c.text).slice(0, 40), k2 = c.id ? "i" + c.id + c.who : null;
+    const k1 = (c.who === "관리자" ? "관리자" : c.who) + "|" + c.t + "|" + String(c.text).slice(0, 40), k2 = c.id ? "i" + c.id + (c.who === "관리자" ? "관리자" : c.who) : null;
     if(seen.has(k1) || (k2 && seen.has(k2))) return;
     seen.add(k1); if(k2) seen.add(k2);
     out.push(c);
@@ -1340,15 +1340,15 @@ function mDraw(){
   all.slice(-300).forEach(c => {
     const d = String(c.t).slice(0, 10);
     if(d !== day){ day = d; html += `<div class="sub" style="text-align:center;margin:8px 0 2px">${esc(d)}</div>`; }
-    html += `<div class="msg ${c.who === "하임님" ? "me" : ""}"><div class="w">${esc(c.who)} · ${esc(String(c.t).slice(11))}</div>${esc(c.text)}</div>`;
+    html += `<div class="msg ${c.who === "하임님" ? "me" : ""}"><div class="w">${esc(c.who === "관리자" ? "관리자" : c.who)} · ${esc(String(c.t).slice(11))}</div>${esc(c.text)}</div>`;
   });
   if(!all.length) html = '<div class="empty">아직 대화가 없어요. 아래에 "오늘 결과 어때?" 처럼 물어보세요.</div>';
-  if(MCHAT.busy) html += '<div class="msg"><div class="w">마스터</div>생각하는 중이에요...</div>';
-  else if(MPEND.length) html += '<div class="msg"><div class="w">마스터</div>질문을 보냈어요. 마스터가 확인하면 답이 나와요 (보통 1분 안).</div>';
+  if(MCHAT.busy) html += '<div class="msg"><div class="w">관리자</div>생각하는 중이에요...</div>';
+  else if(MPEND.length) html += '<div class="msg"><div class="w">관리자</div>질문을 보냈어요. 관리자가 확인하면 답이 나와요 (보통 1분 안).</div>';
   box.innerHTML = html;
   if(near || MPEND.length) box.scrollTop = box.scrollHeight;
   const age = MCHAT.alive ? (Date.now() - Date.parse(String(MCHAT.alive).replace(" ", "T"))) / 6e4 : null;
-  st.textContent = MERR || (age == null ? "마스터 상태를 아직 못 받았어요. (지난 대화 " + all.length + "개)" : age < 12 ? "마스터 작동 중 (" + Math.max(0, Math.round(age)) + "분 전 확인) · 지난 대화 " + all.length + "개" : "마스터가 응답하지 않아요 (PC 가 켜졌는지, 마스터 작업이 돌고 있는지 확인해 주세요). 질문은 남겨 두면 켜질 때 답해요.");
+  st.textContent = MERR || (age == null ? "관리자 상태를 아직 못 받았어요. (지난 대화 " + all.length + "개)" : age < 12 ? "관리자 작동 중 (" + Math.max(0, Math.round(age)) + "분 전 확인) · 지난 대화 " + all.length + "개" : "관리자가 응답하지 않아요 (PC 가 켜졌는지, 관리자 작업이 돌고 있는지 확인해 주세요). 질문은 남겨 두면 켜질 때 답해요.");
   st.style.color = MERR || (age != null && age >= 12) ? "var(--up)" : "var(--sub)";
 }
 function mTokStore(){
@@ -1403,9 +1403,9 @@ function mInit(){
   const c = $("achat");
   if(!c) return;
   mTokPick();
-  c.innerHTML = '<h2>마스터와의 대화</h2><div class="sub" id="mstat">불러오는 중...</div><div class="chat" id="mmsgs" style="margin-top:6px"></div>' +
+  c.innerHTML = '<h2>관리자와의 대화</h2><div class="sub" id="mstat">불러오는 중...</div><div class="chat" id="mmsgs" style="margin-top:6px"></div>' +
     '<div class="cin"><input id="minput" placeholder="예) 오늘 결과 어때? / 문제 있어? / 예상 알려줘 / 뭐 살까?" maxlength="300"><button id="msend">보내기</button></div><div id="mtok"></div>' +
-    '<div class="sub" style="margin-top:6px">답은 PC 의 마스터가 만들어서 올려요 (PC 가 켜져 있어야 해요). 저장된 숫자를 그대로 알려 주고, 가상 계좌 기준이에요.</div>';
+    '<div class="sub" style="margin-top:6px">답은 PC 의 관리자가 만들어서 올려요 (PC 가 켜져 있어야 해요). 저장된 숫자를 그대로 알려 주고, 가상 계좌 기준이에요.</div>';
   const send = async () => {
     const inp = $("minput"), text = inp.value.trim();
     if(!text || MSENDING) return;
