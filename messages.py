@@ -163,9 +163,9 @@ def _ce_lines():
     """코드이터 학습 데이터가 얼마나 쌓였는지 한 줄 (파인튜닝 결정 기준 대비)"""
     try:
         import codeknow
-        n = codeknow.train_count()
+        n = codeknow.new_count()
         goal = codeknow.TRAIN_ALERT
-        return ["", f"코드이터 학습 데이터는 {n:,}개 쌓였습니다. (파인튜닝 검토 기준 {goal:,}개의 {min(100, n * 100 // goal)}%)"]
+        return ["", f"코드이터 학습 데이터는 마지막 파인튜닝 이후 {n:,}개 쌓였습니다. (파인튜닝 검토 기준 {goal:,}개의 {min(100, n * 100 // goal)}%)"]
     except Exception:
         return []
 

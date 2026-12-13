@@ -917,7 +917,7 @@ function render(){
     const imp = (a, b) => (mt(b).cal > 0 && mt(a).cal != null) ? (mt(a).cal / mt(b).cal - 1) * 100 : null, fp = v => v == null ? "-" : (v >= 0 ? "+" : "") + v.toFixed(0) + "%";
     const eV = CE.engine && CE.engine.versions && CE.engine.versions.length ? CE.engine.versions[CE.engine.versions.length - 1].e : null, mV = D.ck && (D.ck.models || []).length ? D.ck.models[D.ck.models.length - 1].m : null,
       plI = D.pl && D.pl.items ? D.pl.items : [], plOn = plI.filter(x => x.status === "installed").length, plWait = plI.filter(x => x.status === "pending").length,
-      trN = D.ck && D.ck.train ? (D.ck.train.count || 0) : 0, bar = f => `<span style="display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100, f * 100).toFixed(0)}%;background:#10b981"></span></span>`,
+      trN = D.ck && D.ck.train ? (D.ck.train.new ?? D.ck.train.count ?? 0) : 0, bar = f => `<span style="display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100, f * 100).toFixed(0)}%;background:#10b981"></span></span>`,
       chip = (t, on) => `<span style="padding:3px 10px;border-radius:12px;border:1px solid var(--line);font-size:13px;${on ? "font-weight:700" : "opacity:.6"}">${t}</span>`;
     const LA = D.la || {}, laWait = (LA.pending || []).filter(x => x.status === "pending");
     const ftOn = !!((D.ai && [D.ai].concat(D.ai.others || []).some(x => /codeeater-ft/i.test(x.model || "") && x.mode !== "v" && x.mode !== "r")));
@@ -968,7 +968,7 @@ function render(){
     } else { $("ceenghd").textContent = ""; $("ceeng").innerHTML = ""; $("cenotes").innerHTML = ""; }
     const CK = D.ck;
     if(CK && (CK.tips || []).length + ((CK.stats || {}).read || 0) > 0){
-      const stt = CK.stats || {}, md = (CK.models || [])[(CK.models || []).length - 1], tc = (CK.train || {}).count || 0;
+      const stt = CK.stats || {}, md = (CK.models || [])[(CK.models || []).length - 1], tc = (CK.train || {}).new ?? (CK.train || {}).count ?? 0;
       $("ceknowhd").innerHTML = `📚 지식 창고 · 읽은 코드 <b>${stt.read || 0}개</b> (위험해서 거른 것 ${stt.rejected || 0}개, 점수가 낮아 버린 것 ${stt.low || 0}개) → 저장한 팁 <b>${(CK.tips || []).length}개</b>`
         + `<br>🧠 두뇌(codeeater-trader): ${md ? "<b>M" + md.m + "</b> (" + esc(md.date) + ", 팁 " + md.tips_in + "개 반영)" : "아직 만들지 않았어요 (팁 3개 이상 쌓이면 금요일에 만들어요)"} · 📈 파인튜닝 준비: 학습 데이터 <b>${tc}/1000</b> (${Math.min(100, Math.floor(tc / 10))}%) <span style="display:inline-block;width:90px;height:7px;border-radius:4px;background:var(--line);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100, tc / 10)}%;background:#10b981"></span></span>${tc >= 1000 ? " ✅ 파인튜닝을 해볼 만한 양이에요" : " · 1000개가 되면 파인튜닝 할지 물어봐요"} · 🧩 플러그인 초안 ${(CK.drafts || []).length}개 (설치 안 함)`
         + `<br>🔎 다음에 찾아볼 검색어: ${(CK.queue || []).length ? esc(CK.queue.slice(0, 4).join(", ")) : "기본 목록에서 고름"}<br><span class="sub">자유 라이선스(MIT·Apache 등) 파이썬 코드만 읽고, 실행은 하지 않아요. 점수 6점 이상만 저장해요.</span>`;
@@ -1421,7 +1421,9 @@ function mInit(){
     MSENDING = false; $("msend").disabled = false;
   };
   $("msend").onclick = send;
-  $("minput").addEventListener("keydown", e => { if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); send(); } });
+  $("minput").addEventListener("keydown", e => { if(e.key !== "Enter") return; e.preventDefault();
+    if(e.isComposing || e.keyCode === 229) setTimeout(send, 40);   // PC 에서 한글을 치는 중 엔터를 누르면 마지막 글자 확정과 전송이 한 번에 안 되던 문제: 확정된 뒤에 보내요
+    else send(); });
   mTokenUI(); mDraw(); mPoll();
 }
 mInit();

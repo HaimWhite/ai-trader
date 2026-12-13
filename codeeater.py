@@ -64,6 +64,7 @@ MA_LIST = sorted(set(ALL["short"]) | set(ALL["long"]) | {config.SHORT_MA, config
 ENGINE_DEFAULT = {"genes": 2, "crossover": False, "local": False, "wide": False, "wf": False}
 ENGINE_GRID = {"genes": [1, 2, 3], "crossover": [False, True], "local": [False, True], "wide": [False, True], "wf": [False, True]}
 ENGINE_GAIN = 0.10       # 탐색 방식은 검증 구간 품질이 10% 이상 좋을 때만 교체
+MIN_GENES_MAX = 3        # 스스로 변형할 때 한 번에 바꾸는 설정 수의 최대 (1~3곳, 많이 바꿀수록 더 자주)
 ENGINE_MIN_RECS = 40     # 탐색 방식을 평가하려면 최소 이만큼의 후보를 시험해 봐야 해요
 START_I = max(MA_LIST) + 2
 
@@ -265,7 +266,7 @@ def neighbors(g, grid, rnd):
     return out
 
 
-def gen_candidates(cur, pool_cands, opts, rnd, k):
+def gen_candidates(cur, pool_cands, opts, rnd, k, skip=None):
     """탐색 방식(opts)에 따라 후보를 만들어요: 변형 / 좋은 후보 섞기 / 좋은 후보 주변 탐색"""
     grid = ALL if opts.get("wide") else GRID
     keys = list(grid)
@@ -273,7 +274,7 @@ def gen_candidates(cur, pool_cands, opts, rnd, k):
     n_cross = k // 3 if opts.get("crossover") and tops else 0
     n_local = k // 3 if opts.get("local") else 0
     n_mut = k - n_cross - n_local
-    out, seen = [], {key_of(cur)}
+    out, seen = [], {key_of(cur)} | set(skip or ())   # 이번 주 이미 시험한 설정은 다시 만들지 않아요 (그래야 시험할 새 후보가 계속 나와요)
 
     def add(g):
         if valid(g) and key_of(g) not in seen:
@@ -283,7 +284,9 @@ def gen_candidates(cur, pool_cands, opts, rnd, k):
         if len(out) >= n_mut:
             break
         g = dict(cur)
-        for key in rnd.sample(keys, rnd.randint(1, opts.get("genes", 2))):
+        gmax = max(opts.get("genes", 2), MIN_GENES_MAX)   # 한 곳·두 곳 변형은 이미 거의 다 시험돼서, 세 곳까지 같이 바꾸는 변형을 더 자주 만들어요
+        nch = rnd.choices(range(1, gmax + 1), weights=[1, 2, 4][:gmax] + [4] * max(0, gmax - 3))[0]
+        for key in rnd.sample(keys, min(nch, len(keys))):
             g[key] = rnd.choice(grid[key])
         add(g)
     parents = [cur] + tops
@@ -487,7 +490,7 @@ def scoreboard(st):
     try:
         kn = codeknow.read()
         ms = kn.get("models") or []
-        n = (kn.get("train") or {}).get("count", 0)
+        n = (kn.get("train") or {}).get("new", (kn.get("train") or {}).get("count", 0))
         m_txt = f"M{ms[-1]['m']}" if ms else "M없음"
     except Exception:
         n, m_txt = 0, "M?"
@@ -634,7 +637,7 @@ def scout(st, ctx, args, repos_n=2, n_mut=10, gh=True):
                     cands.append((g, f"깃허브 {r['full']} (★{r['stars']})", it["summary"]))
                     n_git += 1
     tried = 0
-    for g in gen_candidates(cur["genome"], pool["cands"], arm["opts"], rnd, n_mut):
+    for g in gen_candidates(cur["genome"], pool["cands"], arm["opts"], rnd, n_mut, skip=pool["tested"]):
         cands.append((g, "스스로 변형 시험", "", akey))
     cands = [x if len(x) == 4 else (*x, None) for x in cands]
     print(f"이번 탐색 방식: E{eng['versions'][-1]['e']} 기준 {'(지금 방식)' if akey == ekey(eng['versions'][-1]['opts']) else '(새 방식 시험: ' + describe_engine(arm['opts']) + ')'}")

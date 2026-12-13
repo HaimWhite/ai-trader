@@ -141,7 +141,7 @@ def codeeater_text():
     vers, pool = ce.get("versions") or [], ce.get("pool") or {}
     tr = kn.get("train") or {}
     return (f"코드이터는 V{vers[-1]['v'] if vers else '-'} (버전 {len(vers)}개)이고, 이번 주 시험 {pool.get('tests', 0)}개, 후보 {len(pool.get('cands') or [])}개예요. "
-            f"배운 팁 {len(kn.get('tips') or [])}개, 학습 데이터 {tr.get('count', 0)}개(상태 {tr.get('status') or '-'}), FT 버전 {', '.join('FT%d' % f['f'] for f in kn.get('ft') or []) or '없음'}.")
+            f"배운 팁 {len(kn.get('tips') or [])}개, 학습 데이터 {tr.get('new', tr.get('count', 0))}개(마지막 파인튜닝 이후, 상태 {tr.get('status') or '-'}), FT 버전 {', '.join('FT%d' % f['f'] for f in kn.get('ft') or []) or '없음'}.")
 
 
 def problems_text():

@@ -51,7 +51,8 @@ def write(k):
     config.DATA_DIR.mkdir(exist_ok=True)
     k["tips"], k["rejected"], k["seen"], k["used"] = k["tips"][-80:], k["rejected"][-40:], k["seen"][-400:], k["used"][-40:]
     k["updated"] = datetime.now().strftime("%Y-%m-%d %H:%M")
-    k["train"]["count"] = train_count()
+    k["train"]["count"] = train_count()   # 지금까지 쌓인 전체
+    k["train"]["new"] = max(0, k["train"]["count"] - (k["train"].get("base") or 0))   # 마지막 파인튜닝 이후 새로 쌓인 수 (알림·표시는 이 숫자 기준)
     with open(KNOW, "w", encoding="utf-8") as f:
         json.dump(k, f, ensure_ascii=False, separators=(",", ":"))
 
@@ -221,6 +222,25 @@ def train_count():
         return 0
 
 
+def new_count(k=None):
+    """마지막 파인튜닝 이후 새로 쌓인 학습 데이터 수 (파인튜닝이 끝나면 0부터 다시 세요)."""
+    try:
+        base = ((k or read()).get("train") or {}).get("base") or 0
+    except Exception:
+        base = 0
+    return max(0, train_count() - base)
+
+
+def reset_after_ft(k):
+    """파인튜닝이 끝났을 때: 숫자를 0부터 다시 세고, 질문·승인 상태도 처음으로 돌려요."""
+    t = k["train"]
+    t["base"] = min(train_count(), t.get("prepared_n") or train_count())   # 학습용 파일을 만든 시점까지가 이번 학습에 쓰인 데이터
+    for key in ("prepared_n", "msg_id", "asked_n", "asked_date"):
+        t[key] = None
+    t["status"] = ""
+    t["acked"] = []
+
+
 def record_trial(cur_desc, cur_cal, diff, m, passed):
     """코드이터의 시험 한 건을 '설정 변경 → 성적' 문제·정답 쌍으로 쌓아요 (우리 시스템에서 나온 실제 결과)."""
     pct = (m["cal"] / cur_cal - 1) * 100 if cur_cal else 0
@@ -337,7 +357,7 @@ def weekly(k, model=None):
             msgs.append("다음에 찾아볼 검색어를 스스로 정했어요: " + ", ".join(kws))
     except Exception:
         pass
-    n = train_count()
+    n = new_count()
     if n < TRAIN_ALERT:
         msgs.append(f"학습 데이터 {n}/{TRAIN_ALERT}개 ({n * 100 // TRAIN_ALERT}%) 모였어요. {TRAIN_ALERT}개가 되면 파인튜닝을 할지 여쭤볼게요.")
     return msgs
@@ -375,7 +395,7 @@ def ask_finetune(k):
     """학습 데이터가 기준을 넘으면 '파인튜닝 할까요?' 를 디스코드로 한 번 물어봐요. 보냈으면 True."""
     import notify
     t = k["train"]
-    n = train_count()
+    n = new_count(k)
     need = TRAIN_ALERT if not t.get("asked_n") else t["asked_n"] + TRAIN_RETRY
     if t.get("status") in ("asked", "go") or n < need:
         return False
@@ -412,6 +432,7 @@ def sync_ft():
         subprocess.run(["ollama", "cp", "codeeater-ft:latest", f"codeeater-ft:f{n}"], capture_output=True, timeout=60, creationflags=flags)
     except Exception:
         pass
+    reset_after_ft(k)
     fts.append({"f": n, "tag": f"codeeater-ft:f{n}", "digest": cur["digest"], "date": datetime.now().strftime("%Y-%m-%d"), "data_n": (k.get("train") or {}).get("count", 0)})
     write(k)
     msg = f"파인튜닝 모델 **FT{n}** 을 찾았어요 (학습 데이터 {fts[-1]['data_n']}개 시점). 이름표 codeeater-ft:f{n} 으로 보관해 둘게요."
@@ -439,6 +460,7 @@ def poll_finetune():
         if mm.group(1) == "진행":
             a, b, c = prepare_dataset()
             t["status"] = "go"
+            t["prepared_n"] = train_count()
             out.append(f"좋아요! 학습 데이터를 정리했어요: 학습용 {a}개, 평가용 {b}개 (통과 사례 {c}개, 같은 문제는 한 번만). 파일은 data/ce_train_ready.jsonl 과 data/ce_train_eval.jsonl 이에요. Claude 와 대화창에서 '파인튜닝 안내' 라고 말씀해 주시면 Colab 순서를 쉬운 말로 안내해 드려요. 끝나면 새 모델은 별도 가상 계좌로 비교해 보세요.")
         else:
             t["status"] = "hold"
@@ -456,9 +478,15 @@ if __name__ == "__main__":
     if "--prepare" in sys.argv:   # python codeknow.py --prepare : 지금 쌓인 학습 데이터를 파인튜닝용으로 정리해요 (학습용·평가용 파일)
         a, b, c = prepare_dataset()
         kk["train"]["status"] = "go"
+        kk["train"]["prepared_n"] = train_count()
         write(kk)
         print(f"정리 완료: 학습용 {a}개 (data/ce_train_ready.jsonl), 평가용 {b}개 (data/ce_train_eval.jsonl), 통과 사례 {c}개")
         print("학습용이 100개 미만이면 모델이 거의 못 배워요. 그래도 과정을 연습해 보는 용도로는 괜찮아요.")
+    elif "--reset-train" in sys.argv:   # python codeknow.py --reset-train : 파인튜닝을 이미 끝냈는데 숫자가 안 줄었을 때, 지금까지를 '학습 끝'으로 보고 0부터 다시 세요
+        kk["train"]["prepared_n"] = None   # 지금까지 쌓인 전체를 학습에 쓴 것으로 봐요
+        reset_after_ft(kk)
+        write(kk)
+        print(f"초기화 완료: 전체 {train_count()}개 중 새로 쌓인 것 {new_count(kk)}개, 상태 처음으로")
     elif "--build" in sys.argv:   # python codeknow.py --build : 지금 가진 팁으로 두뇌(M)를 바로 만들어요 (팁이 적으면 효과도 작아요)
         res = build_model(kk, force=True)
         write(kk)

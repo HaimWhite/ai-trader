@@ -227,7 +227,7 @@ def panel(prices=None):
     return {"updated": datetime.now().strftime("%Y-%m-%d %H:%M"), "accounts": rows, "tasks": tasks,
             "codeeater": {"v": vers[-1]["v"] if vers else None, "versions": len(vers), "tests": pool.get("tests"), "rounds": pool.get("rounds"),
                           "cands": len(pool.get("cands") or []), "need": pool.get("need")},
-            "knowledge": {"tips": len(kn.get("tips") or []), "read": (kn.get("stats") or {}).get("read", 0), "train": (kn.get("train") or {}).get("count", 0),
+            "knowledge": {"tips": len(kn.get("tips") or []), "read": (kn.get("stats") or {}).get("read", 0), "train": (kn.get("train") or {}).get("new", (kn.get("train") or {}).get("count", 0)),
                           "train_status": (kn.get("train") or {}).get("status", ""), "m": [m.get("tag") for m in kn.get("models") or []],
                           "ft": ["FT%d" % f["f"] for f in kn.get("ft") or []]},
             "bt": {"weeks": bt.get("total_weeks", 0), "period": bt.get("period"), "models": prog},
