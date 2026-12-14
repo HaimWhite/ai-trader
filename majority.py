@@ -43,7 +43,8 @@ def _ai_label(path_name):
 
 
 def _ai_files():
-    return sorted(p for p in config.DATA_DIR.glob("ai_account*.json") if p.name != f"ai_account{SLUG}.json")
+    old = {"ai_account_master.json", f"ai_account{SLUG}.json"}   # 처음 만들 때 이름이 master 였던 계좌의 낡은 파일은 투표·현황에서 빼요
+    return sorted(p for p in config.DATA_DIR.glob("ai_account*.json") if p.name not in old)
 
 
 def gather_votes(frames, day):
