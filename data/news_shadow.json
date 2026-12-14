@@ -14628,5 +14628,85 @@
   "ollama": 0,
   "summary": "주가 하락에 따른 인재 유치를 위한 주식 보상 확대 관련 뉴스로 판단 불가",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-14",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "AI 경쟁과 신제품 기대감 있지만, 나스닥 하락 우려로 중립",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-14",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 2,
+  "summary": "mRNA·바이오시밀러 호재로 주가 상승 기대",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-14",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "AI 경쟁과 주가 변동성으로 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-14",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 2,
+  "summary": "5공장 효과 기대로 목표가 200만원 상향",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-14",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "AI 경쟁과 신제품 기대감 있지만, 나스닥 하락 우려로 중립",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-14",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 2,
+  "summary": "mRNA·바이오시밀러 호재로 주가 상승 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-14",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "AI 경쟁과 신제품 기대감 있지만, 나스닥 하락 우려로 중립",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-14",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 2,
+  "summary": "mRNA 생산 및 5공장 효과로 주가 상승 기대",
+  "model": "codeeater:latest"
  }
 ]
