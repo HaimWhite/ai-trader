@@ -1,8 +1,8 @@
-"""타임머신: '지금과 비슷했던 과거 100번'을 찾아서 그때 샀다면 얼마나 올랐는지 보고, 예상 수익률을 적어줍니다.
+"""타임머신: '지금과 비슷했던 과거 250번'을 찾아서 그때 샀다면 얼마나 올랐는지 보고, 예상 수익률을 적어줍니다.
   python time_machine.py                    오늘 상승 추세인 종목 + 보유 종목
-  python time_machine.py --codes=005930,NVDA   원하는 종목만      --all  30종목 전부      --n=100  비슷한 과거 횟수
+  python time_machine.py --codes=005930,NVDA   원하는 종목만      --all  30종목 전부      --n=250  비슷한 과거 횟수
 ① 과거 타임머신: 30종목의 모든 날 중 '지금 이 종목의 상태(최근 5·20·60일 등락, 20일선·120일선 위치, 고점 대비 하락, 변동성)'와
-   가장 비슷했던 날 n(100)개를 골라요. 같은 종목의 비슷한 날이 며칠 연속이면 하나로 쳐요(10거래일 간격).
+   가장 비슷했던 날 n(250)개를 골라요. 같은 종목의 비슷한 날이 며칠 연속이면 하나로 쳐요(10거래일 간격).
    그날 다음 날 시가에 샀다면 20·30·60·90·120거래일 뒤에 얼마였는지의 분포(중앙값·하위10%·상위10%·오른 비율)를 보여줘요.
 ② 미래 시뮬레이션: 그 종목의 최근 2년 일별 등락을 무작위로 이어 붙여 60거래일 미래를 1000번 만들어요(과거의 상승 추세는 빼고 변동성만 씀).
    60일 뒤 범위와, 중간에 손절선(-7%)에 닿을 확률을 보여줘요.
@@ -141,7 +141,10 @@ def long_frames(frames):
     return out
 
 
-def run(frames, codes=None, all_=False, n=100):
+N_SIMILAR = 250   # 지금과 비슷했던 과거 날을 몇 개까지 볼지 (너무 늘리면 덜 비슷한 날이 섞여요)
+
+
+def run(frames, codes=None, all_=False, n=N_SIMILAR):
     table = build_table(frames)
     items, held = [], set()
     f = config.DATA_DIR / "account.json"
@@ -185,7 +188,7 @@ def show(out):
 
 
 def main():
-    codes, all_, n = None, "--all" in sys.argv, 100
+    codes, all_, n = None, "--all" in sys.argv, N_SIMILAR
     for a in sys.argv[1:]:
         if a.startswith("--codes="):
             codes = a.split("=", 1)[1].split(",")

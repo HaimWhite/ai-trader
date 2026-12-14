@@ -125,7 +125,7 @@ def expected_text():
     if held:
         med = sum(i["analog"]["h60"]["median"] for i in held) / len(held)
         up = sum(i["analog"]["h60"]["up"] for i in held) / len(held)
-        lines.append(f"보유 {len(held)}종목의 과거 비슷했던 날 100번 결과로 보면, 60거래일 뒤 중앙값이 평균 {med:+.1f}%, 오른 비율은 평균 {up:.0f}%예요.")
+        lines.append(f"보유 {len(held)}종목의 과거 비슷했던 날 250번 결과로 보면, 60거래일 뒤 중앙값이 평균 {med:+.1f}%, 오른 비율은 평균 {up:.0f}%예요.")
         lines += [f"• {i['name']}: 중앙 {i['analog']['h60']['median']:+.1f}% / 오른 비율 {i['analog']['h60']['up']:.0f}%" for i in held[:6]]
     else:
         lines.append("지금 본 전략이 보유한 종목이 없어서 보유 기준 예상은 없어요.")

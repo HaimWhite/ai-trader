@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 22:52",
+  "updated": "2026-12-14 23:32",
   "model": "다수결",
   "cash": 12242097,
   "history": [
@@ -273,7 +273,7 @@
   ],
   "report": "2026-12-14 기준 합의 점수 1위는 셀트리온 (+0.61)예요. 매수선(+0.40) 이상은 2종목: 셀트리온 +0.61, 현대글로비스 +0.54. 내일 시가 주문: BUY 애플",
   "panel": {
-    "updated": "2026-12-14 22:52",
+    "updated": "2026-12-14 23:32",
     "accounts": [
       {
         "label": "본 전략",
@@ -406,25 +406,25 @@
       },
       {
         "name": "backtest",
-        "time": "2026-12-14 09:16:00",
+        "time": "2026-12-14 22:53:03",
         "ok": true,
         "note": "20일/120일 이동평균 · 손절 -7% · 추적 손절 20% · 갭 잦은 종목 건너뜀(7%x3회) · 동시 보유 5종목"
       },
       {
         "name": "codeeater",
-        "time": "2026-12-05 03:30:17",
+        "time": "2026-12-14 23:07:01",
         "ok": true,
-        "note": "V4, 이번 주 2295개 시험"
+        "note": "V4, 이번 주 2277개 시험"
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-14 22:51:40",
+        "time": "2026-12-14 23:32:16",
         "ok": true,
-        "note": "이번 주 2277개 시험, 후보 0개"
+        "note": "이번 주 1661개 시험, 후보 2개"
       },
       {
         "name": "main",
-        "time": "2026-12-14 22:45:57",
+        "time": "2026-12-14 23:25:48",
         "ok": true,
         "note": "거래 0건, 예약 1건"
       },
@@ -460,7 +460,7 @@
       },
       {
         "name": "관리자 대화",
-        "time": "2026-12-14 22:51:16",
+        "time": "2026-12-14 23:30:39",
         "ok": true,
         "note": "작동 중"
       }
@@ -468,18 +468,19 @@
     "codeeater": {
       "v": 4,
       "versions": 4,
-      "tests": 2277,
-      "rounds": 7052,
-      "cands": 0,
-      "need": 11.1
+      "tests": 1661,
+      "rounds": 69,
+      "cands": 2,
+      "need": 10.7
     },
     "knowledge": {
       "tips": 80,
       "read": 349,
-      "train": 4,
+      "train": 496,
       "train_status": "",
       "m": [
-        "codeeater-trader:m1"
+        "codeeater-trader:m1",
+        "codeeater-trader:m2"
       ],
       "ft": [
         "FT1",
@@ -523,6 +524,7 @@
       "codeeater-ft:latest",
       "codeeater-trader:latest",
       "codeeater-trader:m1",
+      "codeeater-trader:m2",
       "codeeater:latest",
       "qwen3-vl:4b",
       "qwen3:8b"

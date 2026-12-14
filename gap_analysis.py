@@ -14,7 +14,9 @@ import config
 def row(name, curve, expo, dates, start):
     c = np.array(curve[start:], dtype=float)
     m = bt.metrics(c, dates)
-    return {"name": name, "final": m["final"], "total": m["total_return"], "cagr": m["cagr"], "mdd": m["mdd"], "expo": float(np.mean(expo[start:])) * 100 if expo else None}
+    mid = len(c) // 2
+    h1, h2 = (c[mid] / c[0] - 1) * 100, (c[-1] / c[mid] - 1) * 100   # 앞 절반·뒤 절반 기간의 수익률 (한쪽 기간에서만 좋은 설정은 운일 수 있어요)
+    return {"h1": h1, "h2": h2, "name": name, "final": m["final"], "total": m["total_return"], "cagr": m["cagr"], "mdd": m["mdd"], "expo": float(np.mean(expo[start:])) * 100 if expo else None}
 
 
 def run(frames=None):
@@ -28,7 +30,9 @@ def run(frames=None):
     rows = []
     hold = bt.benchmark_curve(data, start)
     mh = bt.metrics(hold, dates)
-    rows.append({"name": "단순 보유 (참고)", "final": mh["final"], "total": mh["total_return"], "cagr": mh["cagr"], "mdd": mh["mdd"], "expo": 100.0})
+    hv = np.array(hold, dtype=float)
+    hm = len(hv) // 2
+    rows.append({"h1": (hv[hm] / hv[0] - 1) * 100, "h2": (hv[-1] / hv[hm] - 1) * 100, "name": "단순 보유 (참고)", "final": mh["final"], "total": mh["total_return"], "cagr": mh["cagr"], "mdd": mh["mdd"], "expo": 100.0})
     n_all = len(data)
 
     def sim(name, stop=config.STOP_LOSS_PCT, maxpos=None, **over):
@@ -45,7 +49,7 @@ def run(frames=None):
         r = row(name, curve, ex, dates, start)
         r["trades"] = len(trades)
         rows.append(r)
-        print(f"  {name}: {r['total']:+.0f}% (최종 {r['final'] / 1e4:,.0f}만원)")
+        print(f"  {name}: {r['total']:+.0f}% · 낙폭 {r['mdd']:.0f}% (최종 {r['final'] / 1e4:,.0f}만원)")
 
     print("분석 중 (시간이 걸려요)...")
     sim("현재 설정 (실제 매매와 같음)")
@@ -58,14 +62,21 @@ def run(frames=None):
     sim("변동성 비중 조정·갭 필터 끄기", vol_size=None, class_scale=None, gap_mode=None, breadth_min=None)
     sim("시장 분위기 필터(breadth) 끄기", breadth_min=None)
     sim("종목당 업종 제한 끄기", sector_limit=None)
+    sim("추적손절 30%로", trail=0.30)
+    sim("추적손절 40%로", trail=0.40)
+    sim("종목 10개 + 추적손절 35% (손절 -7% 유지)", maxpos=10, trail=0.35)
+    sim("종목 10개 + 추적손절 35% + 손절 -10%", stop=-0.10, maxpos=10, trail=0.35)
+    sim("종목 7개 + 추적손절 35%", maxpos=7, trail=0.35)
+    sim("종목 12개 (나머지 현재 설정)", maxpos=12)
     sim("규칙을 최대한 풀기 (종목 10개·손절/추적/필터 모두 끄기)", stop=None, maxpos=10, trail=None, vol_size=None, class_scale=None, gap_mode=None, breadth_min=None, sector_limit=None)
 
     lines = ["", f"== 전략 vs 단순 보유 격차 분석 ({datetime.now():%Y-%m-%d %H:%M}) ==", f"기간 {dates[0]:%Y-%m-%d} ~ {dates[-1]:%Y-%m-%d} · 시작 {config.INITIAL_CASH / 1e4:,.0f}만원 · 종목 {n_all}개",
-             f"{'설정':<44}{'총수익':>9}{'연환산':>8}{'최대낙폭':>9}{'주식비중':>8}{'최종(만원)':>11}"]
+             f"{'설정':<46}{'총수익':>9}{'연환산':>8}{'최대낙폭':>9}{'주식비중':>8}{'앞절반':>8}{'뒤절반':>8}{'최종(만원)':>11}"]
     for r in rows:
         ex = f"{r['expo']:.0f}%" if r.get("expo") is not None else "-"
-        lines.append(f"{r['name']:<44}{r['total']:>+8.0f}%{r['cagr']:>+7.1f}%{r['mdd']:>8.0f}%{ex:>8}{r['final'] / 1e4:>11,.0f}")
+        lines.append(f"{r['name']:<46}{r['total']:>+8.0f}%{r['cagr']:>+7.1f}%{r['mdd']:>8.0f}%{ex:>8}{r['h1']:>+7.0f}%{r['h2']:>+7.0f}%{r['final'] / 1e4:>11,.0f}")
     cur = next(r for r in rows if r["name"].startswith("현재"))
+    free = next(r for r in rows if r["name"].startswith("규칙을 최대한"))
     gap_now = mh["total_return"] - cur["total"]
     gap_free = mh["total_return"] - free["total"]
     lines += ["", f"단순 보유와의 격차(총수익): 현재 설정 {gap_now:+.0f}%p, 규칙을 최대한 푼 설정 {gap_free:+.0f}%p  (+ 는 보유가 더 높다는 뜻)"]

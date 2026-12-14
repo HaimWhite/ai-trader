@@ -336,7 +336,7 @@ def main():
         print("장중 점검이라 디스코드 알림은 건너뛰었어요 (이상 없음).")
     status.beat("main", True, f"거래 {len(new_trades)}건, 예약 {len(pending_list)}건")
     lframes = None
-    try:   # 타임머신: 지금과 비슷했던 과거 100번의 예상 수익률 (대시보드 '타임머신' 칸)
+    try:   # 타임머신: 지금과 비슷했던 과거 250번의 예상 수익률 (대시보드 '타임머신' 칸)
         import time_machine
         lframes = time_machine.long_frames(frames)   # 2016년부터의 긴 시세 (과거 비슷한 날 찾기용)
         time_machine.run(lframes)
