@@ -1,5 +1,5 @@
 {
-  "cash": 12242097,
+  "cash": 10435713,
   "positions": {
     "068270": {
       "name": "셀트리온",
@@ -14,14 +14,14 @@
       "avg_price": 213713,
       "cost_basis": 3847411,
       "peak": 213713
+    },
+    "AAPL": {
+      "name": "애플",
+      "qty": 4,
+      "avg_price": 450021,
+      "cost_basis": 1806384,
+      "peak": 450021
     }
   },
-  "pending": {
-    "AAPL": {
-      "side": "BUY",
-      "reason": "합의 +0.50 (본 전략, Ollama(기본), codeeater-ft-latest, R+codeeater-trader-latest, V+co",
-      "date": "2026-12-11",
-      "created": "2026-12-11 16:10"
-    }
-  }
+  "pending": {}
 }

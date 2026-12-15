@@ -15588,5 +15588,165 @@
   "ollama": -2,
   "summary": "미중 AI 대립과 수출 중단 우려로 주가 급락 악재",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "KT&G 관련 뉴스는 행사 개최와 경영권 논의 등 중립적 소식 위주",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "AI 분야 경쟁력 강조하며 주가 상승 기대감",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 횡보 및 혼조세, 호/악재 판단 어려운 중립적 뉴스",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "삼성생명 주가 급락 및 보험주 투자심리 냉각",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "홍대·부산 전시 호재 있지만, KT&G 경영권 논란과 주가 하락 우려로 중립",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "투자은행들 AI 주도 성장 기대로 주가 상승 여력",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 변동성 있음, 단기 판단 어려움",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "주가 급락 및 보험주 투자심리 냉각로 악재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "KT&G 관련 뉴스는 행사 개최와 경영권 논의 등 중립적 소식 위주",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "AI 분야 경쟁력 강조하며 주가 상승 기대감",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 횡보 및 혼조세, 호/악재 판단 어려운 중립적 뉴스",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "삼성생명 주가 급락 및 보험주 투자심리 냉각",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "KT&G 관련 뉴스는 행사 개최와 경영권 논의 등 중립적 소식 위주",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "AI 분야에서의 강력한 호재로 주가 상승 기대",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 횡보 및 혼조세, 호/악재 판단 어려운 중립적 뉴스",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-15",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "삼성생명 주가 급락 및 보험주 투자심리 냉각",
+  "model": "codeeater:latest"
  }
 ]
