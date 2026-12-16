@@ -55,5 +55,17 @@
     "date": "2026-12-15",
     "note": "투표 참여 13표 무게, 매수선 +0.40, 매도선 +0.10",
     "orders": []
+  },
+  {
+    "date": "2026-12-16",
+    "note": "투표 참여 13표 무게, 매수선 +0.40, 매도선 +0.10",
+    "orders": [
+      {
+        "side": "BUY",
+        "code": "263750",
+        "reason": "합의 +0.46 (Ollama(기본), codeeater-latest, codeeater-trader-latest, R+codeeater-ft-",
+        "name": "펄어비스"
+      }
+    ]
   }
 ]
