@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 16:14",
+  "updated": "2026-12-18 06:48",
   "model": "다수결",
   "cash": 8443031,
   "history": [
@@ -47,6 +47,11 @@
       "date": "2026-12-17",
       "equity": 19752209,
       "return_pct": -1.24
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 19777616,
+      "return_pct": -1.11
     }
   ],
   "positions": [
@@ -63,24 +68,24 @@
       "name": "현대글로비스",
       "qty": 18,
       "avg": 213713,
-      "price": 216500.0,
-      "pct": 1.3
+      "price": 217000.0,
+      "pct": 1.54
     },
     {
       "code": "AAPL",
       "name": "애플",
       "qty": 4,
       "avg": 450021,
-      "price": 437894.461904712,
-      "pct": -2.69
+      "price": 440396.28915674984,
+      "pct": -2.14
     },
     {
       "code": "263750",
       "name": "펄어비스",
       "qty": 64,
       "avg": 31131,
-      "price": 28400.0,
-      "pct": -8.77
+      "price": 28500.0,
+      "pct": -8.45
     }
   ],
   "n_trades": 4,
@@ -164,7 +169,7 @@
         {
           "side": "SELL",
           "code": "263750",
-          "reason": "손실 -8.8% 로 손절",
+          "reason": "손실 -8.5% 로 손절",
           "name": "펄어비스"
         }
       ]
@@ -223,25 +228,25 @@
   "pending": {
     "263750": {
       "side": "SELL",
-      "reason": "손실 -8.8% 로 손절",
+      "reason": "손실 -8.5% 로 손절",
       "date": "2026-12-17",
-      "created": "2026-12-17 16:14"
+      "created": "2026-12-18 06:48"
     }
   },
   "picks": [
-    {
-      "code": "AAPL",
-      "name": "애플",
-      "score": 0.538,
-      "yes": "본 전략, Ollama(기본), codeeater-ft-latest, V+codeeater-trader-latest, V4 추세, 리서치 호재",
-      "no": "",
-      "held": true
-    },
     {
       "code": "068270",
       "name": "셀트리온",
       "score": 0.462,
       "yes": "본 전략, Ollama(기본), codeeater-trader-latest, V4 추세, 리서치 호재",
+      "no": "",
+      "held": true
+    },
+    {
+      "code": "AAPL",
+      "name": "애플",
+      "score": 0.462,
+      "yes": "본 전략, Ollama(기본), codeeater-ft-latest, V+codeeater-trader-latest, 리서치 호재",
       "no": "",
       "held": true
     },
@@ -355,130 +360,130 @@
       "no": "R+qwen3-8b"
     }
   ],
-  "report": "2026-12-17 기준 합의 점수 1위는 애플 (+0.54)예요. 매수선(+0.40) 이상은 2종목: 애플 +0.54, 셀트리온 +0.46. 내일 시가 주문: SELL 펄어비스",
+  "report": "2026-12-17 기준 합의 점수 1위는 셀트리온 (+0.46)예요. 매수선(+0.40) 이상은 2종목: 셀트리온 +0.46, 애플 +0.46. 내일 시가 주문: SELL 펄어비스",
   "panel": {
-    "updated": "2026-12-17 16:14",
+    "updated": "2026-12-18 06:48",
     "accounts": [
       {
         "label": "본 전략",
         "kind": "main",
-        "equity": 18527064,
-        "day": 0.29,
-        "ret": -7.36,
+        "equity": 18556078,
+        "day": 0.16,
+        "ret": -7.22,
         "pos": 3,
         "pend": 0,
         "trades": 21,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "Ollama(기본)",
         "kind": "ai",
-        "equity": 17863590,
-        "day": -1.25,
-        "ret": -10.68,
+        "equity": 17895804,
+        "day": 0.18,
+        "ret": -10.52,
         "pos": 4,
         "pend": 2,
         "trades": 18,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "codeeater-ft-latest",
         "kind": "ai",
-        "equity": 18881304,
-        "day": 0.1,
-        "ret": -5.59,
+        "equity": 19398726,
+        "day": 2.74,
+        "ret": -3.01,
         "pos": 3,
         "pend": 1,
         "trades": 3,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "codeeater-latest",
         "kind": "ai",
-        "equity": 18710388,
-        "day": -1.28,
-        "ret": -6.45,
+        "equity": 18747838,
+        "day": 0.2,
+        "ret": -6.26,
         "pos": 5,
         "pend": 1,
         "trades": 27,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "codeeater-trader-latest",
         "kind": "ai",
-        "equity": 18715793,
-        "day": 0.49,
-        "ret": -6.42,
+        "equity": 18823163,
+        "day": 0.57,
+        "ret": -5.88,
         "pos": 5,
         "pend": 3,
         "trades": 11,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "R+codeeater-ft-latest",
         "kind": "ai",
-        "equity": 19687794,
-        "day": -1.08,
-        "ret": -1.56,
+        "equity": 19705694,
+        "day": 0.09,
+        "ret": -1.47,
         "pos": 3,
         "pend": 0,
         "trades": 21,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "R+codeeater-trader-latest",
         "kind": "ai",
-        "equity": 18302904,
-        "day": -2.62,
-        "ret": -8.49,
+        "equity": 18335904,
+        "day": 0.18,
+        "ret": -8.32,
         "pos": 3,
         "pend": 3,
         "trades": 15,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "R+qwen3-8b",
         "kind": "ai",
-        "equity": 19088572,
-        "day": 1.33,
-        "ret": -4.56,
+        "equity": 19482785,
+        "day": 2.07,
+        "ret": -2.59,
         "pos": 5,
         "pend": 3,
         "trades": 9,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "V+codeeater-ft-latest",
         "kind": "ai",
-        "equity": 19396384,
-        "day": 0.01,
-        "ret": -3.02,
+        "equity": 19400384,
+        "day": 0.02,
+        "ret": -3.0,
         "pos": 1,
         "pend": 1,
         "trades": 13,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "V+codeeater-trader-latest",
         "kind": "ai",
-        "equity": 19977355,
-        "day": 0.8,
-        "ret": -0.11,
+        "equity": 20115750,
+        "day": 0.69,
+        "ret": 0.58,
         "pos": 3,
         "pend": 1,
         "trades": 15,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       },
       {
         "label": "다수결",
         "kind": "majority",
-        "equity": 19752209,
-        "day": -0.57,
-        "ret": -1.24,
+        "equity": 19777616,
+        "day": 0.13,
+        "ret": -1.11,
         "pos": 4,
         "pend": 1,
         "trades": 4,
-        "last": "2026-12-17"
+        "last": "2026-12-18"
       }
     ],
     "tasks": [
@@ -502,13 +507,13 @@
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-17 16:13:27",
+        "time": "2026-12-18 06:47:35",
         "ok": true,
         "note": "이번 주 2587개 시험, 후보 30개"
       },
       {
         "name": "main",
-        "time": "2026-12-17 16:02:25",
+        "time": "2026-12-18 06:47:41",
         "ok": true,
         "note": "거래 0건, 예약 0건"
       },
@@ -544,7 +549,7 @@
       },
       {
         "name": "관리자 대화",
-        "time": "2026-12-17 16:11:06",
+        "time": "2026-12-17 22:26:11",
         "ok": true,
         "note": "작동 중"
       }
@@ -553,7 +558,7 @@
       "v": 4,
       "versions": 4,
       "tests": 2587,
-      "rounds": 1735,
+      "rounds": 1977,
       "cands": 30,
       "need": 11.3
     },
@@ -601,21 +606,10 @@
         }
       ]
     },
-    "ollama": [
-      "codeeater-ft:f1",
-      "codeeater-ft:f2",
-      "codeeater-ft:f3",
-      "codeeater-ft:latest",
-      "codeeater-trader:latest",
-      "codeeater-trader:m1",
-      "codeeater-trader:m2",
-      "codeeater:latest",
-      "qwen3-vl:4b",
-      "qwen3:8b"
-    ],
+    "ollama": [],
     "news": {
-      "days": 12,
-      "last": "26.12.17",
+      "days": 13,
+      "last": "26.12.18",
       "research_days": 14,
       "research_date": "2026-12-17"
     }

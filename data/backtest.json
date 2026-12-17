@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-17 09:15:17",
+  "generated_at": "2026-12-18 06:48:56",
   "period": [
     "2016-06-17",
     "2026-12-17"
   ],
   "strategy": {
-    "final": 203930790,
-    "total_return": 929.71,
-    "cagr": 24.87,
+    "final": 204361958,
+    "total_return": 931.89,
+    "cagr": 24.89,
     "mdd": -30.38
   },
   "benchmark": {
-    "final": 297227163,
-    "total_return": 1386.14,
-    "cagr": 29.31,
+    "final": 312813745,
+    "total_return": 1464.07,
+    "cagr": 29.94,
     "mdd": -44.06
   },
   "settings": "20일/120일 이동평균 · 손절 -7% · 추적 손절 20% · 갭 잦은 종목 건너뜀(7%x3회) · 동시 보유 10종목",
@@ -90,10 +90,10 @@
     },
     {
       "year": 2026,
-      "strategy": 18.6,
-      "benchmark": -23.4,
-      "kospi": 19.6,
-      "nasdaq": 0.9
+      "strategy": 18.8,
+      "benchmark": -19.4,
+      "kospi": 22.3,
+      "nasdaq": 5.1
     }
   ],
   "trades": [
@@ -21623,14 +21623,14 @@
       "strategy": 203677790,
       "benchmark": 296321317,
       "kospi": 51599160,
-      "nasdaq": 97695158
+      "nasdaq": 97695166
     },
     {
       "date": "2026-12-17",
-      "strategy": 203930790,
-      "benchmark": 297227163,
-      "kospi": 51599160,
-      "nasdaq": 97695158
+      "strategy": 204361958,
+      "benchmark": 312813745,
+      "kospi": 52766049,
+      "nasdaq": 101743529
     }
   ]
 }

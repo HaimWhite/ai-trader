@@ -442,17 +442,19 @@ def main(frames=None):
         else:
             print("그 이름의 기록이 없어요:", list(out["models"]))
         return
-    if "--no-v" not in a:   # V 버전 숫자 백테스트는 항상 먼저 (몇 분)
+    bl_only = "--baseline-only" in a   # 비교선(생존자 편향 점검용)만 새로 계산해요: AI 호출 없이 몇 초
+    if "--no-v" not in a and not bl_only:   # V 버전 숫자 백테스트는 항상 먼저 (몇 분)
         try:
             v_numbers()
         except Exception as e:
             print("V 버전 백테스트 실패(무시):", str(e)[:80])
     if "--v-only" in a:
         return
-    if not lock_ok():
+    if not bl_only and not lock_ok():
         print("다른 AI 백테스트가 돌고 있어요 (5분 안에 저장 기록이 있어요). 그 창이 끝난 뒤에 다시 실행하세요.")
         return
-    touch_lock()
+    if not bl_only:
+        touch_lock()
     only = a[a.index("--model") + 1] if "--model" in a and len(a) > a.index("--model") + 1 else None
     hours = float(a[a.index("--hours") + 1]) if "--hours" in a and len(a) > a.index("--hours") + 1 else 0
     deadline = time.time() + hours * 3600 if hours else 0
@@ -485,6 +487,18 @@ def main(frames=None):
         out["baseline"] = baselines(frames, dts)
     except Exception as e:
         print("비교선 계산 실패(무시):", str(e)[:80])
+    if bl_only:
+        b = out.get("baseline")
+        if not b:
+            print("비교선을 만들지 못했어요. 위 오류를 알려 주세요.")
+            return
+        publish(out, start, days)
+        print(f"비교선 저장 완료: 종목 {b['n_stocks']}개, {b['dates'][0]} ~ {b['dates'][-1]} ({len(b['dates'])}주)")
+        base = float(config.INITIAL_CASH)
+        print(f"  목록 전체 동일비중 보유: {b['ew'][-1] / base * 100 - 100:+.0f}%")
+        print(f"  무작위 {b['k']}종목 중앙값: {b['rand']['50'][-1] / base * 100 - 100:+.0f}%  (하위10% {b['rand']['10'][-1] / base * 100 - 100:+.0f}% ~ 상위10% {b['rand']['90'][-1] / base * 100 - 100:+.0f}%)")
+        print("이제 .\\update_all.bat 으로 대시보드에 올리면 AI 백테스트 그래프에 비교선이 나와요.")
+        return
     for j in jobs:   # 이미 있는 기록에는 V 번호 표시만 새로 맞춰 둬요
         if j["key"] in out["models"] and j.get("vs"):
             out["models"][j["key"]]["vs"] = j["vs"]
