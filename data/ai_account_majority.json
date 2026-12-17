@@ -1,5 +1,5 @@
 {
-  "cash": 10435713,
+  "cash": 8443031,
   "positions": {
     "068270": {
       "name": "셀트리온",
@@ -21,14 +21,21 @@
       "avg_price": 450021,
       "cost_basis": 1806384,
       "peak": 450021
+    },
+    "263750": {
+      "name": "펄어비스",
+      "qty": 64,
+      "avg_price": 31131,
+      "cost_basis": 1992682,
+      "peak": 31131
     }
   },
   "pending": {
     "263750": {
-      "side": "BUY",
-      "reason": "합의 +0.46 (Ollama(기본), codeeater-latest, codeeater-trader-latest, R+codeeater-ft-",
-      "date": "2026-12-16",
-      "created": "2026-12-16 16:12"
+      "side": "SELL",
+      "reason": "손실 -8.8% 로 손절",
+      "date": "2026-12-17",
+      "created": "2026-12-17 16:14"
     }
   }
 }

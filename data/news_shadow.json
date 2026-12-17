@@ -18028,5 +18028,125 @@
   "ollama": -2,
   "summary": "주가 급락 및 시총 감소로 실적 악재로 판단",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 8,
+  "kw": -1,
+  "ollama": -1,
+  "summary": "칼 아이칸의 디폴트 위기 및 관련 기업 폭락으로 KT&G에 부정적 영향",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "다양한 호/악재 소식이 섞여 있어 판단 불가",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "최근 주가 상승과 하락 요인 혼재로 단기 흐름 판단 어려움",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "KT&G 주가에 악재로 작용할 우려",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": -1,
+  "ollama": -1,
+  "summary": "메타 주가 변동성 높아 단기 전망 불확실",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "최근 주가 변동성 높아 단기 전망 불확실",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 8,
+  "kw": -1,
+  "ollama": -1,
+  "summary": "칼 아이칸의 디폴트 위기 및 관련 기업 폭락으로 KT&G에 부정적 영향",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "다양한 호/악재 소식이 섞여 있어 판단 불가",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "최근 주가 상승과 하락 요인 혼재로 단기 흐름 판단 어려움",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 8,
+  "kw": -1,
+  "ollama": -1,
+  "summary": "칼 아이칸의 디폴트 위기 및 관련 기업 주가 하락 악재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "다양한 호/악재 소식이 섞여 있어 판단 불가",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "최근 주가 상승과 하락 요동이 섞여 중립적",
+  "model": "codeeater:latest"
  }
 ]
