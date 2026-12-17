@@ -17218,5 +17218,815 @@
   "ollama": -2,
   "summary": "주가 급락과 시총 감소로 실적 악재로 판단",
   "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "068270",
+  "name": "셀트리온",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 변동성 있음, 중장기 호재 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 변동성 있음, 호재 악재 판단 어려움",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "마이크론과 대형 제휴로 애플 주가 상승 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "EU 자율주행 전역 승인으로 주가 상승 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": -1,
+  "summary": "미국 생물보안법 발표로 중국 반사이익 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "AI칩 공급 계약 및 기술주 상승으로 주가 상승 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "263750",
+  "name": "펄어비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "신작 발표 및 수상 소식으로 호재 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "주가 변동성 높아 단기 판단 어려움",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "테슬라 배터리 전략 변화로 삼성SDI 주가 상승 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "주주환원율 60% 도달 전망으로 호재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "주가 하락세에 주주환원율 70% 요구로 악재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "086520",
+  "name": "에코프로",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "주가 상승세와 하락세가 엇갈리며 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "AI 칩 개발 협력으로 주가 상승세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "247540",
+  "name": "에코프로비엠",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "에코프로비엠 관련 뉴스 없음, 시장 변동성으로 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "램프 매각 우려로 주가 하락 악재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "최근 주가 변동성 높아 단기 판단 어려움",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": 1,
+  "ollama": -1,
+  "summary": "AI '버드' 주목 불구 목표가 하향으로 약세 전망",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "GOOGL",
+  "name": "알파벳",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "제미나이 티타늄 출시로 주가 상승세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "NFLX",
+  "name": "넷플릭스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "주요 뉴스는 호재와 악재가 섞여 있어 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "000270",
+  "name": "기아",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "전기차 경쟁 우려로 주가 하락 악재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "028300",
+  "name": "HLB",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "합병·증자 소식 속 변동성 가능성",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "058470",
+  "name": "리노공업",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "미중 반도체 협력 기대로 리노공업 주가 상승 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "005930",
+  "name": "삼성전자",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "주주환원 확대 및 투자 확대로 주가 상승 기대",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "005380",
+  "name": "현대차",
+  "n": 8,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "현대차 관련 주요 뉴스 없음",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "196170",
+  "name": "알테오젠",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락세에 실적 관련 소식 부족",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "000660",
+  "name": "SK하이닉스",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "20조 자사주 매입으로 주가 상승세 이어지며 큰 호재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "NVDA",
+  "name": "엔비디아",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 급락에 실적 우려로 악재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "068270",
+  "name": "셀트리온",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "최근 호재와 악재가 섞여 단기 주가 영향 미약",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 변동성 높아 단기 영향 불확실",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "애플, 마이크론과 대규모 제휴로 5G 메모리 개발 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "EU 자율주행 승인으로 테슬라 주가 상승 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "미국 생물보안법 발표 전날 반도체 하락에 따른 주가 급락 및 악재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "AI 사업 확대 및 대형 계약으로 주가 상승 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "263750",
+  "name": "펄어비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "신작 게임 발표 및 수상 소식으로 큰 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "AI 투자 부담과 매도세 vs 매수 기회 분쟁으로 단기 흐름 불확실",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "테슬라 배터리 전략 변화 및 실적 호조로 주가 상승 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "KB금융, 주주환원율 60% 달성 및 실적 호조로 단기 주가 상승 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 및 매각 요구 등 악재 영향",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "086520",
+  "name": "에코프로",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "혼합된 뉴스로 단기 주가 영향은 불확실",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "AI 칩 개발 및 매출 성장으로 주가 상승 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "247540",
+  "name": "에코프로비엠",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "에코프로비엠 관련 뉴스 부족으로 판단 불가",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "램프 매각 및 주가 하락으로 인한 악재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "최근 주가 변동성 높아 단기 영향 불확실",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "AI '버드' 관련 분석과 목표가 하향 의견이 혼재되어 중립",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "GOOGL",
+  "name": "알파벳",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "AI 보안 제품 출시로 주가 상승세",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "NFLX",
+  "name": "넷플릭스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "중립적 뉴스 혼합으로 단기 주가 영향 미미",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "000270",
+  "name": "기아",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "글로벌 전기차 경쟁 심화와 주가 하락 압력으로 단기 악재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "028300",
+  "name": "HLB",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "합병 및 증자 소식으로 혼란스러운 상황",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "058470",
+  "name": "리노공업",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "미중 반도체 협력 기대로 리노공업에 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "005930",
+  "name": "삼성전자",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "삼성전자, 대규모 투자와 주주환원 기대로 주가 상승 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "005380",
+  "name": "현대차",
+  "n": 8,
+  "kw": 1,
+  "ollama": 1,
+  "summary": "현대차 관련 증권사 목표가 상향 및 업황 호조 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "196170",
+  "name": "알테오젠",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 및 부정적 소식으로 악재 영향",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "000660",
+  "name": "SK하이닉스",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "자사주 매입 및 반도체 ETF 투자 등 긍정적 소식으로 주가 상승",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "NVDA",
+  "name": "엔비디아",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "주가 급락과 시총 감소로 실적 악재로 판단",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "068270",
+  "name": "셀트리온",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "최근 호재와 악재가 섞여 중립",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 변동성 높아 단기 영향 불확실",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "애플, 마이크론과 대규모 제휴로 5G 메모리 개발 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "EU 자율주행 승인으로 테슬라 주가 상승 기대",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "미국 생물보안법 발표 전날 반도체 하락에 따른 주가 급락 및 악재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "AI 사업 확대 및 대형 계약으로 주가 상승 기대",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "263750",
+  "name": "펄어비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "신작 게임 발표 및 수상 소식으로 큰 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "AI 투자 부담과 매도세 vs 매수 기회 분쟁으로 단기 변동성 높음",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "테슬라 배터리 전략 변화 및 실적 호조로 주가 상승 기대",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "KB금융, 주주환원율 60% 달성 및 실적 호조로 주가 상승 기대",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 및 매각 요구 등 악재 영향",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "086520",
+  "name": "에코프로",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "혼합된 뉴스로 단기 주가 영향은 불확실",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "AI 칩 개발 및 매출 성장으로 주가 상승 기대",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "247540",
+  "name": "에코프로비엠",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "에코프로비엠 관련 뉴스 부족으로 판단 불가",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "램프 매각 및 주가 하락으로 인한 악재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "최근 주가 변동과 호/악재 소식이 혼합되어 중립",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "035420",
+  "name": "NAVER",
+  "n": 8,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "AI '버드' 관련 분석과 목표가 하향 의견이 혼재되어 중립",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "GOOGL",
+  "name": "알파벳",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "AI 보안 제품 출시로 주가 상승세",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "NFLX",
+  "name": "넷플릭스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "중립적 뉴스 혼합으로 단기 주가 영향 미미",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "000270",
+  "name": "기아",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "글로벌 전기차 경쟁 심화와 주가 하락 압력으로 단기 악재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "028300",
+  "name": "HLB",
+  "n": 8,
+  "kw": -1,
+  "ollama": 0,
+  "summary": "합병 및 증자 소식이 있지만, 제동과 변수가 있어 판단 불가",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "058470",
+  "name": "리노공업",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "미중 반도체 협력 기대로 리노공업에 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "005930",
+  "name": "삼성전자",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "삼성전자, 대규모 투자와 주주환원 기대로 주가 상승 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "005380",
+  "name": "현대차",
+  "n": 8,
+  "kw": 1,
+  "ollama": 1,
+  "summary": "현대차 관련 증권사가 목표가 상향하며 호재로 판단",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "196170",
+  "name": "알테오젠",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 및 부정적 소식으로 악재 영향",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "000660",
+  "name": "SK하이닉스",
+  "n": 8,
+  "kw": 1,
+  "ollama": 2,
+  "summary": "자사주 매입 및 반도체 ETF 투자 등 긍정적 소식으로 주가 상승",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-17",
+  "code": "NVDA",
+  "name": "엔비디아",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "주가 급락 및 시총 감소로 실적 악재로 판단",
+  "model": "codeeater:latest"
  }
 ]
