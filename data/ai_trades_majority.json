@@ -46,5 +46,17 @@
     "tax": 0,
     "pnl": 0,
     "reason": "AI: 합의 +0.46 (Ollama(기본), codeeater-latest, codeeater-trader-latest, R+codeeater-ft-"
+  },
+  {
+    "time": "2026-12-18 16:12:27",
+    "side": "SELL",
+    "code": "263750",
+    "name": "펄어비스",
+    "price": 28372,
+    "qty": 64,
+    "fee": 272,
+    "tax": 3631,
+    "pnl": -180777,
+    "reason": "AI: 손실 -8.5% 로 손절"
   }
 ]
