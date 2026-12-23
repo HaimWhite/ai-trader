@@ -1,35 +1,35 @@
 {
  "005930": {
   "ok": true,
-  "yield_pct": 3.3,
+  "yield_pct": 3.31,
   "annual": 5913.0,
   "last_date": "2026-09-29",
   "currency": "KRW"
  },
  "000660": {
   "ok": true,
-  "yield_pct": 1.85,
+  "yield_pct": 1.91,
   "annual": 22625.0,
   "last_date": "2026-11-27",
   "currency": "KRW"
  },
  "035420": {
   "ok": true,
-  "yield_pct": 1.76,
+  "yield_pct": 1.69,
   "annual": 2630.0,
   "last_date": "2026-02-26",
   "currency": "KRW"
  },
  "005380": {
   "ok": true,
-  "yield_pct": 3.77,
+  "yield_pct": 3.16,
   "annual": 10000.0,
   "last_date": "2026-11-27",
   "currency": "KRW"
  },
  "105560": {
   "ok": true,
-  "yield_pct": 3.69,
+  "yield_pct": 3.62,
   "annual": 5070.0,
   "last_date": "2026-11-11",
   "currency": "KRW"
@@ -42,7 +42,7 @@
  },
  "000270": {
   "ok": true,
-  "yield_pct": 7.14,
+  "yield_pct": 6.36,
   "annual": 6800.0,
   "last_date": "2026-03-24",
   "currency": "KRW"
@@ -63,42 +63,42 @@
  },
  "055550": {
   "ok": true,
-  "yield_pct": 3.78,
+  "yield_pct": 3.69,
   "annual": 3100.0,
   "last_date": "2026-11-02",
   "currency": "KRW"
  },
  "012330": {
   "ok": true,
-  "yield_pct": 1.67,
+  "yield_pct": 1.44,
   "annual": 6500.0,
   "last_date": "2026-08-07",
   "currency": "KRW"
  },
  "033780": {
   "ok": true,
-  "yield_pct": 4.1,
+  "yield_pct": 4.14,
   "annual": 6600.0,
   "last_date": "2026-08-20",
   "currency": "KRW"
  },
  "032830": {
   "ok": true,
-  "yield_pct": 2.02,
+  "yield_pct": 1.91,
   "annual": 5300.0,
   "last_date": "2025-12-29",
   "currency": "KRW"
  },
  "086280": {
   "ok": true,
-  "yield_pct": 2.68,
+  "yield_pct": 2.54,
   "annual": 5800.0,
   "last_date": "2026-03-30",
   "currency": "KRW"
  },
  "015760": {
   "ok": true,
-  "yield_pct": 5.61,
+  "yield_pct": 5.87,
   "annual": 1542.0,
   "last_date": "2025-12-29",
   "currency": "KRW"
@@ -138,28 +138,28 @@
  },
  "058470": {
   "ok": true,
-  "yield_pct": 1.45,
+  "yield_pct": 1.51,
   "annual": 800.0,
   "last_date": "2025-12-29",
   "currency": "KRW"
  },
  "NVDA": {
   "ok": true,
-  "yield_pct": 0.55,
+  "yield_pct": 0.56,
   "annual": 0.76,
   "last_date": "2026-12-02",
   "currency": "USD"
  },
  "AAPL": {
   "ok": true,
-  "yield_pct": 0.33,
+  "yield_pct": 0.31,
   "annual": 1.07,
   "last_date": "2026-11-12",
   "currency": "USD"
  },
  "MSFT": {
   "ok": true,
-  "yield_pct": 0.84,
+  "yield_pct": 0.81,
   "annual": 3.71,
   "last_date": "2026-11-19",
   "currency": "USD"
@@ -172,14 +172,14 @@
  },
  "GOOGL": {
   "ok": true,
-  "yield_pct": 0.31,
+  "yield_pct": 0.3,
   "annual": 0.87,
   "last_date": "2026-12-07",
   "currency": "USD"
  },
  "META": {
   "ok": true,
-  "yield_pct": 0.3,
+  "yield_pct": 0.29,
   "annual": 2.1,
   "last_date": "2026-12-14",
   "currency": "USD"
@@ -192,9 +192,9 @@
  },
  "AVGO": {
   "ok": true,
-  "yield_pct": 0.67,
-  "annual": 2.6,
-  "last_date": "2026-09-21",
+  "yield_pct": 0.69,
+  "annual": 2.67,
+  "last_date": "2026-12-21",
   "currency": "USD"
  },
  "NFLX": {
@@ -203,5 +203,5 @@
   "annual": 0,
   "last_date": null
  },
- "_updated": "2026-12-18"
+ "_updated": "2026-12-23"
 }
