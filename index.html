@@ -28,7 +28,10 @@ h1{font-size:20px;margin:0 0 4px}
 body[data-tab="ai"] .t-stock{display:none!important}
 body[data-tab="stock"] .t-ai{display:none!important}
 body[data-tab="admin"] .t-stock,body[data-tab="admin"] .t-ai{display:none!important}
+body[data-tab="test"] .t-stock,body[data-tab="test"] .t-ai{display:none!important}
+body[data-tab="stock"] .t-test,body[data-tab="ai"] .t-test,body[data-tab="admin"] .t-test{display:none!important}
 body:not([data-tab="admin"]) .t-admin{display:none!important}
+body:not([data-tab="test"]) .t-test{display:none!important}
 .chat{max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
 .msg{margin:6px 0;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word;background:var(--bg)}
 .msg.me{background:var(--text);color:var(--bg);margin-left:24px}
@@ -116,7 +119,7 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 <body>
 <div class="wrap">
   <div class="top"><h1>AI 트레이더 대시보드</h1><button class="tb" id="theme">테마: 자동</button></div>
-  <div class="tabs" id="tabs"><button data-t="stock" class="on">주식</button><button data-t="ai">AI 연구</button><button data-t="admin">관리자</button></div>
+  <div class="tabs" id="tabs"><button data-t="stock" class="on">주식</button><button data-t="ai">AI 연구</button><button data-t="admin">관리자</button><button data-t="test">테스트</button></div>
   <div class="sub" id="updated">불러오는 중...</div>
   <div id="error"></div>
   <div id="stale"></div>
@@ -127,7 +130,7 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
   </div>
 
   <div class="box t-stock"><h2>오늘의 판단</h2><div class="sub" id="rules"></div><div class="scroll" id="gsum" style="margin:8px 0"></div><div class="chips" id="gchips"></div><div class="scroll tall" id="signals"></div></div>
-  <div class="box t-stock" id="fxbox" style="display:none"><h2>테스트 칸 · 달러 그리드 가상 계좌 (주식 계좌와 별개)</h2><div class="sub" id="fxsum"></div><div id="fxchart" style="margin-top:6px"></div><div class="scroll" id="fxlots"></div><div class="sub" id="fxtr"></div><div class="sub" id="fxhelp"></div></div>
+  <div class="box t-test" id="fxbox" style="display:none"><h2>달러 그리드 가상 계좌 (주식 계좌와 별개)</h2><div class="sub" id="fxsum"></div><div id="fxchart" style="margin-top:6px"></div><div class="scroll" id="fxlots"></div><div class="sub" id="fxtr"></div><div class="sub" id="fxhelp"></div></div>
   <div class="box t-stock" id="smbox" style="display:none"><h2>소액 계좌 · 100만원으로 시작, 평일마다 2만원 추가 (1주 단위)</h2><div class="sub" id="smsum"></div><div id="smchart" style="margin-top:6px"></div><div class="scroll" id="smhold"></div><div class="sub" id="smskip"></div><div class="sub" id="smtr"></div></div>
   <div class="box t-stock"><h2>보유 종목</h2><div class="sub" id="hnote" style="margin-bottom:4px"></div><div class="scroll" id="holdings"></div><div id="folders"></div></div>
   <div class="box t-stock" id="reviewbox" style="display:none"><h2>거래 복기 · 실운영 점검</h2><div class="sub" id="revsum"></div><div class="scroll" id="revkind" style="margin-top:8px"></div><div class="sub" id="revm" style="margin:10px 0 4px"></div><div class="scroll tall" id="revmonth"></div></div>
@@ -790,7 +793,8 @@ function render(){
   const ST = {applied: "적용됨", pending: "승인 대기", rejected: "거절", superseded: "대체됨", keep: "유지", reset: "기본값 복귀", expired: "만료", undone: "되돌림"};
   {
     const fx = D.fx;
-    $("fxbox").style.display = fx && fx.history ? "" : "none";
+    $("fxbox").style.display = "";
+    if(!(fx && fx.history)){ $("fxsum").textContent = "아직 달러 그리드 기록이 없어요. PC에서 python fx_grid.py 를 한 번 실행하고 .\\update_all.bat 으로 올리면 이곳에 나타나요."; $("fxchart").innerHTML = ""; $("fxlots").innerHTML = ""; $("fxtr").innerHTML = ""; $("fxhelp").innerHTML = ""; }
     if(fx && fx.history){
       const c = fx.cfg;
       $("fxsum").innerHTML = `${esc(fx.start_date)} 시작 · 기준 ${num(c.base)}원, 간격 ${c.step}원, 한 번에 ${c.qty}달러, 위아래 ${c.levels_up}/${c.levels_down}칸 (${num(fx.range[0])} ~ ${num(fx.range[1])}원) · 매수/매도 비용 ${c.buy_cost}/${c.sell_cost}원<br>` +
@@ -1493,8 +1497,8 @@ window.addEventListener("resize", () => { if(D.latest) render(); });
 
 (function(){
   let t = "stock";
-  const hs = {"#ai": "ai", "#admin": "admin", "#stock": "stock"};
-  try{ t = localStorage.getItem("tab") || hs[location.hash] || "stock"; if(t !== "ai" && t !== "stock" && t !== "admin") t = "stock"; }catch(e){ t = hs[location.hash] || "stock"; }
+  const hs = {"#ai": "ai", "#admin": "admin", "#stock": "stock", "#test": "test"};
+  try{ t = localStorage.getItem("tab") || hs[location.hash] || "stock"; if(t !== "ai" && t !== "stock" && t !== "admin" && t !== "test") t = "stock"; }catch(e){ t = hs[location.hash] || "stock"; }
   if(hs[location.hash]) t = hs[location.hash];
   function setTab(x, rerender){
     document.body.dataset.tab = x;
