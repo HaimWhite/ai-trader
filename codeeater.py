@@ -670,6 +670,10 @@ def scout(st, ctx, args, repos_n=2, n_mut=10, gh=True):
     pool["tested"] = pool["tested"][-WEEK_TEST_CAP:]
     pool["git_ideas"] = pool.get("git_ideas", 0) + n_git
     pool["rounds"] += 1
+    dly = st.setdefault("daily", {})   # 날짜별 시험 수 (주가 바뀌어도 남아요, 매일 보고에 쓰여요)
+    dly[today] = dly.get(today, 0) + tried
+    for old in sorted(dly)[:-14]:
+        del dly[old]
     pool["token"] = github_scout.has_token()
     stamp = datetime.now().strftime("%m-%d %H:%M")
     if github_scout.ERRORS:
@@ -794,8 +798,13 @@ def scout_busy():
 def wait_for_scout(max_sec=180):
     """16:15 적용은 탐색 반복이 멈추길 잠깐 기다려요."""
     t0 = time.time()
+    if scout_busy():
+        print(f"탐색이 한 회차를 마칠 때까지 기다리는 중 (최대 {max_sec // 60}분, 멈춘 게 아니에요)...")
     while scout_busy() and time.time() - t0 < max_sec:
         time.sleep(10)
+        print(f"  ... {int(time.time() - t0)}초 기다림", flush=True)
+    if scout_busy():
+        print("탐색이 아직 끝나지 않았지만 시간이 지나서 그대로 진행해요 (탐색은 신호를 보고 곧 멈춰요).")
 
 
 def scout_loop(st, ctx, args):
@@ -878,7 +887,15 @@ def main():
         ensure_v1(st, today)
     if not is_apply:   # 수동: 한 번 크게 탐색하고 바로 적용
         scout(st, ctx, args, repos_n=4, n_mut=30)
-    promoted, tried, n_git, mets, gain = apply_week(st, ctx, args)
+    try:
+        promoted, tried, n_git, mets, gain = apply_week(st, ctx, args)
+    except Exception as e:   # 적용이 중간에 죽으면 조용히 실패하지 말고 이유를 남기고 알려요
+        import traceback
+        traceback.print_exc()
+        status.beat("codeeater", False, "적용 실패: " + str(e)[:80])
+        if "--no-dm" not in args:
+            notify.send(f"하임님, 코드이터 주간 적용이 중간에 실패했어요. 이유: {str(e)[:120]}\n(codeeater_log.txt 마지막 부분을 보시면 자세히 나와요. 관리자에게 '복구'라고 하면 다시 시도해요.)", mention=True)
+        sys.exit(1)
     msg = message(st, promoted, tried, n_git, mets, gain)
     if st.get("engine_msg"):
         msg += "\n\n" + st["engine_msg"]

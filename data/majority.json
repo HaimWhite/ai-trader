@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23 16:12",
+  "updated": "2026-12-23 22:16",
   "model": "다수결",
   "cash": 10254936,
   "history": [
@@ -65,8 +65,8 @@
     },
     {
       "date": "2026-12-23",
-      "equity": 20146393,
-      "return_pct": 0.73
+      "equity": 20101393,
+      "return_pct": 0.51
     }
   ],
   "positions": [
@@ -75,16 +75,16 @@
       "name": "셀트리온",
       "qty": 18,
       "avg": 217217,
-      "price": 216000.0,
-      "pct": -0.56
+      "price": 215000.0,
+      "pct": -1.02
     },
     {
       "code": "086280",
       "name": "현대글로비스",
       "qty": 18,
       "avg": 213713,
-      "price": 231500.0,
-      "pct": 8.32
+      "price": 230000.0,
+      "pct": 7.62
     },
     {
       "code": "AAPL",
@@ -315,14 +315,6 @@
       "held": false
     },
     {
-      "code": "GOOGL",
-      "name": "알파벳",
-      "score": 0.231,
-      "yes": "codeeater-latest, R+qwen3-8b, 리서치 호재",
-      "no": "",
-      "held": false
-    },
-    {
       "code": "005380",
       "name": "현대차",
       "score": 0.154,
@@ -343,6 +335,14 @@
       "name": "한국전력",
       "score": 0.154,
       "yes": "codeeater-latest, 리서치 호재",
+      "no": "",
+      "held": false
+    },
+    {
+      "code": "006400",
+      "name": "삼성SDI",
+      "score": 0.077,
+      "yes": "Ollama(기본)",
       "no": "",
       "held": false
     }
@@ -378,30 +378,30 @@
       "no": "R+codeeater-ft-latest, V+codeeater-ft-latest"
     },
     {
-      "code": "NFLX",
-      "name": "넷플릭스",
-      "score": -0.077,
-      "yes": "R+codeeater-trader-latest, 리서치 호재",
-      "no": "Ollama(기본), codeeater-trader-latest, R+qwen3-8b"
+      "code": "NVDA",
+      "name": "엔비디아",
+      "score": 0.077,
+      "yes": "codeeater-ft-latest, R+qwen3-8b",
+      "no": "리서치 악재"
     },
     {
-      "code": "AAPL",
-      "name": "애플",
-      "score": 0.308,
-      "yes": "본 전략, Ollama(기본), codeeater-ft-latest, V5 추세",
-      "no": "V+codeeater-trader-latest"
+      "code": "GOOGL",
+      "name": "알파벳",
+      "score": 0.077,
+      "yes": "R+qwen3-8b, 리서치 호재",
+      "no": "codeeater-latest"
     }
   ],
   "report": "2026-12-23 기준 합의 점수 1위는 현대글로비스 (+0.69)예요. 매수선(+0.40) 이상은 1종목: 현대글로비스 +0.69.",
   "panel": {
-    "updated": "2026-12-23 16:12",
+    "updated": "2026-12-23 22:16",
     "accounts": [
       {
         "label": "본 전략",
         "kind": "main",
-        "equity": 19014322,
-        "day": 0.82,
-        "ret": -4.93,
+        "equity": 18968322,
+        "day": 0.58,
+        "ret": -5.16,
         "pos": 3,
         "pend": 0,
         "trades": 21,
@@ -410,9 +410,9 @@
       {
         "label": "Ollama(기본)",
         "kind": "ai",
-        "equity": 18040857,
-        "day": -0.06,
-        "ret": -9.8,
+        "equity": 18054857,
+        "day": 0.02,
+        "ret": -9.73,
         "pos": 5,
         "pend": 2,
         "trades": 25,
@@ -421,9 +421,9 @@
       {
         "label": "codeeater-ft-latest",
         "kind": "ai",
-        "equity": 19826292,
-        "day": 0.1,
-        "ret": -0.87,
+        "equity": 19828292,
+        "day": 0.11,
+        "ret": -0.86,
         "pos": 5,
         "pend": 1,
         "trades": 5,
@@ -432,20 +432,20 @@
       {
         "label": "codeeater-latest",
         "kind": "ai",
-        "equity": 18614413,
-        "day": 0.35,
-        "ret": -6.93,
+        "equity": 18610963,
+        "day": 0.33,
+        "ret": -6.95,
         "pos": 3,
-        "pend": 2,
+        "pend": 3,
         "trades": 33,
         "last": "2026-12-23"
       },
       {
         "label": "codeeater-trader-latest",
         "kind": "ai",
-        "equity": 19693112,
-        "day": 0.99,
-        "ret": -1.53,
+        "equity": 19685112,
+        "day": 0.94,
+        "ret": -1.57,
         "pos": 4,
         "pend": 2,
         "trades": 16,
@@ -454,9 +454,9 @@
       {
         "label": "R+codeeater-ft-latest",
         "kind": "ai",
-        "equity": 19898026,
-        "day": 0.04,
-        "ret": -0.51,
+        "equity": 19900026,
+        "day": 0.05,
+        "ret": -0.5,
         "pos": 1,
         "pend": 2,
         "trades": 25,
@@ -465,9 +465,9 @@
       {
         "label": "R+codeeater-trader-latest",
         "kind": "ai",
-        "equity": 18895453,
-        "day": 0.69,
-        "ret": -5.52,
+        "equity": 18872953,
+        "day": 0.57,
+        "ret": -5.64,
         "pos": 4,
         "pend": 3,
         "trades": 22,
@@ -476,9 +476,9 @@
       {
         "label": "R+qwen3-8b",
         "kind": "ai",
-        "equity": 20261346,
-        "day": 0.72,
-        "ret": 1.31,
+        "equity": 20275546,
+        "day": 0.79,
+        "ret": 1.38,
         "pos": 5,
         "pend": 4,
         "trades": 9,
@@ -487,9 +487,9 @@
       {
         "label": "V+codeeater-ft-latest",
         "kind": "ai",
-        "equity": 19367137,
-        "day": 0.02,
-        "ret": -3.16,
+        "equity": 19357137,
+        "day": -0.03,
+        "ret": -3.21,
         "pos": 2,
         "pend": 1,
         "trades": 18,
@@ -498,9 +498,9 @@
       {
         "label": "V+codeeater-trader-latest",
         "kind": "ai",
-        "equity": 20509522,
-        "day": 0.02,
-        "ret": 2.55,
+        "equity": 20511522,
+        "day": 0.03,
+        "ret": 2.56,
         "pos": 3,
         "pend": 1,
         "trades": 17,
@@ -509,9 +509,9 @@
       {
         "label": "다수결",
         "kind": "majority",
-        "equity": 20146393,
-        "day": 0.77,
-        "ret": 0.73,
+        "equity": 20101393,
+        "day": 0.54,
+        "ret": 0.51,
         "pos": 3,
         "pend": 0,
         "trades": 5,
@@ -539,13 +539,13 @@
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-23 16:11:15",
+        "time": "2026-12-23 22:15:52",
         "ok": true,
-        "note": "이번 주 2240개 시험, 후보 0개"
+        "note": "이번 주 2243개 시험, 후보 0개"
       },
       {
         "name": "main",
-        "time": "2026-12-23 16:02:15",
+        "time": "2026-12-23 22:07:56",
         "ok": true,
         "note": "거래 0건, 예약 0건"
       },
@@ -581,7 +581,7 @@
       },
       {
         "name": "관리자 대화",
-        "time": "2026-12-23 16:10:51",
+        "time": "2026-12-23 22:06:08",
         "ok": true,
         "note": "작동 중"
       }
@@ -589,8 +589,8 @@
     "codeeater": {
       "v": 5,
       "versions": 5,
-      "tests": 2240,
-      "rounds": 605,
+      "tests": 2243,
+      "rounds": 839,
       "cands": 0,
       "need": 11.1
     },

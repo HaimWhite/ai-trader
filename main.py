@@ -335,6 +335,16 @@ def main():
     else:
         print("장중 점검이라 디스코드 알림은 건너뛰었어요 (이상 없음).")
     status.beat("main", True, f"거래 {len(new_trades)}건, 예약 {len(pending_list)}건")
+    try:   # 소액 계좌(100만원 + 평일 2만원씩): 본 전략과 같은 신호를 1주 단위·작은 자금으로 따라 해 봐요 (별도 계좌)
+        import small_account
+        small_account.run(frames, prices, infos, breadth, weak_market, trading_allowed)
+    except Exception as e:
+        print("소액 계좌 실패(무시):", str(e)[:80])
+    try:   # 달러 그리드 가상 계좌 (테스트 칸, 주식 계좌와 별개)
+        import fx_grid
+        fx_grid.run()
+    except Exception as e:
+        print("달러 그리드 실패(무시):", str(e)[:80])
     lframes = None
     try:   # 타임머신: 지금과 비슷했던 과거 250번의 예상 수익률 (대시보드 '타임머신' 칸)
         import time_machine

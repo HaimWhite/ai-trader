@@ -68,6 +68,10 @@ def run(frames=None):
     sim("종목 10개 + 추적손절 35% + 손절 -10%", stop=-0.10, maxpos=10, trail=0.35)
     sim("종목 7개 + 추적손절 35%", maxpos=7, trail=0.35)
     sim("종목 12개 (나머지 현재 설정)", maxpos=12)
+    sim("[가설] 추적손절 뒤 재진입 잠금 풀기 (나머지 현재 설정)", trail_reentry=True)
+    sim("[가설] 잠금 풀기 + 추적손절 35%", trail=0.35, trail_reentry=True)
+    sim("[가설] 잠금 풀기 + 추적손절 35% + 손절 -10%", stop=-0.10, trail=0.35, trail_reentry=True)
+    sim("[가설] 잠금 풀기 + 추적손절 25%", trail=0.25, trail_reentry=True)
     sim("규칙을 최대한 풀기 (종목 10개·손절/추적/필터 모두 끄기)", stop=None, maxpos=10, trail=None, vol_size=None, class_scale=None, gap_mode=None, breadth_min=None, sector_limit=None)
 
     lines = ["", f"== 전략 vs 단순 보유 격차 분석 ({datetime.now():%Y-%m-%d %H:%M}) ==", f"기간 {dates[0]:%Y-%m-%d} ~ {dates[-1]:%Y-%m-%d} · 시작 {config.INITIAL_CASH / 1e4:,.0f}만원 · 종목 {n_all}개",

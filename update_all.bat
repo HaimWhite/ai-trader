@@ -9,19 +9,23 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo [1/4] main.py - refresh data
+echo [1/5] main.py - refresh data
 python main.py
 if errorlevel 1 goto fail
 
-echo [2/4] backtest.py - recalculate backtest
+echo [2/5] backtest.py - recalculate backtest
 python backtest.py
 if errorlevel 1 goto fail
 
-echo [3/4] advisor.py - weekly setting check
+echo [3/5] advisor.py - weekly setting check
 python advisor.py --weekly
 if errorlevel 1 goto fail
 
-echo [4/4] upload to GitHub
+echo [4/5] gap_year.py - yearly gap table for dashboard
+python gap_year.py
+if errorlevel 1 echo [warn] gap_year.py failed - continuing
+
+echo [5/5] upload to GitHub
 git add .
 git commit -m "update all"
 git push
