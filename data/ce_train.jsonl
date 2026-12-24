@@ -3468,3 +3468,18 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: xang1234/stock-screener)", "output": "...", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: intuition-io/intuition)", "output": "탐색 시 전략의 매수/매도 시점에 따라 성과를 분할하여 비교해 보세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: DaruFinance/quant-research-framework)", "output": "탐색 시 다양한 알파 함수를 병렬로 실행해 속도를 높이고, 결과를 비교해 최적의 전략을 선별하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: pranavvss/Automated-Trading-Bot-v1)", "output": "다양한 EMA 기간(예: 9, 21)과 RSI 수준(예: 25, 75)을 조합해 신호 생성 방식을 확장하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: akfamily/akquant)", "output": "引入并行计算机制，对多个指标声明进行批量处理，提升策略搜索效率。", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: MVPandey/DTS)", "output": "탐색 시 전략의 핵심 요소를 추출해 전략 생성에 활용할 수 있도록 주제를 정제하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: Mrbaeksang/korea-stock-analyzer-mcp)", "output": "탐색 시 전략별 요청 제한을 설정해 동시 실행 시 성능 저하 방지", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: je-suis-tm/quant-trading)", "output": "사용자 정의 탐색 전략을 signal_generation 함수에 통합하여 다양한 매매 조건을 시험해볼 수 있도록 하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: mikedigriz/freqtrade-strategy-mikedigriz)", "output": "매수 조건에서 EMA 200과 MFI, CMF의 관계를 더 정교하게 조합해 과거 데이터를 기반으로 최적화된 매수 시점을 탐색하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: mikedigriz/freqtrade-strategy-mikedigriz)", "output": "탐색 시 매매 조건의 파라미터 범위를 넓혀 다양한 전략을 시도해 보세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: lowtidebuild/public-equity-research)", "output": "탐색 시 다중 주식 코드를 한 번에 처리해 성능을 개선할 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: rootSunc/CNEquity)", "output": "탐색 시 전략별 데이터셋의 누적 효과를 분석해, 매매 규칙의 성과를 시각화하는 지표를 추가하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: wshobson/maverick-mcp)", "output": "추가적인 전략 파라미터 조합을 시도해 보세요. 예를 들어, RSI와 MACD를 결합한 복합 전략을 생성하여 검증에 포함해 보세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: wshobson/maverick-mcp)", "output": "탐색 시 다양한 파라미터 조합을 자동으로 생성하여 시도하는 하이퍼파라미터 그리드 검색을 추가하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: 0xfdf/toraniko)", "output": "탐색 시 다중 그룹 기반 정규화 및 와인소화 기법을 활용해 전략의 유의미한 차이를 강조하세요", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: 0xfdf/toraniko)", "output": "사ector와 style 요인을 독립적으로 추정하기 위해 정규화된 회귀를 사용해 오직 시장 요인만으로 residualize할 수 있도록 개선하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: philippe-ostiguy/PyBacktesting)", "output": "탐색 시 시리즈 길이를 조절해 다양한 시나리오를 테스트하는 방식으로 탐색 범위를 확장하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: rsandx/AlphaSuite)", "output": "탐색 시 StratifiedKFold 대신 Walk-Forward 방식으로 분할하여 시장 변동성을 반영한 검증을 강화하세요.", "score": 70.0}
