@@ -3499,3 +3499,6 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: saeed349/Microservices-Based-Algorithmic-Trading-System)", "output": "다양한 이동 평균 기간 조합을 자동으로 테스트하는 탐색 로직을 추가하여 전략의 최적화를 시도하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: CyberPunkMetalHead/binance-trading-bot-new-coins)", "output": "탐색 로직에서 'exclusions' 리스트를 동적으로 관리해 새로운 알림 유형을 자동 필터링하도록 개선할 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: webull-inc/openapi-python-sdk)", "output": "탐색 시 전략별 지연 시간을 동적으로 조정해 탐색 효율을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: baobach/hft_papers)", "output": "탐색 방식에서 최신 논문만 필터링하여 전략 검증 시 효율성 향상", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: 10mohi6/stock-pairs-trading-python)", "output": "거래 신호 생성 시 이전 상태를 기반으로 전환 조건을 명확히 정의하여 불필요한 신호 오류를 방지할 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: myhhub/stock)", "output": "다양한 기술적 지표를 병행하여 전략 탐색 시 조합을 시도해 보세요.", "score": 70.0}
