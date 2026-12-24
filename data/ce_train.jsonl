@@ -3488,3 +3488,14 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: tarsyang/quantevolve)", "output": "다양한 매매 전략(예: RSI, MACD, Bollinger Bands)을 구현하여 탐색 범위를 확장하고, 파라미터 조합을 자동화하는 유전자 알고리즘을 도입하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: pplonski/turtle-trading-python)", "output": "추가적인 매매 조건을 탐색하기 위해 전략의 매수/매도 시점에 기울기나 RSI 같은 다른 지표를 통합해보세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: chen-001/pure_ocean_breeze)", "output": "탐색 시 다양한 주기(예: 주, 월)에 따른 성과 지표를 비교해 최적 주기를 자동 선택하는 로직 추가", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: sofienkaabar/trend-following-strategies)", "output": "다양한 매매 시그널 조합을 시도해 성능을 향상시킬 수 있습니다. 예를 들어, Squeeze 신호와 EMA 교차를 결합하여 더 정교한 전략을 개발할 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: sofienkaabar/trend-following-strategies)", "output": "추세선과 RSI의 교차점에 따라 매매 신호를 생성하는 방식을 개선해 보다 정교한 전략으로 전환할 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: 51bitquant/bitquant)", "output": "다양한 매매 조건을 병렬로 테스트하기 위해, 매매 전략의 매수/매도 조건을 파라미터화하여 유전자 알고리즘으로 최적화하는 방식을 도입하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: 51bitquant/bitquant)", "output": "탐색 방식으로, 다양한 매매 규칙을 자동으로 생성하고, 각 규칙에 대해 성능을 평가하여 최적의 전략을 찾도록 하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: santoshlite/EigenLedger)", "output": "탐색 시 다중 시간창을 사용해 전략의 다양한 시장 조건에서의 성능을 비교하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: gao-xiao-bai/StrategyLLM)", "output": "다양한 탐색 방식(예: 랜덤 탐색, 유전자 알고리즘, 블랙박스 최적화)을 도입하여 더 효과적인 전략을 탐색하도록 개선하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: gao-xiao-bai/StrategyLLM)", "output": "다양한 탐색 전략(예: 랜덤 탐색, 그리디 탐색, 유전자 알고리즘)을 구현하여 최적의 매매 규칙을 자동으로 탐색하도록 개선하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: saeed349/Microservices-Based-Algorithmic-Trading-System)", "output": "다양한 기간의 RSI와 ATR 조합을 사용해 전략 탐색 범위를 확장하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: saeed349/Microservices-Based-Algorithmic-Trading-System)", "output": "다양한 이동 평균 기간 조합을 자동으로 테스트하는 탐색 로직을 추가하여 전략의 최적화를 시도하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: CyberPunkMetalHead/binance-trading-bot-new-coins)", "output": "탐색 로직에서 'exclusions' 리스트를 동적으로 관리해 새로운 알림 유형을 자동 필터링하도록 개선할 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: webull-inc/openapi-python-sdk)", "output": "탐색 시 전략별 지연 시간을 동적으로 조정해 탐색 효율을 높일 수 있습니다.", "score": 70.0}
