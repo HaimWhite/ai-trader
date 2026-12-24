@@ -22118,5 +22118,45 @@
   "ollama": 2,
   "summary": "스페이스X의 대규모 엔비디아 칩 구매 발표로 큰 호재",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "해운 수요 확대와 로봇 기대감으로 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "주요 호재로 주가 반등 및 목표가 상향 기대",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "메타, 자사주 매각 및 주가 하락 악재로 단기 하락 압력",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "기관 순매수와 사업재편 기대로 주가 상승세",
+  "model": "qwen3:8b"
  }
 ]
