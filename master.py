@@ -82,6 +82,15 @@ def problems():
             out.append((f"json:{p.name}", f"데이터 파일 {p.name} 이(가) 깨졌어요. 10분 안에 제가 깃허브 정상본으로 되살려 볼게요 (안 되면 알려 드릴게요)."))
     except Exception:
         pass
+    for key, fname, label in (("small", "small_view.json", "소액 계좌"), ("grid", "fx_grid_view.json", "달러 그리드 계좌")):
+        try:   # 테스트 계좌들이 80시간(주말 포함) 넘게 갱신이 없으면 알려요
+            v = _load(fname, None)
+            if v:
+                age = (datetime.now() - datetime.strptime(v["updated"], "%Y-%m-%d %H:%M")).total_seconds() / 3600
+                if age > 80:
+                    out.append((f"stale:{key}", f"{label}가 {age / 24:.0f}일째 갱신되지 않았어요 (마지막 {v['updated']})."))
+        except Exception:
+            pass
     try:   # 코드이터 주간 적용이 오래 안 돌았는지 (금요일 16:15 작업이 PC 꺼짐·오류로 건너뛰어진 경우)
         runs = (_load("codeeater.json", {}) or {}).get("runs") or []
         if runs:
@@ -335,9 +344,14 @@ def _run_py_args(args, timeout):
 
 
 # 하임님이 '복구' 라고 말하면 해도 되는 조치만 모아 둔 목록 (코드나 설정, 매매 규칙은 절대 바꾸지 않아요)
+def fix_grid():
+    return _run_py("fx_grid.py", 300)
+
+
 FIXES = {
     "stale:latest": ("본 전략 점검(main.py)을 한 번 다시 실행", fix_main),
     "ollama": ("Ollama 를 켜기 (ollama serve)", fix_ollama),
+    "stale:grid": ("달러 그리드 계좌 갱신(fx_grid.py)을 한 번 실행", fix_grid),
     "ce_apply": ("코드이터 주간 적용(codeeater.py --apply)을 지금 실행 (본 전략은 바뀌지 않고, 코드이터 버전 선택만 해요)", fix_apply),
 }
 
@@ -345,6 +359,8 @@ FIXES = {
 def fix_for(key):
     if key in FIXES:
         return FIXES[key]
+    if key == "stale:small":
+        return FIXES["stale:latest"]
     if key.startswith("acct:"):   # AI 계좌 멈춤은 main.py 가 매일 돌려요
         return FIXES["stale:latest"]
     return None
@@ -411,6 +427,18 @@ def snapshot():
                 "best_ai_ret": brief(max(ai, key=lambda a: a["ret"]), "ret") if ai else None,
                 "best_ai_day": brief(max((a for a in ai if a.get("day") is not None), key=lambda a: a["day"], default=None), "day"),
                 "worst_ai_ret": brief(min(ai, key=lambda a: a["ret"]), "ret") if ai else None}
+    tests = {}
+    sv = _load("small_view.json", None)
+    if sv:
+        tests["small"] = {"updated": sv.get("updated"), "start_date": sv.get("start_date"), "deposited": sv.get("deposited"), "equity": sv.get("equity"),
+                          "profit": sv.get("profit"), "return_pct": sv.get("return_pct"), "cash": sv.get("cash"), "pos": len(sv.get("positions") or []),
+                          "skipped": [s.get("name") for s in (sv.get("skipped") or [])[:3]], "trend": [r.get("return_pct") for r in (sv.get("history") or [])[-30:]]}
+    gv = _load("fx_grid_view.json", None)
+    if gv:
+        tests["grid"] = {"updated": gv.get("updated"), "start_date": gv.get("start_date"), "rate": gv.get("rate"), "state": gv.get("state"), "equity": gv.get("equity"),
+                         "budget": gv.get("budget"), "profit": gv.get("profit"), "realized": gv.get("realized"), "unrealized": gv.get("unrealized"),
+                         "round_trips": gv.get("round_trips"), "usd": gv.get("usd"), "trend": [r.get("equity") for r in (gv.get("history") or [])[-30:]]}
+    d["tests"] = tests
     d["problems"] = [t for _, t in problems()]
     try:
         d["report"] = report_text()
@@ -543,6 +571,8 @@ TOPICS = [
     ("백테스트·격차", ("백테스트", "단순 보유", "단순보유", "격차", "전략", "낙폭", "승률", "연환산"), backtest_text, "백테스트 자료는 python backtest.py 로 만들어져요 (보통 .\\update_all.bat 이 같이 해줘요)."),
     ("가격 예측", ("예측", "적중", "방향", "오차"), forecast_text, "예측 채점은 장중 감시(5분·1시간)와 16:00 점검(하루)이 쌓아요. 시간이 지나야 채점 건수가 늘어요."),
     ("파인튜닝·학습", ("파인튜닝", "학습", "ft", "데이터", "모델", "팁"), finetune_text, "학습 기록은 코드이터가 만들어요. python codeeater.py --status 로 확인할 수 있어요."),
+    ("소액 계좌", ("소액", "작은 계좌", "2만원", "매일 입금", "입금"), small_text, "소액 계좌 자료는 장 마감 후 점검(main.py)이 만들어요. 한 번도 안 돌았다면 python main.py 를 장 마감 후에 실행해 주세요."),
+    ("달러 그리드", ("그리드", "환율", "달러"), grid_text, "달러 그리드 자료는 python fx_grid.py 가 만들어요. 한 번 실행하면 생겨요."),
     ("거래 내역", ("거래", "매수", "매도", "체결", "샀", "팔았"), trades_text, "아직 거래 기록이 없어요."),
     ("작업 상태", ("작업", "스케줄", "돌고", "실행", "상태"), tasks_text, "작업 상태는 각 작업이 한 번 돌아야 기록돼요."),
     ("전략 설정", ("설정", "손절", "추적", "이동평균", "이평", "조건", "규칙"), settings_text, "설정 자료는 평일 16:00 점검(main.py)이 만들어요."),

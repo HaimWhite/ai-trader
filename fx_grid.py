@@ -1,253 +1,459 @@
-"""달러 그리드 가상 계좌 (테스트 칸) - 주식 계좌들과 완전히 따로 움직이는 별도 계좌예요.
-규칙: 달러원 환율이 '간격'(기본 5원)만큼 내려갈 때마다 달러를 사고, 사 둔 물량은 그 칸에서 간격만큼 오르면 팔아요.
-- 칸(줄)은 기준가를 중심으로 위아래 간격마다 하나씩 있어요. 한 칸에는 한 번에 한 묶음(수량)만 들고 있어요.
-- 일봉의 고가·저가로 체결을 모의해요. 같은 날 같은 칸에서 사고 파는 건 인정하지 않아서(보수적) 실제보다 조금 덜 벌어요.
-- 환율은 전날까지의 확정 일봉으로만 처리해요 (오늘 봉은 평가금액 계산에만 써요). 매매 비용은 달러당 원 단위로 넣어요.
-- 설정은 data/fx_grid_config.json (처음 실행할 때 자동 생성). 직접 고치거나 관리자 대화창에서 '관리자 그리드 설정 기준=1400 간격=5 수량=100' 처럼 바꿀 수 있어요.
-  기준(기준가, 원), 간격(원), 수량(한 번에 사는 달러), 아래/위(기준 아래·위 칸 수), 예산(원), 매수비용/매도비용(달러당 원)
-- 주식 계좌와 데이터가 섞이지 않아요: data/fx_grid_*.json 에만 저장해요.
+"""달러 그리드 가상 계좌 (진짜 돈은 쓰지 않습니다)
 
-  python fx_grid.py                일일 갱신 (main.py 가 자동으로 불러요)
-  python fx_grid.py --status       현황
-  python fx_grid.py --backtest     2016년부터 매년 따로 돌려 본 과거 시험 (비용 0 / 0.5 / 1원 비교)
-  python fx_grid.py --reset        계좌 기록을 지우고 새로 시작 (설정 파일은 유지)
-가상 계좌이고 투자 권유나 수익 보장이 아니에요."""
+기준 가격에서 정한 간격만큼 떨어지면 한 번 사고, 오르면 한 번 팝니다.
+설정은 settings.ini 를 메모장으로 열어 고친 뒤 다시 켜면 적용됩니다.
+AI 트레이더와는 별개로 돌아가며, 기록은 이 파일 옆 data 폴더에만 저장됩니다.
+깃허브에는 현황 화면(index.html)만 올라갑니다.
+
+실행: python fx_grid.py          (1분마다 계속 확인)
+      python fx_grid.py --once   (한 번만 확인)
+"""
+import configparser
+import csv
 import json
+import os
+import socket
+import subprocess
 import sys
-from datetime import datetime, timedelta
+import time
+import webbrowser
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-import config
+from account_api import AccountAPI
 
-CFG_FILE = config.DATA_DIR / "fx_grid_config.json"
-STATE_FILE = config.DATA_DIR / "fx_grid_state.json"
-VIEW_FILE = config.DATA_DIR / "fx_grid_view.json"
+KST = timezone(timedelta(hours=9))
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "data"
+PAGE = HERE / "index.html"
+INTERVAL = 60      # 몇 초마다 환율을 확인할지
+PUBLISH_MIN = 30   # 몇 분마다 깃허브 화면을 새로 올릴지 (거래가 생기면 더 빨리)
 
-DEFAULT_CFG = {"base": None, "step": 5, "qty": 100, "levels_down": 20, "levels_up": 20, "budget": 5_000_000,
-               "buy_cost": 0.5, "sell_cost": 0.5}
-LIMITS = {"step": (1, 50), "qty": (1, 100000), "levels_down": (1, 100), "levels_up": (0, 100), "budget": (100_000, 10**10),
-          "buy_cost": (0, 20), "sell_cost": (0, 20), "base": (500, 5000)}
-KO = {"기준": "base", "기준가": "base", "간격": "step", "수량": "qty", "아래": "levels_down", "위": "levels_up", "예산": "budget",
-      "매수비용": "buy_cost", "매도비용": "sell_cost"}
+SETTINGS = """[설정]
+# 고친 뒤 저장하고 start.bat 을 다시 켜면 적용됩니다.
+
+# 기준 가격(원). 이 가격에서 간격만큼 떨어지면 사기 시작합니다.
+# 비워 두면 처음 받은 환율로 시작하고, 가진 달러가 없을 때 오르는 환율을 따라 올라갑니다.
+기준가격 =
+
+# 살 때마다 몇 달러씩 살지
+한번에살달러 = 70
+
+# 최대 몇 번까지 나눠 살지
+최대횟수 = 10
+
+# 몇 원 간격으로 사고팔지
+간격 = 5
+
+# 가상 자금(원)
+자금 = 1000000
+
+# 환율 우대율(%)과 우대 전 편도 수수료율(%)
+우대율 = 90
+수수료율 = 1
+
+# 운영 시간(한국 시간, 24시간제). 이 시간에만 환율을 확인하고 사고팝니다.
+시작시각 = 09:00
+종료시각 = 17:00
+
+# 가상 또는 실전. 실전은 계좌 API를 연결하기 전에는 켜지지 않습니다.
+모드 = 가상
+"""
 
 
-def _read(p, default):
-    try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        return default
+def load_settings():
+    f = HERE / "settings.ini"
+    if not f.exists():
+        f.write_text(SETTINGS, encoding="utf-8")
+    cp = configparser.ConfigParser()
+    cp.read_string(SETTINGS)
+    cp.read(f, encoding="utf-8-sig")
+    raw = cp["설정"]
+    # 예전 설정 파일에 운영 시간 줄이 없으면 맨 아래에 덧붙입니다.
+    own = configparser.ConfigParser()
+    own.read(f, encoding="utf-8-sig")
+    missing = [k for k in ("시작시각", "종료시각") if not own.has_option("설정", k)]
+    if missing and own.has_section("설정"):
+        old = f.read_text(encoding="utf-8-sig").rstrip()
+        write_safely(f, old + "\n\n# 운영 시간(한국 시간, 24시간제)\n"
+                     + "".join(f"{k} = {raw[k]}\n" for k in missing))
 
-
-def _write(p, obj):
-    config.DATA_DIR.mkdir(exist_ok=True)
-    p.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-
-def load_cfg():
-    c = dict(DEFAULT_CFG)
-    c.update({k: v for k, v in _read(CFG_FILE, {}).items() if k in DEFAULT_CFG})
-    return c
-
-
-def set_cfg(pairs):
-    """{'간격': '5', ...} 를 검증해서 저장하고 (성공 여부, 설명)을 돌려줘요."""
-    cfg = load_cfg()
-    changed = []
-    for k, v in pairs.items():
-        key = KO.get(k, k)
-        if key not in DEFAULT_CFG:
-            return False, f"'{k}' 는 몰라요. 쓸 수 있는 것: 기준, 간격, 수량, 아래, 위, 예산, 매수비용, 매도비용"
+    def clock(key):
+        """09:00, 9, 17시 처럼 적은 시각을 자정부터의 분으로 바꿉니다."""
+        parts = raw[key].replace("시", ":").replace("분", "").replace(" ", "").rstrip(":").split(":")
         try:
-            x = float(str(v).replace(",", ""))
+            h, m = int(parts[0]), int(parts[1]) if len(parts) > 1 else 0
+            if len(parts) <= 2 and 0 <= m < 60 and 0 <= h * 60 + m <= 1440:
+                return h * 60 + m
         except ValueError:
-            return False, f"{k} 값 '{v}' 가 숫자가 아니에요"
-        lo, hi = LIMITS[key]
-        if not lo <= x <= hi:
-            return False, f"{k} 값은 {lo:g} ~ {hi:g} 사이로 정해 주세요"
-        cfg[key] = int(x) if key in ("base", "step", "qty", "levels_down", "levels_up", "budget") and x == int(x) else x
-        changed.append(f"{k}={cfg[key]:g}")
-    _write(CFG_FILE, cfg)
-    return True, "설정을 바꿨어요: " + ", ".join(changed) + ". 이미 사 둔 물량은 원래 정한 팔 가격 그대로 두고, 새로 사는 칸부터 새 설정을 써요."
+            pass
+        raise SystemExit(f"settings.ini 의 '{key}'는 09:00 처럼 적어 주세요. (지금: {raw[key]!r})")
+
+    def num(key, low, high):
+        text = raw[key].strip().rstrip("원%달러회번").replace(",", "").strip()
+        try:
+            value = float(text)
+        except ValueError:
+            raise SystemExit(f"settings.ini 의 '{key}'에 숫자를 적어 주세요. (지금: {raw[key]!r})")
+        if not low <= value <= high:
+            raise SystemExit(f"settings.ini 의 '{key}'는 {low:,g}에서 {high:,g} 사이여야 해요. (지금: {value:,g})")
+        return value
+
+    mode = raw["모드"].strip()
+    if mode not in ("가상", "실전"):
+        raise SystemExit("settings.ini 의 '모드'는 가상 또는 실전으로 적어 주세요.")
+    if clock("시작시각") == clock("종료시각"):
+        raise SystemExit("settings.ini 의 시작시각과 종료시각이 같아요. 서로 다르게 적어 주세요.")
+    return {"open": clock("시작시각"), "close": clock("종료시각"),
+            "base": num("기준가격", 500, 3000) if raw["기준가격"].strip() else None,
+            "usd": num("한번에살달러", 1, 1_000_000), "max": int(num("최대횟수", 1, 1000)),
+            "step": num("간격", 0.5, 500), "capital": num("자금", 1000, 1e11),
+            "fee": num("수수료율", 0, 10) / 100 * (1 - num("우대율", 0, 100) / 100),
+            "mode": mode}
 
 
-def lines_of(cfg):
-    b, s = cfg["base"], cfg["step"]
-    return [b + k * s for k in range(-int(cfg["levels_down"]), int(cfg["levels_up"]) + 1)]
+
+def hhmm(minutes):
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
 
-def new_state(prev_close, today):
-    return {"cash": None, "usd": 0.0, "lots": {}, "realized": 0.0, "round_trips": 0, "trades": [], "history": [],
-            "last_date": today, "prev_close": prev_close, "peak_usd": 0.0, "skipped_cash": 0, "start_date": today, "budget0": None}
+def is_open(cfg, now):
+    m, a, b = now.hour * 60 + now.minute, cfg["open"], cfg["close"]
+    return a <= m < b if a < b else m >= a or m < b
 
 
-def step_day(st, cfg, date, o, h, l, c):
-    """하루치 봉(시가·고가·저가·종가)으로 체결을 모의해요. st 를 직접 고쳐요."""
-    prev = st["prev_close"]
-    sold_today = set()
-    q = cfg["qty"]
-    for key in sorted(st["lots"], key=float):   # 1) 어제까지 들고 있던 물량 중 팔 가격에 닿은 것 매도
-        lot = st["lots"][key]
-        if h >= lot["sell"]:
-            px = lot["sell"] - cfg["sell_cost"]
-            st["cash"] += lot["qty"] * px
-            st["usd"] -= lot["qty"]
-            gain = lot["qty"] * (px - lot["buy"])
-            st["realized"] += gain
-            st["round_trips"] += 1
-            st["trades"].append({"date": date, "side": "SELL", "line": float(key), "price": round(px, 2), "qty": lot["qty"], "gain": round(gain)})
-            sold_today.add(key)
-    for key in sold_today:
-        del st["lots"][key]
-    for L in sorted(lines_of(cfg), reverse=True):   # 2) 위에서 아래로, 이전 종가에서 내려오며 닿은 칸 매수
-        k = f"{L:g}"
-        if k in st["lots"] or k in sold_today:
-            continue
-        if l <= L < prev:
-            px = L + cfg["buy_cost"]
-            if st["cash"] >= q * px:
-                st["cash"] -= q * px
-                st["usd"] += q
-                st["lots"][k] = {"qty": q, "buy": px, "sell": L + cfg["step"], "date": date}
-                st["trades"].append({"date": date, "side": "BUY", "line": float(L), "price": round(px, 2), "qty": q, "gain": 0})
+class Grid:
+    """그리드 계좌. 다른 프로그램에서도 from fx_grid import Grid, load_settings 로 쓸 수 있습니다."""
+
+    def __init__(self, cfg, state=None):
+        self.c, self.notes = cfg, []
+        self.s = s = state or {
+            "base": None, "cash": cfg["capital"], "lots": [], "realized": 0.0,
+            "fees": 0.0, "buys": 0, "sells": 0, "price": None, "time": None,
+            "started": None, "capital": cfg["capital"], "set_base": cfg["base"],
+        }
+        # 이전 버전 기록 이어받기
+        s.setdefault("capital", 1_000_000.0)
+        s.setdefault("set_base", None)
+        for i, lot in enumerate(s["lots"]):
+            lot.setdefault("target", s["base"] + 5 * (len(s["lots"]) - i))
+        change = cfg["capital"] - s["capital"]
+        if change:
+            if s["cash"] + change >= 0:
+                s["cash"] += change
+                s["capital"] = cfg["capital"]
+                self.notes.append(f"가상 자금을 {cfg['capital']:,.0f}원으로 바꿨어요")
             else:
-                st["skipped_cash"] += 1
-    st["peak_usd"] = max(st["peak_usd"], st["usd"])
-    st["prev_close"] = c
-    st["last_date"] = date
-    eq = st["cash"] + st["usd"] * c
-    row = {"date": date, "rate": round(c, 2), "equity": round(eq), "usd": round(st["usd"], 2), "realized": round(st["realized"])}
-    if st["history"] and st["history"][-1]["date"] == date:
-        st["history"][-1] = row
+                self.notes.append("달러를 들고 있어 현금이 모자라서 자금은 아직 줄이지 못했어요")
+        if cfg["base"] != s["set_base"] and s["lots"]:
+            self.notes.append("새 기준 가격은 지금 가진 달러를 다 판 뒤에 적용할게요")
+
+    @property
+    def fee_rate(self):
+        return self.c["fee"]
+
+    def can_buy(self, price):
+        return (len(self.s["lots"]) < self.c["max"]
+                and self.s["cash"] >= self.c["usd"] * price * (1 + self.fee_rate))
+
+    def _apply_base(self, price):
+        """기준 가격 설정은 가진 달러가 없을 때만 바꿔서, 산 달러의 매도 가격이 흔들리지 않게 합니다."""
+        s, want = self.s, self.c["base"]
+        if s["base"] is None or (not s["lots"] and want != s["set_base"]):
+            s["base"] = price if want is None else want
+            s["set_base"] = want
+
+    def update(self, price, when):
+        """새 환율을 넣으면 거래하고, 이번에 생긴 거래 목록을 돌려줍니다."""
+        s, step, trades = self.s, self.c["step"], []
+        s["price"], s["time"] = price, when
+        s["started"] = s["started"] or when
+        self._apply_base(price)
+        # 간격만큼 내릴 때마다 매수. 더 못 사면 기준 가격도 멈춥니다.
+        while price <= s["base"] - step + 1e-9 and self.can_buy(price):
+            usd = self.c["usd"]
+            fee = usd * price * self.fee_rate
+            cost = usd * price + fee
+            s["cash"] -= cost
+            s["fees"] += fee
+            s["buys"] += 1
+            s["lots"].append({"usd": usd, "price": price, "cost": cost, "time": when,
+                              "target": s["base"]})
+            s["base"] -= step
+            trades.append(self._row(when, "매수", price, usd, fee, None))
+        # 매도 가격에 닿으면 가장 최근에 산 것부터 매도
+        while s["lots"] and price >= s["lots"][-1]["target"] - 1e-9:
+            lot = s["lots"].pop()
+            s["base"] = lot["target"]
+            fee = lot["usd"] * price * self.fee_rate
+            got = lot["usd"] * price - fee
+            profit = got - lot["cost"]
+            s["cash"] += got
+            s["fees"] += fee
+            s["sells"] += 1
+            s["realized"] += profit
+            trades.append(self._row(when, "매도", price, lot["usd"], fee, profit))
+        self._apply_base(price)
+        # 기준 가격을 정하지 않았고 가진 달러가 없으면, 오르는 환율을 따라 올라갑니다.
+        while not s["lots"] and s["set_base"] is None and price >= s["base"] + step - 1e-9:
+            s["base"] += step
+        return trades
+
+    def _row(self, when, side, price, usd, fee, profit):
+        return {"시각": when, "구분": side, "환율": round(price, 2), "달러": usd,
+                "수수료": round(fee), "수익": "" if profit is None else round(profit),
+                "보유칸": len(self.s["lots"]), "현금": round(self.s["cash"])}
+
+    def summary(self):
+        s = self.s
+        usd = sum(l["usd"] for l in s["lots"])
+        value = usd * (s["price"] or 0) * (1 - self.fee_rate)
+        total = s["cash"] + value
+        return {"usd": usd, "value": value, "total": total,
+                "pnl": total - s["capital"], "pct": (total / s["capital"] - 1) * 100,
+                "unrealized": value - sum(l["cost"] for l in s["lots"])}
+
+
+def fetch_rate():
+    """원/달러 최근 환율과 그 시각 (야후 파이낸스)"""
+    import yfinance as yf
+    close = yf.Ticker("KRW=X").history(period="1d", interval="1m")["Close"].dropna()
+    if close.empty:
+        raise RuntimeError("환율을 받지 못했습니다")
+    return float(close.iloc[-1]), close.index[-1].to_pydatetime()
+
+
+def write_safely(path, text):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def load(cfg):
+    f = DATA / "state.json"
+    return Grid(cfg, json.loads(f.read_text(encoding="utf-8")) if f.exists() else None)
+
+
+def save(grid, trades):
+    DATA.mkdir(exist_ok=True)
+    write_safely(DATA / "state.json", json.dumps(grid.s, ensure_ascii=False, indent=2))
+    if trades:
+        f = DATA / "trades.csv"
+        new = not f.exists()
+        with f.open("a", encoding="utf-8-sig" if new else "utf-8", newline="") as fp:
+            w = csv.DictWriter(fp, fieldnames=list(trades[0]))
+            if new:
+                w.writeheader()
+            w.writerows(trades)
+
+
+def won(x, sign=False):
+    return f"{x:+,.0f}원" if sign else f"{x:,.0f}원"
+
+
+def make_cards(s, m, c, grid):
+    buy = f"{s['base'] - c['step']:,.2f}원" if grid.can_buy(s["base"] - c["step"]) else "한도까지 샀어요"
+    sell = f"{s['lots'][-1]['target']:,.2f}원" if s["lots"] else "보유 없음"
+    return [("현재 환율", f"{s['price']:,.2f}원"), ("총 자산", won(m["total"])),
+             ("전체 손익", f"{won(m['pnl'], True)} ({m['pct']:+.2f}%)"),
+             ("확정 수익", won(s["realized"], True)), ("평가 손익", won(m["unrealized"], True)),
+             ("낸 수수료", won(s["fees"])), ("다음 매수", buy), ("다음 매도", sell),
+             ("보유", f"{m['usd']:,.2f}달러 ({len(s['lots'])}/{c['max']}회)"), ("현금", won(s["cash"])),
+             ("시작 기준 가격", f"{s['set_base']:,.2f}원" if s["set_base"] else "자동"),
+             ("한 번에 사는 양", f"{c['usd']:,g}달러")]
+
+
+def autostart_on():
+    """윈도우 시작프로그램에 등록되어 있는지 확인합니다."""
+    link = "Microsoft/Windows/Start Menu/Programs/Startup/fx-grid.lnk"
+    return (Path(os.environ.get("APPDATA", "")) / link).exists()
+
+
+# 화면을 여는 쪽에서 마지막 신호 시각과 현재 시각을 비교해 켜짐/꺼짐을 판단합니다.
+STATUS_JS = """<script>
+(function(){var e=document.getElementById('st'),local=location.protocol==='file:';
+function f(){var m=Math.max(0,Math.floor((Date.now()-Number(e.dataset.beat))/60000)),on=m<(local?5:60);
+e.className='st '+(on?'on':'off');
+var ago=m<1?'방금 전':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전';
+e.querySelector('b').textContent=on?'켜져 있어요':'꺼져 있는 것 같아요';
+e.querySelector('i').textContent='마지막 신호 '+ago;}
+f();setInterval(f,30000);})();
+</script>"""
+
+
+def write_page(grid, run):
+    s, m = grid.s, grid.summary()
+    rows = []
+    f = DATA / "trades.csv"
+    if f.exists():
+        with f.open(encoding="utf-8-sig", newline="") as fp:
+            rows = list(csv.DictReader(fp))[-30:][::-1]
+    body = "".join(
+        f"<tr><td>{r['시각']}</td><td>{r['구분']}</td><td>{float(r['환율']):,.2f}</td>"
+        f"<td>{float(r['달러']):,.2f}</td><td>{won(float(r['수익']), True) if r['수익'] else '-'}</td></tr>"
+        for r in rows) or "<tr><td colspan=5>아직 거래가 없어요</td></tr>"
+    c = grid.c
+    if s["price"] is None:
+        cards = [("현재 환율", "첫 환율을 기다리는 중")]
     else:
-        st["history"].append(row)
+        cards = make_cards(s, m, c, grid)
+    html = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="60">
+<title>달러 그리드 가상 계좌</title><style>
+body{{font-family:'Malgun Gothic',sans-serif;max-width:860px;margin:32px auto;padding:0 16px;background:#f5f6f4;color:#1d2622}}
+h1{{font-size:24px;margin-bottom:4px}}p{{color:#5a6660;margin-top:0}}
+.g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:20px 0}}
+.c{{background:#fff;border:1px solid #dde2de;border-radius:8px;padding:12px}}.c span{{font-size:13px;color:#5a6660}}
+.c b{{display:block;font-size:18px;margin-top:4px}}.t{{overflow-x:auto;background:#fff;border:1px solid #dde2de;border-radius:8px}}
+table{{width:100%;border-collapse:collapse;white-space:nowrap}}td,th{{padding:9px 12px;text-align:right;border-bottom:1px solid #eceeec}}
+td:first-child,th:first-child{{text-align:left}}
+.st{{background:#fff;border:1px solid #dde2de;border-left:6px solid #8a948e;border-radius:8px;padding:12px 14px;line-height:1.6}}
+.st b{{font-size:18px;margin-right:8px}}.st i{{font-style:normal;color:#5a6660}}.st small{{display:block;font-size:13px;color:#5a6660}}
+.on{{border-left-color:#1f8a5b}}.on b{{color:#187048}}.off{{border-left-color:#c0392b}}.off b{{color:#b03024}}</style></head><body>
+<h1>달러 {c['step']:g}원 그리드 가상 계좌</h1><p>환율 기준 시각 {s['time'] or '-'} / 계좌 시작 {s['started'] or '-'}</p>
+<div class="st" id="st" data-beat="{int(run['beat'].timestamp() * 1000)}"><b>확인 중</b><i>마지막 신호 {run['beat']:%m-%d %H:%M}</i>
+<small>환율: {run['feed']}</small><small>운영 시간: {hhmm(c['open'])}~{hhmm(c['close'])}</small><small>이번에 켜진 시각: {run['since']:%m-%d %H:%M} ({run['how']})</small>
+<small>윈도우 자동 실행: {'등록됨' if autostart_on() else '등록 안 됨'}</small></div>
+<div class="g">{''.join(f'<div class="c"><span>{k}</span><b>{v}</b></div>' for k, v in cards)}</div>
+<div class="t"><table><tr><th>시각</th><th>구분</th><th>환율</th><th>달러</th><th>수익</th></tr>{body}</table></div>
+{STATUS_JS}</body></html>"""
+    write_safely(PAGE, html)
 
 
-def fetch_bars(start):
-    import market
-    df = market._fetch("USD/KRW", "KRW=X", start).dropna(subset=["Close"])
-    out = []
-    for d, r in df.iterrows():
-        c = float(r["Close"])
-        o = float(r["Open"]) if "Open" in df.columns and r["Open"] == r["Open"] and r["Open"] > 0 else c
-        h = float(r["High"]) if "High" in df.columns and r["High"] == r["High"] and r["High"] > 0 else max(o, c)
-        lo = float(r["Low"]) if "Low" in df.columns and r["Low"] == r["Low"] and r["Low"] > 0 else min(o, c)
-        h, lo = max(h, o, c), min(lo, o, c)
-        out.append((d.strftime("%Y-%m-%d"), o, h, lo, c))
-    return out
+def write_status(grid, run):
+    """네아(AI 주식 프로그램)가 읽을 수 있게 현재 상태를 data/status.json 에 남깁니다."""
+    s, m, c = grid.s, grid.summary(), grid.c
+    held = bool(s["lots"])
+    data = {
+        "종류": "가상 계좌", "마지막신호": run["beat"].isoformat(timespec="seconds"),
+        "환율상태": run["feed"], "환율": s["price"], "환율시각": s["time"],
+        "총자산": round(m["total"]), "전체손익": round(m["pnl"]), "수익률": round(m["pct"], 3),
+        "확정수익": round(s["realized"]), "평가손익": round(m["unrealized"]),
+        "낸수수료": round(s["fees"]), "현금": round(s["cash"]), "보유달러": m["usd"],
+        "매수횟수": s["buys"], "매도횟수": s["sells"], "보유칸": len(s["lots"]), "최대칸": c["max"],
+        "다음매수가": (s["base"] - c["step"]) if s["base"] and grid.can_buy(s["base"] - c["step"]) else None,
+        "다음매도가": s["lots"][-1]["target"] if held else None,
+        "간격": c["step"], "한번에살달러": c["usd"],
+        "운영시간": f"{hhmm(c['open'])}~{hhmm(c['close'])}",
+    }
+    DATA.mkdir(exist_ok=True)
+    write_safely(DATA / "status.json", json.dumps(data, ensure_ascii=False, indent=2))
 
 
-def run():
-    today = datetime.now().strftime("%Y-%m-%d")
-    bars = fetch_bars((datetime.now() - timedelta(days=30)).strftime("%Y-%m-%d"))
-    if len(bars) < 3:
-        print("환율 자료가 부족해요")
-        return None
-    cfg = load_cfg()
-    st = _read(STATE_FILE, None)
-    live_close = bars[-1][4]
-    if cfg["base"] is None:
-        cfg["base"] = int(round(live_close / cfg["step"]) * cfg["step"])
-        _write(CFG_FILE, cfg)
-    if not st or st.get("cash") is None:
-        done = [b for b in bars if b[0] < today]
-        st = new_state(done[-1][4] if done else live_close, done[-1][0] if done else today)
-        st["cash"] = float(cfg["budget"])
-        st["budget0"] = float(cfg["budget"])
-        print(f"달러 그리드 계좌를 새로 시작해요 (기준가 {cfg['base']}원, 간격 {cfg['step']}원, 수량 {cfg['qty']}달러)")
-    n = 0
-    for date, o, h, l, c in bars:
-        if st["last_date"] < date < today:   # 확정된 봉만 처리
-            step_day(st, cfg, date, o, h, l, c)
-            n += 1
-    _write(STATE_FILE, st)
-    write_view(st, cfg, live_close)
-    print(f"달러 그리드: 새로 처리한 날 {n}일, 현재 환율 {live_close:,.1f}원, 보유 {st['usd']:,.0f}달러, 실현 이익 {st['realized']:,.0f}원")
-    return st
+def git(*args):
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    return subprocess.run(["git", *args], cwd=HERE, env=env, capture_output=True,
+                          text=True, encoding="utf-8", errors="replace", timeout=90)
 
 
-def write_view(st, cfg, rate):
-    lots = []
-    for k in sorted(st["lots"], key=float, reverse=True):
-        lot = st["lots"][k]
-        lots.append({"line": float(k), "qty": lot["qty"], "buy": round(lot["buy"], 2), "sell": lot["sell"], "now_gain": round(lot["qty"] * ((rate - cfg["sell_cost"]) - lot["buy"])), "date": lot["date"]})
-    unreal = sum(x["now_gain"] for x in lots)
-    eq = st["cash"] + st["usd"] * rate
-    lo, hi = cfg["base"] - cfg["levels_down"] * cfg["step"], cfg["base"] + cfg["levels_up"] * cfg["step"]
-    state = "범위 안" if lo <= rate <= hi else ("범위 아래로 벗어남 (살 칸을 다 썼어요, 계속 내리면 평가손실만 커져요)" if rate < lo else "범위 위로 벗어남 (살 물량이 없어 기다리는 중이에요)")
-    ladder = []
-    for L in lines_of(cfg):
-        k = f"{L:g}"
-        ladder.append({"line": L, "held": k in st["lots"], "below": L < rate})
-    _write(VIEW_FILE, {"updated": datetime.now().strftime("%Y-%m-%d %H:%M"), "cfg": cfg, "rate": round(rate, 2), "state": state, "range": [lo, hi],
-                       "start_date": st["start_date"], "budget": round(st["budget0"] or cfg["budget"]), "cash": round(st["cash"]), "usd": round(st["usd"], 2),
-                       "equity": round(eq), "profit": round(eq - (st["budget0"] or cfg["budget"])), "realized": round(st["realized"]), "unrealized": unreal,
-                       "round_trips": st["round_trips"], "peak_usd": round(st["peak_usd"], 2), "skipped_cash": st["skipped_cash"], "lots": lots, "ladder": ladder,
-                       "trades": st["trades"][-20:], "history": st["history"][-400:]})
-
-
-def status():
-    v = _read(VIEW_FILE, None)
-    if not v:
-        print("아직 기록이 없어요. python fx_grid.py 를 한 번 실행해 주세요.")
+def publish():
+    """index.html 하나만 깃허브에 올립니다. data 폴더는 PC에만 남습니다."""
+    if not (HERE / ".git").exists():   # github_setup.bat 을 아직 안 했으면 PC에서만 봅니다
         return
-    print(f"달러 그리드 ({v['start_date']} 시작) · 환율 {v['rate']:,}원 · {v['state']}")
-    print(f"예산 {v['budget']:,}원 → 평가금액 {v['equity']:,}원 (손익 {v['profit']:+,}원: 실현 {v['realized']:+,} / 평가 {v['unrealized']:+,}) · 왕복 {v['round_trips']}번 · 보유 {v['usd']:,}달러 (최대 {v['peak_usd']:,})")
-    for x in v["lots"]:
-        print(f"  {x['line']:g}원 칸 {x['qty']}달러 매수 {x['buy']} → 팔 가격 {x['sell']:g} (지금 {x['now_gain']:+,}원)")
-
-
-def backtest():
-    bars = fetch_bars("2016-01-01")
-    years = sorted({b[0][:4] for b in bars})
-    base_cfg = load_cfg()
-    L = [f"== 달러 그리드 과거 시험 (매년 1월 첫 환율을 기준으로 새로 시작, 간격 {base_cfg['step']}원, 수량 {base_cfg['qty']}달러, 위아래 {base_cfg['levels_down']}칸) ==",
-         "비용은 달러당 원(매수·매도 각각)이에요. 한 왕복 이익 = 간격 - 매수비용 - 매도비용.", ""]
-    tot = {}
-    for cost in (0.0, 0.5, 1.0):
-        L.append(f"[비용 {cost:g}원]  {'연도':<6}{'왕복':>6}{'실현이익':>12}{'연말 평가손익':>14}{'합계':>12}{'최대 보유':>11}{'범위 이탈':>9}")
-        rr, rz, un = 0, 0.0, 0.0
-        for y in years:
-            yb = [b for b in bars if b[0].startswith(y)]
-            if len(yb) < 20:
-                continue
-            cfg = dict(base_cfg, base=int(round(yb[0][1] / base_cfg["step"]) * base_cfg["step"]), buy_cost=cost, sell_cost=cost, budget=10**10)
-            st = new_state(yb[0][1], yb[0][0])
-            st["cash"], st["budget0"] = float(cfg["budget"]), float(cfg["budget"])
-            lo, hi = cfg["base"] - cfg["levels_down"] * cfg["step"], cfg["base"] + cfg["levels_up"] * cfg["step"]
-            out = 0
-            for d, o, h, l, c in yb:
-                step_day(st, cfg, d, o, h, l, c)
-                out += not (lo <= c <= hi)
-            last = yb[-1][4]
-            unreal = sum(x["qty"] * ((last - cfg["sell_cost"]) - x["buy"]) for x in st["lots"].values())
-            rr += st["round_trips"]
-            rz += st["realized"]
-            un += unreal
-            L.append(f"{'':<14}{y:<6}{st['round_trips']:>6}{st['realized']:>12,.0f}{unreal:>14,.0f}{st['realized'] + unreal:>12,.0f}{st['peak_usd']:>10,.0f}$ {out / len(yb) * 100:>8.0f}%")
-        L.append(f"{'':<14}{'합계':<6}{rr:>6}{rz:>12,.0f}{un:>14,.0f}{rz + un:>12,.0f}\n")
-        tot[cost] = (rr, rz, un)
-    L += ["읽는 법:",
-          "- '연말 평가손익'이 크게 마이너스인 해는 환율이 한쪽으로 쭉 가서 사 둔 물량이 물린 해예요. 실현이익이 쌓여도 이게 더 크면 손해예요.",
-          "- '범위 이탈' 비율이 높은 해는 환율이 설정한 위아래 칸을 벗어나 그리드가 사실상 멈춘 해예요.",
-          "- 비용 0원과 1원의 차이가 이 전략의 핵심이에요. 실제로 거래할 방식의 달러당 비용을 꼭 확인해서 넣어 보세요.",
-          "- 일봉 고가·저가로 모의했고 같은 날 같은 칸의 왕복은 인정하지 않아서 실제와 차이가 있어요. 세금은 반영하지 않았어요."]
-    txt = "\n".join(L)
-    print(txt)
     try:
-        (config.DATA_DIR / "fx_grid_backtest.txt").write_text(txt + "\n", encoding="utf-8")
-        print("\n(결과를 data/fx_grid_backtest.txt 에도 저장했어요)")
-    except Exception:
-        pass
+        git("add", "index.html")
+        git("commit", "-m", "update dashboard", "--", "index.html")
+        done = git("push", "origin", "HEAD:main")
+        if done.returncode:
+            print("   깃허브에 못 올렸어요:", done.stderr.strip()[-300:])
+        else:
+            print("   깃허브 화면을 새로 올렸어요")
+    except Exception as e:
+        print("   깃허브에 못 올렸어요:", e)
+
+
+def only_one():
+    """두 개가 동시에 켜져 기록이 꼬이는 것을 막습니다."""
+    lock = socket.socket()
+    try:
+        lock.bind(("127.0.0.1", 47613))
+        lock.listen(1)
+    except OSError:
+        raise SystemExit("이미 켜져 있어요. 작업 표시줄에서 최소화된 창을 확인해 주세요. 이 창은 닫으셔도 됩니다.")
+    return lock
+
+
+def main():
+    lock = only_one()  # 끝날 때까지 들고 있습니다
+    once, cfg, api = "--once" in sys.argv, load_settings(), AccountAPI()
+    ignore = HERE / ".gitignore"
+    if not ignore.exists():
+        ignore.write_text(".env\nsettings.ini\ndata/\n__pycache__/\n", encoding="utf-8")
+    if cfg["mode"] == "실전" and not api.READY:
+        raise SystemExit("실전 모드는 아직 쓸 수 없어요. 계좌 API 연결이 비어 있습니다.\n"
+                         "settings.ini 의 모드를 가상으로 돌려 주세요.")
+    if cfg["mode"] == "실전":
+        raise SystemExit("실전 주문 연결은 아직 만들어지지 않았어요.")
+    grid = load(cfg)
+    pending, opened, published, waiting = None, False, None, False
+    print("달러 그리드 가상 계좌를 시작합니다. 끄려면 Ctrl+C 를 누르세요.")
+    base = f"{cfg['base']:,.2f}원" if cfg["base"] else "자동(처음 받은 환율)"
+    print(f"기준 가격 {base} / 한 번에 {cfg['usd']:,g}달러 / 간격 {cfg['step']:g}원 / 최대 {cfg['max']}회")
+    print(f"운영 시간 {hhmm(cfg['open'])}~{hhmm(cfg['close'])} (그 밖의 시간에는 켜져 있어도 사고팔지 않아요)")
+    print("계좌 API 키:", "입력됨 (아직 주문에는 쓰지 않음)" if api.has_keys() else "비어 있음")
+    for note in grid.notes:
+        print("알림:", note)
+    run = {"since": datetime.now(KST), "how": "자동 실행" if "--auto" in sys.argv else "직접 켬"}
+    was_open = None
+    while True:
+        now = datetime.now(KST)
+        opened_now = is_open(cfg, now)
+        if opened_now != was_open:
+            print(f"{now:%m-%d %H:%M} " + ("운영을 시작할게요" if opened_now
+                  else f"운영 시간이 아니에요. {hhmm(cfg['open'])}에 다시 시작할게요"))
+            waiting = waiting or was_open is not None   # 바뀐 상태를 깃허브에도 바로 반영
+            was_open = opened_now
+        run["beat"], run["feed"] = now, "정상적으로 받는 중"
+        if opened_now:
+            try:
+                price, stamp = fetch_rate()
+                last, fresh = grid.s["price"], now - stamp.astimezone(KST) < timedelta(minutes=30)
+                jump = last and abs(price / last - 1) > 0.01
+                confirmed = pending and abs(price / pending - 1) < 0.003
+                if not fresh:
+                    run["feed"] = "외환시장이 쉬는 중"
+                    print(f"{now:%m-%d %H:%M} 외환시장이 쉬는 중이에요 (마지막 환율 {price:,.2f}원)")
+                elif jump and not confirmed:
+                    pending = price
+                    run["feed"] = "크게 변해서 재확인 중"
+                    print(f"{now:%m-%d %H:%M} {price:,.2f}원: 갑자기 크게 변해서 한 번 더 확인할게요")
+                    if once:
+                        print("--once 로는 재확인을 못 하니 계속 실행 모드로 켜 주세요.")
+                else:
+                    pending = None
+                    trades = grid.update(price, stamp.astimezone(KST).strftime("%Y-%m-%d %H:%M"))
+                    save(grid, trades)
+                    waiting = waiting or bool(trades)
+                    m = grid.summary()
+                    print(f"{now:%m-%d %H:%M} 환율 {price:,.2f}원 / 총 자산 {won(m['total'])} ({m['pct']:+.2f}%)")
+                    for t in trades:
+                        print(f"   {t['구분']} {t['달러']:,.2f}달러 @ {t['환율']:,.2f}원 {('수익 ' + won(t['수익'], True)) if t['수익'] != '' else ''}")
+            except Exception as e:
+                print(f"{now:%m-%d %H:%M} 이번에는 건너뛸게요: {e}")
+                run["feed"] = "못 받는 중 (계속 다시 시도해요)"
+        else:
+            run["feed"] = "운영 시간이 아니라 쉬는 중"
+        # 환율을 못 받거나 시장이 쉬어도, 켜져 있다는 신호는 계속 남깁니다.
+        try:
+            write_page(grid, run)
+            write_status(grid, run)
+            # 깃허브 페이지는 시간당 약 10번까지만 갱신되므로 거래가 있어도 6분은 띄웁니다
+            gap = 6 if waiting else PUBLISH_MIN
+            if published is None or now - published >= timedelta(minutes=gap):
+                publish()
+                published, waiting = now, False
+            if not opened and not once and "--auto" not in sys.argv:
+                webbrowser.open(PAGE.as_uri())
+                opened = True
+        except Exception as e:
+            print("   화면을 만들지 못했어요:", e)
+        if once:
+            break
+        time.sleep(INTERVAL)
 
 
 if __name__ == "__main__":
-    if "--status" in sys.argv:
-        status()
-    elif "--backtest" in sys.argv:
-        backtest()
-    elif "--reset" in sys.argv:
-        STATE_FILE.unlink(missing_ok=True)
-        VIEW_FILE.unlink(missing_ok=True)
-        print("계좌 기록을 지웠어요. 다음 실행 때 현재 설정으로 새로 시작해요.")
-    else:
-        run()
-        status()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\n종료했습니다. 다음에 켜면 이어서 진행돼요.")

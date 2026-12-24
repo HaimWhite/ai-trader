@@ -22378,5 +22378,45 @@
   "ollama": -1,
   "summary": "신용등급 하향 및 자금 조달 부담으로 악재",
   "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "263750",
+  "name": "펄어비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "자사주 소각으로 주주환원 강화로 호재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "086520",
+  "name": "에코프로",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "자금 조달 부담으로 신용등급 하향, 주가 하락 악재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "263750",
+  "name": "펄어비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "자사주 소각으로 주주환원 강화, 긍정적 시장 반응 예상",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "086520",
+  "name": "에코프로",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "신용등급 하향 및 자금 조달 부담으로 악재",
+  "model": "codeeater:latest"
  }
 ]

@@ -2005,3 +2005,8 @@ Ollama 호출 실패(무시, 모델 qwen3:8b): timed out
 2024      59.1     60.5    -9.6    28.6
 2025      28.6     37.0    75.6    20.4
 2026      20.3    -18.3    23.9     7.7
+warning: in the working copy of 'update_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main cb9e2bd4] daily update
+ 25 files changed, 1352 insertions(+), 362 deletions(-)
+To https://github.com/HaimWhite/ai-trader.git
+   07d8a8d9..cb9e2bd4  main -> main
