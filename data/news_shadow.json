@@ -22158,5 +22158,205 @@
   "ollama": 2,
   "summary": "기관 순매수와 사업재편 기대로 주가 상승세",
   "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 관련 호재와 보안 강화 기대로 상승 압력 있지만, 단기적 기술적 저항에 부딪혀 중립",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": 1,
+  "ollama": 1,
+  "summary": "원전 수주 및 주가 상승 기대감으로 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "해운 수요 확대와 로봇 기대감으로 호재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "주가 반등 기대에 목표주가 상향 전망",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "자사주 매각과 실적 악화 우려로 주가 하락 악재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "기관 순매수와 사업재편 기대로 주가 상승세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 관련 호재와 악재 소식 혼합으로 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": 1,
+  "ollama": 1,
+  "summary": "원전 수주 기대로 주가 상승세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "해운 수요 확대와 로봇 기대감으로 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "주요 호재로 주가 반등 및 목표가 상향 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "메타, 자사주 매각 및 주가 하락 악재로 단기 하락 압력",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "기관 순매수와 사업재편 기대로 주가 상승세",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 관련 호재와 보안 강화 기대로 상승 압력 있지만, 단기적 기술적 저항에 부딪혀 중립",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": 1,
+  "ollama": 1,
+  "summary": "원전 수주 및 주가 상승 기대감으로 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "해운 수요 확대와 로봇 기대감으로 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "주요 호재로 주가 반등 및 목표가 상향 기대",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "메타, 자사주 매각 및 주가 하락 악재로 인해 단기 하락 압력",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "기관 순매수와 사업재편 기대로 주가 상승세",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 관련 호재와 보안 강화 기대로 상승 압력 있지만, 단기적 주가 영향은 불확실",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-24",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": 1,
+  "ollama": 1,
+  "summary": "원전 수주 및 주가 상승 기대감으로 호재",
+  "model": "codeeater:latest"
  }
 ]
