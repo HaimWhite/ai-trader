@@ -3483,3 +3483,8 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: 0xfdf/toraniko)", "output": "사ector와 style 요인을 독립적으로 추정하기 위해 정규화된 회귀를 사용해 오직 시장 요인만으로 residualize할 수 있도록 개선하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: philippe-ostiguy/PyBacktesting)", "output": "탐색 시 시리즈 길이를 조절해 다양한 시나리오를 테스트하는 방식으로 탐색 범위를 확장하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: rsandx/AlphaSuite)", "output": "탐색 시 StratifiedKFold 대신 Walk-Forward 방식으로 분할하여 시장 변동성을 반영한 검증을 강화하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: kieranjwood/slow-momentum-fast-reversion)", "output": "다양한 매매 규칙 조합을 탐색하기 위해 MACDStrategy의 trend_combinations 파라미터를 자동화된 방식으로 변형해보세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: nieledran/backtesting-engine)", "output": "탐색 시 파라미터 범위를 동적으로 조정해 탐색 효율을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: tarsyang/quantevolve)", "output": "다양한 매매 전략(예: RSI, MACD, Bollinger Bands)을 구현하여 탐색 범위를 확장하고, 파라미터 조합을 자동화하는 유전자 알고리즘을 도입하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: pplonski/turtle-trading-python)", "output": "추가적인 매매 조건을 탐색하기 위해 전략의 매수/매도 시점에 기울기나 RSI 같은 다른 지표를 통합해보세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: chen-001/pure_ocean_breeze)", "output": "탐색 시 다양한 주기(예: 주, 월)에 따른 성과 지표를 비교해 최적 주기를 자동 선택하는 로직 추가", "score": 70.0}
