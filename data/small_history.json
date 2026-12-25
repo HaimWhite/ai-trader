@@ -16,5 +16,11 @@
     "equity": 1040000,
     "deposited": 1040000,
     "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-25",
+    "equity": 1060000,
+    "deposited": 1060000,
+    "return_pct": 0.0
   }
 ]

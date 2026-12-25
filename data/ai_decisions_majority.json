@@ -103,6 +103,19 @@
   {
     "date": "2026-12-24",
     "note": "투표 참여 13표 무게, 매수선 +0.40, 매도선 +0.10",
-    "orders": []
+    "orders": [
+      {
+        "side": "SELL",
+        "code": "AAPL",
+        "reason": "합의 점수 +0.00 로 식음",
+        "name": "애플"
+      },
+      {
+        "side": "BUY",
+        "code": "012330",
+        "reason": "합의 +0.46 (codeeater-ft-latest, R+codeeater-ft-latest, R+codeeater-trader-latest,",
+        "name": "현대모비스"
+      }
+    ]
   }
 ]
