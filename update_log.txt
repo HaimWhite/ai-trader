@@ -2010,3 +2010,205 @@ warning: in the working copy of 'update_log.txt', LF will be replaced by CRLF th
  25 files changed, 1352 insertions(+), 362 deletions(-)
 To https://github.com/HaimWhite/ai-trader.git
    07d8a8d9..cb9e2bd4  main -> main
+===== 2026-12-25 20:16:40.23 (daily update) ===== 
+실적 발표일 확인: 26/30종목
+[셀트리온] 종가 212,000원 | 20일선(217,375) > 120일선(194,065) 상승 추세 | 관망
+[현대글로비스] 종가 234,500원 | 20일선(215,450) > 120일선(200,029) 상승 추세 | 관망
+[테슬라] 종가 525,841원 | 20일선(512,432) > 120일선(504,399) 상승 추세 | 관망(갭 하락이 잦은 종목이라 매수 보류)
+[메타] 종가 984,669원 | 20일선(893,485) > 120일선(883,219) 상승 추세 | 체결 매수 1주(시가)
+[애플] 종가 461,902원 | 20일선(456,406) <= 120일선(456,755) 하락 추세 | 매도 예약(추세 하락)
+[아마존] 종가 366,413원 | 20일선(345,185) <= 120일선(351,241) 하락 추세 | 관망
+[삼성바이오로직스] 종가 1,426,000원 | 20일선(1,385,700) <= 120일선(1,415,134) 하락 추세 | 관망
+[펄어비스] 종가 29,050원 | 20일선(31,525) <= 120일선(32,759) 하락 추세 | 관망
+[삼성SDI] 종가 427,000원 | 20일선(463,675) <= 120일선(485,662) 하락 추세 | 관망
+[삼성생명] 종가 278,500원 | 20일선(268,425) <= 120일선(282,475) 하락 추세 | 관망
+[브로드컴] 종가 532,335원 | 20일선(466,611) <= 120일선(494,060) 하락 추세 | 관망
+[KT&G] 종가 159,500원 | 20일선(166,600) <= 120일선(177,380) 하락 추세 | 관망
+[현대모비스] 종가 461,000원 | 20일선(383,950) <= 120일선(410,579) 하락 추세 | 관망
+[에코프로비엠] 종가 94,300원 | 20일선(95,590) <= 120일선(102,937) 하락 추세 | 관망
+[에코프로] 종가 68,100원 | 20일선(72,540) <= 120일선(78,933) 하락 추세 | 관망
+[마이크로소프트] 종가 623,534원 | 20일선(606,914) <= 120일선(662,994) 하락 추세 | 관망
+[KB금융] 종가 143,700원 | 20일선(145,380) <= 120일선(162,572) 하락 추세 | 관망
+[신한지주] 종가 85,900원 | 20일선(86,215) <= 120일선(98,493) 하락 추세 | 관망
+[한국전력] 종가 27,350원 | 20일선(26,858) <= 120일선(30,748) 하락 추세 | 관망
+[기아] 종가 111,900원 | 20일선(99,975) <= 120일선(117,120) 하락 추세 | 관망
+[넷플릭스] 종가 87,645원 | 20일선(80,950) <= 120일선(95,312) 하락 추세 | 관망
+[NAVER] 종가 158,800원 | 20일선(159,785) <= 120일선(189,165) 하락 추세 | 관망
+[알파벳] 종가 391,401원 | 20일선(375,773) <= 120일선(445,390) 하락 추세 | 관망
+[리노공업] 종가 52,500원 | 20일선(53,370) <= 120일선(63,680) 하락 추세 | 관망
+[HLB] 종가 28,200원 | 20일선(28,592) <= 120일선(34,905) 하락 추세 | 관망
+[현대차] 종가 326,000원 | 20일선(281,800) <= 120일선(346,696) 하락 추세 | 관망
+[SK하이닉스] 종가 1,175,000원 | 20일선(1,222,100) <= 120일선(1,532,892) 하락 추세 | 관망
+[삼성전자] 종가 183,900원 | 20일선(183,990) <= 120일선(233,588) 하락 추세 | 관망
+[알테오젠] 종가 176,600원 | 20일선(182,635) <= 120일선(234,640) 하락 추세 | 관망
+[엔비디아] 종가 189,520원 | 20일선(182,891) <= 120일선(270,620) 하락 추세 | 관망
+1시간 시세 30종목 저장
+
+현금: 6,088,177원
+총 평가금액: 19,017,059원 (수익률 -4.91%)
+Ollama 호출 실패(무시, 모델 qwen3:8b): timed out
+소액 계좌: 평가금액 1,060,000원 (누적 입금 1,060,000원, 오늘 입금 20,000원, 체결 0건)
+달러 그리드 실패(무시): No module named 'account_api'
+리서치(R): 1종목 요약 완료 (11초)
+리서치(R): 맞은 사례 1건을 학습 데이터에 추가했어요.
+AI 가상 트레이더(qwen3:8b): 총 자산 18,174,254원, 보유 6종목, 새 주문 2건
+AI 가상 트레이더(codeeater:latest): 총 자산 18,718,385원, 보유 5종목, 새 주문 2건
+AI 가상 트레이더(codeeater-trader:latest): 총 자산 19,967,029원, 보유 5종목, 새 주문 1건
+AI 가상 트레이더(codeeater-ft:latest): 총 자산 19,993,192원, 보유 5종목, 새 주문 1건
+AI 가상 트레이더(codeeater-trader:latest/V): 총 자산 20,635,898원, 보유 3종목, 새 주문 2건
+AI 가상 트레이더(codeeater-ft:latest/V): 총 자산 19,403,484원, 보유 1종목, 새 주문 2건
+AI 가상 트레이더(qwen3:8b/R): 총 자산 20,468,415원, 보유 4종목, 새 주문 4건
+AI 가상 트레이더(codeeater-trader:latest/R): 총 자산 19,080,813원, 보유 5종목, 새 주문 3건
+AI 가상 트레이더(codeeater-ft:latest/R): 총 자산 19,934,255원, 보유 1종목, 새 주문 3건
+다수결 계좌: 총 자산 20,139,542원, 보유 3종목, 새 주문 2건
+Exception ignored in atexit callback: <function flush_shadow_models at 0x000001BD1E892B00>
+Traceback (most recent call last):
+  File "C:\Users\haims\Documents\ai-trader\news.py", line 122, in flush_shadow_models
+    _log_shadow(code, name, heads, kw, _parse(_call_ollama(name, heads, model=m)), model=m)
+  File "C:\Users\haims\Documents\ai-trader\news.py", line 73, in _call_ollama
+    text = llm.chat(SYSTEM, f"종목: {name}\n최근 뉴스 제목:\n" + "\n".join(f"- {h}" for h in headlines), json_mode=True, model=model)
+  File "C:\Users\haims\Documents\ai-trader\llm.py", line 85, in chat
+    text = _text(_call(model, system, user + ("\n\n/no_think" if json_mode else ""), json_mode, timeout, 3000 if json_mode else None))
+  File "C:\Users\haims\Documents\ai-trader\llm.py", line 50, in _call
+    with urllib.request.urlopen(req, timeout=t) as r:
+  File "C:\Program Files\Python310\lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "C:\Program Files\Python310\lib\urllib\request.py", line 519, in open
+    response = self._open(req, data)
+  File "C:\Program Files\Python310\lib\urllib\request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "C:\Program Files\Python310\lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+  File "C:\Program Files\Python310\lib\urllib\request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "C:\Program Files\Python310\lib\urllib\request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "C:\Program Files\Python310\lib\http\client.py", line 1282, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "C:\Program Files\Python310\lib\http\client.py", line 1328, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "C:\Program Files\Python310\lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Program Files\Python310\lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Program Files\Python310\lib\http\client.py", line 975, in send
+    self.connect()
+  File "C:\Program Files\Python310\lib\http\client.py", line 941, in connect
+    self.sock = self._create_connection(
+  File "C:\Program Files\Python310\lib\socket.py", line 833, in create_connection
+    sock.connect(sa)
+KeyboardInterrupt: 
+^CTraceback (most recent call last):
+  File "C:\Users\haims\Documents\ai-trader\backtest.py", line 6, in <module>
+    import market
+  File "C:\Users\haims\Documents\ai-trader\market.py", line 5, in <module>
+    import FinanceDataReader as fdr
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\FinanceDataReader\__init__.py", line 1, in <module>
+    from .data import (DataReader)
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\FinanceDataReader\data.py", line 4, in <module>
+    from FinanceDataReader.ecos.data import (EcosDataReader, EcosKeyStatDataReader)
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\FinanceDataReader\ecos\data.py", line 4, in <module>
+    import requests
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\requests\__init__.py", line 45, in <module>
+    import urllib3
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\urllib3\__init__.py", line 14, in <module>
+    from . import exceptions
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\urllib3\exceptions.py", line 3, in <module>
+    import socket
+  File "C:\Program Files\Python310\lib\socket.py", line 51, in <module>
+    import _socket
+KeyboardInterrupt
+^CTraceback (most recent call last):
+  File "C:\Users\haims\Documents\ai-trader\ai_backtest.py", line 26, in <module>
+    import pandas as pd
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\pandas\__init__.py", line 26, in <module>
+    __import__(_dependency)
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\numpy\__init__.py", line 127, in <module>
+    from numpy.__config__ import show_config
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\numpy\__config__.py", line 4, in <module>
+    from numpy._core._multiarray_umath import (
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\numpy\_core\__init__.py", line 23, in <module>
+    from . import multiarray
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\numpy\_core\multiarray.py", line 10, in <module>
+    from . import overrides
+  File "C:\Users\haims\AppData\Roaming\Python\Python310\site-packages\numpy\_core\overrides.py", line 7, in <module>
+    from numpy._core._multiarray_umath import (
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 674, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 577, in module_from_spec
+  File "<frozen importlib._bootstrap>", line 549, in _init_module_attrs
+KeyboardInterrupt
+^Cwarning: in the working copy of 'ai_backtest_log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'codeeater_log.txt', LF will be replaced by CRLF the next time Git touches it
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   ai_backtest_log.txt
+	modified:   codeeater_log.txt
+	modified:   data/account.json
+	modified:   data/ai_account.json
+	modified:   data/ai_account_codeeater-ft-latest.json
+	modified:   data/ai_account_codeeater-latest.json
+	modified:   data/ai_account_codeeater-trader-latest.json
+	modified:   data/ai_account_majority.json
+	modified:   data/ai_account_r-codeeater-ft-latest.json
+	modified:   data/ai_account_r-codeeater-trader-latest.json
+	modified:   data/ai_account_r-qwen3-8b.json
+	modified:   data/ai_account_v-codeeater-ft-latest.json
+	modified:   data/ai_account_v-codeeater-trader-latest.json
+	modified:   data/ai_decisions.json
+	modified:   data/ai_decisions_codeeater-ft-latest.json
+	modified:   data/ai_decisions_codeeater-latest.json
+	modified:   data/ai_decisions_codeeater-trader-latest.json
+	modified:   data/ai_decisions_majority.json
+	modified:   data/ai_decisions_r-codeeater-ft-latest.json
+	modified:   data/ai_decisions_r-codeeater-trader-latest.json
+	modified:   data/ai_decisions_r-qwen3-8b.json
+	modified:   data/ai_decisions_v-codeeater-ft-latest.json
+	modified:   data/ai_decisions_v-codeeater-trader-latest.json
+	modified:   data/ai_history.json
+	modified:   data/ai_history_codeeater-ft-latest.json
+	modified:   data/ai_history_codeeater-latest.json
+	modified:   data/ai_history_codeeater-trader-latest.json
+	modified:   data/ai_history_majority.json
+	modified:   data/ai_history_r-codeeater-ft-latest.json
+	modified:   data/ai_history_r-codeeater-trader-latest.json
+	modified:   data/ai_history_r-qwen3-8b.json
+	modified:   data/ai_history_v-codeeater-ft-latest.json
+	modified:   data/ai_history_v-codeeater-trader-latest.json
+	modified:   data/ai_trader.json
+	modified:   data/ai_trades_r-codeeater-trader-latest.json
+	modified:   data/ai_trades_r-qwen3-8b.json
+	modified:   data/ce_knowledge.json
+	modified:   data/ce_train.jsonl
+	modified:   data/codeeater.json
+	modified:   data/dividends.json
+	modified:   data/forecasts.json
+	modified:   data/history.json
+	modified:   data/latest.json
+	modified:   data/majority.json
+	modified:   data/master.json
+	modified:   data/master_state.json
+	modified:   data/news_cache.json
+	modified:   data/news_shadow.json
+	modified:   data/plugin_state.json
+	modified:   data/prices.json
+	modified:   data/prices_1h.json
+	modified:   data/research.json
+	modified:   data/research_state.json
+	modified:   data/review.json
+	modified:   data/small_account.json
+	modified:   data/small_history.json
+	modified:   data/small_view.json
+	modified:   data/status.json
+	modified:   data/time_machine.json
+	modified:   data/trades.json
+	modified:   master_log.txt
+	modified:   monthly_log.txt
+	modified:   update_log.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")

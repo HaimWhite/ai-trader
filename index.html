@@ -130,8 +130,9 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
   </div>
 
   <div class="box t-stock"><h2>오늘의 판단</h2><div class="sub" id="rules"></div><div class="scroll" id="gsum" style="margin:8px 0"></div><div class="chips" id="gchips"></div><div class="scroll tall" id="signals"></div></div>
+  <div class="box t-test" id="cmbox" style="display:none"><h2>합산: 소액 주식 계좌 + 달러 그리드</h2><div class="sub" id="cmsum"></div></div>
   <div class="box t-test" id="fxbox" style="display:none"><h2>달러 그리드 가상 계좌 (주식 계좌와 별개)</h2><div class="sub" id="fxsum"></div><div id="fxchart" style="margin-top:6px"></div><div class="scroll" id="fxlots"></div><div class="sub" id="fxtr"></div><div class="sub" id="fxhelp"></div></div>
-  <div class="box t-test" id="smbox" style="display:none"><h2>소액 계좌 · 100만원으로 시작, 평일마다 2만원 추가 (1주 단위)</h2><div class="sub" id="smsum"></div><div id="smchart" style="margin-top:6px"></div><div class="scroll" id="smhold"></div><div class="sub" id="smskip"></div><div class="sub" id="smtr"></div></div>
+  <div class="box t-test" id="smbox" style="display:none"><h2>소액 계좌 · 500만원으로 시작, 매일(주말·공휴일 포함) 3만원 추가 (1주 단위)</h2><div class="sub" id="smsum"></div><div id="smchart" style="margin-top:6px"></div><div class="scroll" id="smhold"></div><div class="sub" id="smskip"></div><div class="sub" id="smtr"></div></div>
   <div class="box t-stock"><h2>보유 종목</h2><div class="sub" id="hnote" style="margin-bottom:4px"></div><div class="scroll" id="holdings"></div><div id="folders"></div></div>
   <div class="box t-stock" id="reviewbox" style="display:none"><h2>거래 복기 · 실운영 점검</h2><div class="sub" id="revsum"></div><div class="scroll" id="revkind" style="margin-top:8px"></div><div class="sub" id="revm" style="margin:10px 0 4px"></div><div class="scroll tall" id="revmonth"></div></div>
   <div class="box t-stock" id="tmbox" style="display:none"><h2>타임머신 · 지금과 비슷했던 과거 250번의 예상 수익률</h2><div class="sub" id="tmnote"></div><div class="rng" id="tmh" style="position:static;margin:8px 0 0"></div><div id="tmtable" class="tmgrid"></div></div>
@@ -809,6 +810,14 @@ function render(){
         `<tr><td>${num(x.line)}</td><td>${x.qty}달러</td><td>${x.buy}</td><td>${num(x.sell)}</td><td>${esc(x.date)}</td><td><span class="${cls(x.now_gain)}">${signWon(x.now_gain)}</span></td></tr>`));
       $("fxtr").innerHTML = fx.trades.length ? "<b>최근 거래</b>: " + fx.trades.slice(-8).reverse().map(t => `${esc(t.date.slice(5))} ${t.side === "BUY" ? "매수" : "매도"} ${num(t.line)}원 칸 ${t.qty}달러` + (t.side === "SELL" ? ` (+${num(t.gain)}원)` : "")).join(" · ") : "";
       $("fxhelp").innerHTML = "설정은 PC의 data/fx_grid_config.json 을 고치거나 관리자 대화창에 <b>관리자 그리드 설정 기준=1400 간격=5 수량=100</b> 처럼 보내서 바꿔요 (아래, 위, 예산, 매수비용, 매도비용도 가능). 확정된 일봉(전날까지)으로 하루 한 번 갱신하고, 같은 날 같은 칸의 왕복은 인정하지 않는 보수적 모의예요.";
+    }
+  }
+  {
+    const sm = D.sm, fx = D.fx;
+    $("cmbox").style.display = sm && sm.history && fx && fx.history ? "" : "none";
+    if(sm && sm.history && fx && fx.history){
+      const dep = sm.deposited + fx.budget, eq = sm.equity + fx.equity, pf = eq - dep;
+      $("cmsum").innerHTML = `넣은 돈 ${won(dep)} (주식 ${won(sm.deposited)} + 그리드 ${won(fx.budget)}) → 합산 평가금액 <b>${won(eq)}</b> · 손익 <span class="${cls(pf)}">${signWon(pf)}</span> (${sign(dep ? pf / dep * 100 : 0)}) · 주식 ${signWon(sm.profit)} / 그리드 ${signWon(fx.profit)}`;
     }
   }
   {

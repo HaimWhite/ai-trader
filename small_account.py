@@ -1,9 +1,9 @@
-"""소액 계좌: 100만원으로 시작해서 평일마다 2만원씩 더 넣는 별도 가상 계좌 (대시보드 '주식' 탭 아래쪽에 나와요)
+"""소액 계좌: 500만원으로 시작해서 주말·공휴일 포함 매일 3만원씩 더 넣는 별도 가상 계좌 (대시보드 '주식' 탭 아래쪽에 나와요)
 - 본 전략과 같은 규칙(신호·손절·추적손절·종목 수)을 쓰되, 실제 계좌처럼 '1주 단위'로만 사고 돈이 모자라면 못 사요.
   그래서 "자금이 작으면 전략이 얼마나 달라지나"를 실시간으로 볼 수 있어요.
 - 본 전략 계좌(account.json)와는 완전히 따로예요. data/small_*.json 에 저장하고, main.py 가 돌 때 함께 갱신돼요.
 - 뉴스 악재 보류는 이 계좌에는 적용하지 않아요 (그 밖의 규칙은 본 전략과 같아요).
-- 설정(config.py 에 없으면 아래 기본값): SMALL_START_CASH=1_000_000, SMALL_DAILY_DEPOSIT=20_000, SMALL_MAX_POSITIONS=None(본 전략과 같은 종목 수)
+- 설정(config.py 에 없으면 아래 기본값): SMALL_START_CASH=5_000_000, SMALL_DAILY_DEPOSIT=30_000, SMALL_MAX_POSITIONS=None(본 전략과 같은 종목 수)
 - 처음부터 다시 하려면 data/small_account.json, small_trades.json, small_history.json 을 지우세요.
 실행: main.py 가 자동으로 불러요. 따로 시험하려면 python small_account.py --status"""
 import json
@@ -14,8 +14,8 @@ import config
 import earnings
 from broker import PaperBroker, _read_json, _write_json
 
-START_CASH = getattr(config, "SMALL_START_CASH", 1_000_000)
-DAILY = getattr(config, "SMALL_DAILY_DEPOSIT", 20_000)
+START_CASH = getattr(config, "SMALL_START_CASH", 5_000_000)
+DAILY = getattr(config, "SMALL_DAILY_DEPOSIT", 30_000)
 
 
 class SmallBroker(PaperBroker):
@@ -40,15 +40,14 @@ class SmallBroker(PaperBroker):
 
 
 def credit_deposits(acct, today):
-    """마지막 입금일 다음 날부터 오늘까지의 평일마다 DAILY 원을 넣어요 (PC 가 꺼져 있던 날도 나중에 한꺼번에 채워져요)."""
+    """마지막 입금일 다음 날부터 오늘까지 매일(주말·공휴일 포함) DAILY 원을 넣어요 (PC 가 꺼져 있던 날도 나중에 한꺼번에 채워져요)."""
     d = datetime.strptime(acct.get("last_deposit", today), "%Y-%m-%d") + timedelta(days=1)
     end = datetime.strptime(today, "%Y-%m-%d")
     n = 0
     while d <= end:
-        if d.weekday() < 5:
-            acct["cash"] += DAILY
-            acct["deposited"] += DAILY
-            n += 1
+        acct["cash"] += DAILY
+        acct["deposited"] += DAILY
+        n += 1
         d += timedelta(days=1)
     acct["last_deposit"] = today
     return n

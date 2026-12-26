@@ -56,6 +56,9 @@ SETTINGS = """[설정]
 시작시각 = 09:00
 종료시각 = 17:00
 
+# 주말과 1월 1일은 자동으로 쉽니다. 더 쉬고 싶은 날만 쉼표로 적으세요. 예: 2027-02-08, 2027-02-09
+쉬는날 =
+
 # 가상 또는 실전. 실전은 계좌 API를 연결하기 전에는 켜지지 않습니다.
 모드 = 가상
 """
@@ -69,13 +72,13 @@ def load_settings():
     cp.read_string(SETTINGS)
     cp.read(f, encoding="utf-8-sig")
     raw = cp["설정"]
-    # 예전 설정 파일에 운영 시간 줄이 없으면 맨 아래에 덧붙입니다.
+    # 예전 설정 파일에 운영 시간이나 쉬는날 줄이 없으면 맨 아래에 덧붙입니다.
     own = configparser.ConfigParser()
     own.read(f, encoding="utf-8-sig")
-    missing = [k for k in ("시작시각", "종료시각") if not own.has_option("설정", k)]
+    missing = [k for k in ("시작시각", "종료시각", "쉬는날") if not own.has_option("설정", k)]
     if missing and own.has_section("설정"):
         old = f.read_text(encoding="utf-8-sig").rstrip()
-        write_safely(f, old + "\n\n# 운영 시간(한국 시간, 24시간제)\n"
+        write_safely(f, old + "\n\n# 시각은 24시간제, 쉬는날은 2027-02-08, 2027-02-09 처럼 (주말과 1월 1일은 자동)\n"
                      + "".join(f"{k} = {raw[k]}\n" for k in missing))
 
     def clock(key):
@@ -102,9 +105,17 @@ def load_settings():
     mode = raw["모드"].strip()
     if mode not in ("가상", "실전"):
         raise SystemExit("settings.ini 의 '모드'는 가상 또는 실전으로 적어 주세요.")
+    days = set()
+    for text in raw["쉬는날"].split(","):
+        if text.strip():
+            try:
+                days.add(datetime.strptime(text.strip(), "%Y-%m-%d").date())
+            except ValueError:
+                raise SystemExit(f"settings.ini 의 '쉬는날'은 2027-02-08 처럼 적어 주세요. (지금: {text.strip()!r})")
+
     if clock("시작시각") == clock("종료시각"):
         raise SystemExit("settings.ini 의 시작시각과 종료시각이 같아요. 서로 다르게 적어 주세요.")
-    return {"open": clock("시작시각"), "close": clock("종료시각"),
+    return {"open": clock("시작시각"), "close": clock("종료시각"), "days_off": days,
             "base": num("기준가격", 500, 3000) if raw["기준가격"].strip() else None,
             "usd": num("한번에살달러", 1, 1_000_000), "max": int(num("최대횟수", 1, 1000)),
             "step": num("간격", 0.5, 500), "capital": num("자금", 1000, 1e11),
@@ -117,9 +128,37 @@ def hhmm(minutes):
     return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
 
+def closed_day(cfg, day):
+    """쉬는 날이면 이유를, 아니면 빈 글을 돌려줍니다.
+
+    원/달러 시장은 2026년 7월 6일부터 주말과 1월 1일만 쉬고 평일 공휴일에는 열립니다.
+    """
+    if day.weekday() >= 5:
+        return "주말"
+    if (day.month, day.day) == (1, 1):
+        return "1월 1일"
+    return "직접 정한 쉬는 날" if day in cfg["days_off"] else ""
+
+
+def next_open(cfg, now):
+    """다음에 운영을 시작하는 날짜와 시각"""
+    day = now.date()
+    if closed_day(cfg, day) or now.hour * 60 + now.minute >= cfg["open"]:
+        day += timedelta(days=1)
+    while closed_day(cfg, day):
+        day += timedelta(days=1)
+    return f"{day.month}월 {day.day}일({'월화수목금토일'[day.weekday()]}) {hhmm(cfg['open'])}"
+
+
 def is_open(cfg, now):
+    if closed_day(cfg, now.date()):
+        return False
     m, a, b = now.hour * 60 + now.minute, cfg["open"], cfg["close"]
     return a <= m < b if a < b else m >= a or m < b
+
+
+def why_closed(cfg, now):
+    return closed_day(cfg, now.date()) or "운영 시간 밖"
 
 
 class Grid:
@@ -400,7 +439,7 @@ def main():
         opened_now = is_open(cfg, now)
         if opened_now != was_open:
             print(f"{now:%m-%d %H:%M} " + ("운영을 시작할게요" if opened_now
-                  else f"운영 시간이 아니에요. {hhmm(cfg['open'])}에 다시 시작할게요"))
+                  else f"{why_closed(cfg, now)}이라 쉬어요. {next_open(cfg, now)}에 다시 시작할게요"))
             waiting = waiting or was_open is not None   # 바뀐 상태를 깃허브에도 바로 반영
             was_open = opened_now
         run["beat"], run["feed"] = now, "정상적으로 받는 중"
@@ -432,7 +471,7 @@ def main():
                 print(f"{now:%m-%d %H:%M} 이번에는 건너뛸게요: {e}")
                 run["feed"] = "못 받는 중 (계속 다시 시도해요)"
         else:
-            run["feed"] = "운영 시간이 아니라 쉬는 중"
+            run["feed"] = f"{why_closed(cfg, now)}이라 쉬는 중 (다음 운영 {next_open(cfg, now)})"
         # 환율을 못 받거나 시장이 쉬어도, 켜져 있다는 신호는 계속 남깁니다.
         try:
             write_page(grid, run)
