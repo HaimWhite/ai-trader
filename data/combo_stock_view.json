@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-27 03:01",
+  "start_date": "2026-12-27",
+  "start_cash": 3500000,
+  "daily": 30000,
+  "max_positions": 10,
+  "deposited": 3500000,
+  "cash": 3500000,
+  "equity": 3500000,
+  "profit": 0,
+  "return_pct": 0.0,
+  "positions": [],
+  "pending": [
+    {
+      "name": "셀트리온",
+      "side": "BUY",
+      "reason": "20일선(217,375) > 120일선(194,065) 상승 추세"
+    },
+    {
+      "name": "현대글로비스",
+      "side": "BUY",
+      "reason": "20일선(215,450) > 120일선(200,029) 상승 추세"
+    },
+    {
+      "name": "메타",
+      "side": "BUY",
+      "reason": "20일선(893,485) > 120일선(883,219) 상승 추세"
+    }
+  ],
+  "skipped": [],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "equity": 3500000,
+      "deposited": 3500000,
+      "return_pct": 0.0
+    }
+  ],
+  "trades": [],
+  "trade_count": 0
+}
