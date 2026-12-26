@@ -3575,3 +3575,9 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ppaanngggg/ParadoxTrading)", "output": "탐색 시 다중 시장 데이터를 병렬 처리하여 속도를 향상시킬 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ppaanngggg/ParadoxTrading)", "output": "탐색 시 전략의 손절 수준을 자동 조정하는 알고리즘을 도입하여 탐색 효율을 높일 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: AgriciDaniel/claude-youtube)", "output": "사용자 정의 채널 필터링 기능을 추가하여 특정 채널의 동영상만 검색하도록 확장하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: duolaAmengweb3/clawquant-trader)", "output": "매매 규칙의 파라미터 조합을 더 효율적으로 탐색하기 위해 랜덤 서치 또는 베이지안 최적화를 추가하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: jviquerat/pbo)", "output": "다양한 탐색 전략(예: 랜덤 탐색, 유전자 알고리즘, UCB)을 클래스에 통합하여 전략 탐색의 유연성을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: jviquerat/pbo)", "output": "다양한 탐색 전략(예: 유전자 알고리즘, 랜덤 탐색, 성능 기반 선택)을 구현하여 파라미터 공간을 효과적으로 탐색하도록 개선하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: DemetersSon83/Markowitzify)", "output": "다양한 전략을 동시에 테스트하기 위해 symbols 파라미터에 여러 펀드를 전달하여 병행 검증을 수행하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: WISEPLAT/backtrader_binance)", "output": "다중 타이머프레임을 사용하여 전략을 동시에 테스트하여 보다 포괄적인 성능 평가를 수행하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: WISEPLAT/backtrader_binance)", "output": "다양한 지표 조합을 시도해 보세요. 예를 들어, RSI와 MACD를 함께 사용하여 신호를 생성해 보는 것이 전략 탐색에 유용합니다.", "score": 70.0}
