@@ -3571,3 +3571,7 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: Gouldh/ML-Portfolio-Optimization)", "output": "다양한 기간의 이동 평균을 추가하여 시그널 생성 능력을 향상시킬 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: Gouldh/ML-Portfolio-Optimization)", "output": "탐색 시 Monte Carlo 시뮬레이션의 수를 증가시키고, 최적화된 포트폴리오의 분산을 시각화하여 탐색 효율을 높일 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: cuemacro/finmarketpy)", "output": "전략 탐색 시 파라미터 범위를 자동 조정해 다양한 조합을 시도하는 기능 추가", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: diogomatoschaves/stratestic)", "output": "탐색 시 전략 매개변수를 범위 기반으로 자동 조정해 탐색 효율을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ppaanngggg/ParadoxTrading)", "output": "탐색 시 다중 시장 데이터를 병렬 처리하여 속도를 향상시킬 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ppaanngggg/ParadoxTrading)", "output": "탐색 시 전략의 손절 수준을 자동 조정하는 알고리즘을 도입하여 탐색 효율을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: AgriciDaniel/claude-youtube)", "output": "사용자 정의 채널 필터링 기능을 추가하여 특정 채널의 동영상만 검색하도록 확장하세요.", "score": 70.0}
