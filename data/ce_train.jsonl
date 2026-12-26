@@ -3567,3 +3567,7 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: Krexind/quant-trading)", "output": "사용자 정의 탐색 전략을 추가하여 다양한 매매 조건을 시험해볼 수 있도록 하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: StateOfTheArt-quant/trading_gym)", "output": "다양한 탐색 전략(예: 랜덤 탐색, 유전자 알고리즘, 블랙박스 최적화)을 구현하여 전략 탐색 범위를 확장할 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: StateOfTheArt-quant/trading_gym)", "output": "다양한 탐색 전략(예: 랜덤 탐색, 유전자 알고리즘, 블랙박스 최적화)을 통합하여 전략 탐색 범위를 확장하고, 탐색 효율을 높이는 방식으로 개선할 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ml4t/backtest)", "output": "탐색 시 전략의 입력/출력 컬럼 매핑을 자동화해 검증 속도를 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: Gouldh/ML-Portfolio-Optimization)", "output": "다양한 기간의 이동 평균을 추가하여 시그널 생성 능력을 향상시킬 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: Gouldh/ML-Portfolio-Optimization)", "output": "탐색 시 Monte Carlo 시뮬레이션의 수를 증가시키고, 최적화된 포트폴리오의 분산을 시각화하여 탐색 효율을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: cuemacro/finmarketpy)", "output": "전략 탐색 시 파라미터 범위를 자동 조정해 다양한 조합을 시도하는 기능 추가", "score": 70.0}
