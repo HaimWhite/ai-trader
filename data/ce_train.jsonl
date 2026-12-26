@@ -3542,3 +3542,6 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ChipaDevTeam/BinaryOptionsToolsV1)", "output": "탐색 시 다양한 SMA 기간을 자동으로 시도해 성능을 비교해 보세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: Weaxs/stock-analysis-plugin)", "output": "추가적인 탐색 방식으로, 다양한 매매 전략을 자동으로 생성하고 그 중에서 최적의 전략을 선택하는 유전자 알고리즘을 도입하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: StateOfTheArt-quant/transformerquant)", "output": "탐색 시 전략의 파라미터 범위를 동적으로 조정해 탐색 효율을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: jordantete/grid_trading_bot)", "output": "탐색 시 시장/한도 주문의 슬리피지 처리 방식을 다양화하여 전략의 성과에 대한 민감도를 분석하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: paperswithbacktest/pwb-toolbox)", "output": "신호 변경 시마다 포트폴리오를 재균형화하는 방식을 탐색하는 대신, 특정 기간(예: 10일) 동안 신호가 변하지 않는 경우에만 재균형화하도록 조건을 추가해 탐색 효율을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: paperswithbacktest/pwb-toolbox)", "output": "다양한 지표를 가중평균하여 시그모이드 함수로 변환하는 방식을 탐색 시, 가중치 조합을 자동으로 조정하는 유전자 알고리즘을 도입해 탐색 효율을 높일 수 있습니다.", "score": 70.0}
