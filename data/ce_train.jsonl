@@ -3560,3 +3560,7 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: 0xemmkty/QuantMuse)", "output": "다양한 탐색 알고리즘(예: 라ン덤 서치, 그리디 탐색)을 추가하여 더 효과적인 최적화 전략을 시도하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: charliedream1/ai_quant_trade)", "output": "탐색 시 다양한 파라미터 조합을 자동으로 생성해 전략 검증 효율을 높이세요", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: charliedream1/ai_quant_trade)", "output": "탐색 시 상관관계 기반 필터링을 추가해 중복된 요소를 제거하고, 최적화된 요소만 선택하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: akurgat/automating-technical-analysis)", "output": "다양한 기술적 지표를 병행하여 전략을 탐색할 수 있도록 조합 전략을 자동 생성해 보세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: akurgat/automating-technical-analysis)", "output": "다양한 기술적 지표를 병렬로 분석하여 전략 탐색 시 유의미한 신호를 생성할 수 있도록 구조를 개선하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: idanya/algo-trader)", "output": "탐색 시 전략의 매매 신호를 기준으로 주식 종목을 필터링하여 탐색 범위를 줄이는 방식을 도입하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: idanya/algo-trader)", "output": "탐색 시 전략의 매매 신호 발생 조건을 동적으로 조정하여 다양한 전략 변형을 시도해 보세요.", "score": 70.0}
