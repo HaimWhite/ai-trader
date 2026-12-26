@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 15:01",
+  "updated": "2026-12-27 03:21",
   "model": "다수결",
   "cash": 10254936,
   "history": [
@@ -80,6 +80,11 @@
     },
     {
       "date": "2026-12-26",
+      "equity": 20139542,
+      "return_pct": 0.7
+    },
+    {
+      "date": "2026-12-27",
       "equity": 20139542,
       "return_pct": 0.7
     }
@@ -302,13 +307,13 @@
       "side": "SELL",
       "reason": "합의 점수 +0.00 로 식음",
       "date": "2026-12-24",
-      "created": "2026-12-26 15:01"
+      "created": "2026-12-27 03:21"
     },
     "012330": {
       "side": "BUY",
       "reason": "합의 +0.46 (codeeater-ft-latest, R+codeeater-ft-latest, R+codeeater-trader-latest,",
       "date": "2026-12-24",
-      "created": "2026-12-26 15:01"
+      "created": "2026-12-27 03:21"
     }
   },
   "picks": [
@@ -440,7 +445,7 @@
   ],
   "report": "2026-12-24 기준 합의 점수 1위는 현대글로비스 (+0.69)예요. 매수선(+0.40) 이상은 2종목: 현대글로비스 +0.69, 현대모비스 +0.46. 내일 시가 주문: SELL 애플, BUY 현대모비스",
   "panel": {
-    "updated": "2026-12-26 15:01",
+    "updated": "2026-12-27 03:21",
     "accounts": [
       {
         "label": "본 전략",
@@ -451,7 +456,7 @@
         "pos": 4,
         "pend": 1,
         "trades": 22,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "Ollama(기본)",
@@ -462,7 +467,7 @@
         "pos": 6,
         "pend": 2,
         "trades": 26,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "codeeater-ft-latest",
@@ -473,7 +478,7 @@
         "pos": 5,
         "pend": 1,
         "trades": 5,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "codeeater-latest",
@@ -484,7 +489,7 @@
         "pos": 5,
         "pend": 2,
         "trades": 35,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "codeeater-trader-latest",
@@ -495,7 +500,7 @@
         "pos": 5,
         "pend": 1,
         "trades": 17,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "R+codeeater-ft-latest",
@@ -506,7 +511,7 @@
         "pos": 1,
         "pend": 3,
         "trades": 27,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "R+codeeater-trader-latest",
@@ -517,7 +522,7 @@
         "pos": 5,
         "pend": 4,
         "trades": 23,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "R+qwen3-8b",
@@ -528,7 +533,7 @@
         "pos": 4,
         "pend": 5,
         "trades": 12,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "V+codeeater-ft-latest",
@@ -539,7 +544,7 @@
         "pos": 1,
         "pend": 2,
         "trades": 19,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "V+codeeater-trader-latest",
@@ -550,7 +555,7 @@
         "pos": 3,
         "pend": 2,
         "trades": 17,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       },
       {
         "label": "다수결",
@@ -561,7 +566,7 @@
         "pos": 3,
         "pend": 2,
         "trades": 5,
-        "last": "2026-12-26"
+        "last": "2026-12-27"
       }
     ],
     "tasks": [
@@ -573,7 +578,7 @@
       },
       {
         "name": "backtest",
-        "time": "2026-12-24 19:16:07",
+        "time": "2026-12-26 15:01:29",
         "ok": true,
         "note": "20일/120일 이동평균 · 손절 -7% · 추적 손절 20% · 갭 잦은 종목 건너뜀(7%x3회) · 동시 보유 10종목"
       },
@@ -585,13 +590,13 @@
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-26 14:59:51",
+        "time": "2026-12-27 03:21:04",
         "ok": true,
         "note": "이번 주 2243개 시험, 후보 0개"
       },
       {
         "name": "main",
-        "time": "2026-12-26 14:52:07",
+        "time": "2026-12-27 03:01:13",
         "ok": true,
         "note": "거래 0건, 예약 1건"
       },
@@ -627,7 +632,7 @@
       },
       {
         "name": "관리자 대화",
-        "time": "2026-12-26 14:59:07",
+        "time": "2026-12-27 03:21:12",
         "ok": true,
         "note": "작동 중"
       }
@@ -636,14 +641,14 @@
       "v": 5,
       "versions": 5,
       "tests": 2243,
-      "rounds": 1908,
+      "rounds": 2350,
       "cands": 0,
       "need": 11.1
     },
     "knowledge": {
-      "tips": 75,
-      "read": 215,
-      "train": 72,
+      "tips": 80,
+      "read": 315,
+      "train": 117,
       "train_status": "go",
       "m": [],
       "ft": [
@@ -692,8 +697,8 @@
       "qwen3:8b"
     ],
     "news": {
-      "days": 19,
-      "last": "26.12.26",
+      "days": 20,
+      "last": "26.12.27",
       "research_days": 19,
       "research_date": "2026-12-24"
     }
