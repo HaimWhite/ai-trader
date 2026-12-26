@@ -3551,3 +3551,9 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: coding-kitties/investing-algorithm-framework)", "output": "사용자 신호 생성 로직을 병렬 처리하여 탐색 속도를 높일 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: coding-kitties/investing-algorithm-framework)", "output": "탐색 시 다양한 지표 조합을 자동으로 생성하여 전략 성능을 비교하는 기능 추가", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: Fuzzy-Technologies/PriceGenerator)", "output": "탐색 시 다양한 기간과 변동률 조합으로 볼린저 밴드를 자동 생성해 전략 성능을 비교하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: alpacahq/options-wheel)", "output": "탐색 시 전략의 상태와 포지션을 기록해 전략의 변화를 추적하는 방식을 도입하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: alpacahq/options-wheel)", "output": "탐색 방식을 개선하기 위해, 각 주식에 대해 다양한 델타 범위와 만기일 조합을 시도해 보세요. 예를 들어, 델타 범위를 동적으로 조정하여 최적의 옵션을 탐색할 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: TRetraint/Consolidation_Screener)", "output": "탐색 시 다양한 기간의 Bollinger Bands와 Keltner Channel 조합을 시도해 보세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: alpacahq/gamma-scalping)", "output": "동시에 여러 전략을 테스트할 수 있도록 전략을 병렬 처리하는 구조로 변경하여 탐색 효율을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ta-oliver/infertrade)", "output": "거래 비율 조정 임계값을 동적으로 설정하여 탐색 효율을 높일 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: faryhuo/backtrader)", "output": "탐색 시 전략 파라미터 추출 로직을 개선해 다양한 파라미터 형식(예: 리스트, 딕셔너리)도 처리하도록 하세요.", "score": 70.0}
