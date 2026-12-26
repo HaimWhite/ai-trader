@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 14:28",
+  "updated": "2026-12-26 14:38",
   "model": "마스터",
   "cash": 20000000,
   "history": [
@@ -424,12 +424,12 @@
       "label": "다수결",
       "kind": "majority",
       "equity": 20139542,
-      "day": 0.13,
+      "day": 0.0,
       "ret": 0.7,
       "pos": 3,
       "pend": 2,
       "trades": 5,
-      "last": "2026-12-25"
+      "last": "2026-12-26"
     },
     "n_ai": 9,
     "best_ai_ret": {
@@ -437,8 +437,8 @@
       "val": 3.18
     },
     "best_ai_day": {
-      "label": "R+qwen3-8b",
-      "val": 0.5
+      "label": "Ollama(기본)",
+      "val": 0.0
     },
     "worst_ai_ret": {
       "label": "Ollama(기본)",
