@@ -3581,3 +3581,5 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: DemetersSon83/Markowitzify)", "output": "다양한 전략을 동시에 테스트하기 위해 symbols 파라미터에 여러 펀드를 전달하여 병행 검증을 수행하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: WISEPLAT/backtrader_binance)", "output": "다중 타이머프레임을 사용하여 전략을 동시에 테스트하여 보다 포괄적인 성능 평가를 수행하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: WISEPLAT/backtrader_binance)", "output": "다양한 지표 조합을 시도해 보세요. 예를 들어, RSI와 MACD를 함께 사용하여 신호를 생성해 보는 것이 전략 탐색에 유용합니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: sacahan/CasualMarket)", "output": "ETF와 일반주식을 구분하는 로직을 개선해 탐색 효율성을 높일 수 있습니다. 예를 들어, CFI 코드와 주식 코드 패턴을 더 정교하게 분류하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ccxt/ccxt)", "output": "...", "score": 70.0}
