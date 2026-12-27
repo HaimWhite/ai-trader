@@ -19,19 +19,21 @@ DAILY = getattr(config, "SMALL_DAILY_DEPOSIT", 30_000)
 
 
 class SmallBroker(PaperBroker):
-    def __init__(self):
+    def __init__(self, tag="small", start=None):
         config.DATA_DIR.mkdir(exist_ok=True)
-        self.account_file = config.DATA_DIR / "small_account.json"
-        self.trades_file = config.DATA_DIR / "small_trades.json"
-        self.history_file = config.DATA_DIR / "small_history.json"
+        self.tag = tag
+        self.start = START_CASH if start is None else start
+        self.account_file = config.DATA_DIR / f"{tag}_account.json"
+        self.trades_file = config.DATA_DIR / f"{tag}_trades.json"
+        self.history_file = config.DATA_DIR / f"{tag}_history.json"
         today = datetime.now().strftime("%Y-%m-%d")
-        self.account = _read_json(self.account_file, {"cash": START_CASH, "positions": {}, "deposited": START_CASH, "start_date": today, "last_deposit": today})
+        self.account = _read_json(self.account_file, {"cash": self.start, "positions": {}, "deposited": self.start, "start_date": today, "last_deposit": today})
         self.trades = _read_json(self.trades_file, [])
         self.history = _read_json(self.history_file, [])
 
     def record_history(self, equity):
         today = datetime.now().strftime("%Y-%m-%d")
-        dep = self.account.get("deposited", START_CASH)
+        dep = self.account.get("deposited", self.start)
         row = {"date": today, "equity": round(equity), "deposited": round(dep), "return_pct": round((equity / dep - 1) * 100, 2) if dep else 0.0}
         if self.history and self.history[-1]["date"] == today:
             self.history[-1] = row
@@ -53,11 +55,11 @@ def credit_deposits(acct, today):
     return n
 
 
-def run(frames, prices, infos, breadth, weak_market, trading_allowed):
+def run(frames, prices, infos, breadth, weak_market, trading_allowed, tag="small", start=None):
     if not trading_allowed:   # 장중 점검에서는 매매·입금 없이 지나가요 (본 전략과 같은 규칙)
         return None
     import main as m   # execute_pending·size_budget 같은 체결 규칙을 본 전략과 똑같이 쓰려고 가져와요
-    broker = SmallBroker()
+    broker = SmallBroker(tag, start)
     acct = broker.account
     now = datetime.now()
     today = now.strftime("%Y-%m-%d")
@@ -127,25 +129,59 @@ def run(frames, prices, infos, breadth, weak_market, trading_allowed):
     broker.record_history(equity)
     broker.save()
     write_view(broker, prices, equity, added)
-    print(f"소액 계좌: 평가금액 {equity:,.0f}원 (누적 입금 {acct['deposited']:,.0f}원, 오늘 입금 {added * DAILY:,.0f}원, 체결 {len(fills)}건)")
+    print(f"{'소액 계좌' if tag == 'small' else '소액+그리드의 주식 부분'}: 평가금액 {equity:,.0f}원 (누적 입금 {acct['deposited']:,.0f}원, 오늘 입금 {added * DAILY:,.0f}원, 체결 {len(fills)}건)")
     return equity
 
 
 def write_view(broker, prices, equity, added=0):
     a = broker.account
-    dep = a.get("deposited", START_CASH)
+    dep = a.get("deposited", broker.start)
     pos = []
     for c, p in a["positions"].items():
         px = prices.get(c, p["avg_price"])
         pos.append({"name": p["name"], "qty": p["qty"], "avg": round(p["avg_price"]), "price": round(px), "value": round(px * p["qty"]),
                     "pnl_pct": round((px / p["avg_price"] - 1) * 100, 2)})
-    view = {"updated": datetime.now().strftime("%Y-%m-%d %H:%M"), "start_date": a.get("start_date"), "start_cash": START_CASH, "daily": DAILY,
+    view = {"updated": datetime.now().strftime("%Y-%m-%d %H:%M"), "start_date": a.get("start_date"), "start_cash": broker.start, "daily": DAILY,
             "max_positions": getattr(config, "SMALL_MAX_POSITIONS", None) or config.MAX_POSITIONS,
             "deposited": round(dep), "cash": round(a["cash"]), "equity": round(equity), "profit": round(equity - dep),
             "return_pct": round((equity / dep - 1) * 100, 2) if dep else 0.0, "positions": pos,
             "pending": [{"name": o["name"], "side": o["side"], "reason": o["reason"]} for o in (a.get("pending") or {}).values()],
             "skipped": a.get("skipped", []), "history": broker.history[-400:], "trades": broker.trades[-15:], "trade_count": len(broker.trades)}
-    _write_json(config.DATA_DIR / "small_view.json", view)
+    _write_json(config.DATA_DIR / ("small_view.json" if broker.tag == "small" else f"{broker.tag}_stock_view.json"), view)
+
+
+GRID_SHARE = getattr(config, "COMBO_GRID_SHARE", 0.3)   # 소액+그리드 계좌에서 처음 자금 중 그리드에 떼어 두는 비율
+
+
+def run_combo(frames, prices, infos, breadth, weak_market, trading_allowed):
+    """소액+그리드 계좌: 시작금 START_CASH 중 GRID_SHARE 는 달러 그리드, 나머지는 주식(소액 계좌 방식)에 쓰고, 매일 입금은 주식 쪽에 넣어요.
+    주식 쪽 기록은 data/combo_*.json, 그리드 쪽은 data/combo_fx_grid_*.json, 합친 화면은 data/combo_view.json 이에요."""
+    import fx_grid
+    g0 = int(START_CASH * GRID_SHARE)
+    eq = run(frames, prices, infos, breadth, weak_market, trading_allowed, tag="combo", start=START_CASH - g0)
+    fx_grid.run("combo", {"budget": g0, "levels_down": 10, "levels_up": 10})
+    sv = _read_json(config.DATA_DIR / "combo_stock_view.json", None)
+    gv = _read_json(config.DATA_DIR / "combo_fx_grid_view.json", None)
+    if not sv:
+        return None
+    gb = gv["budget"] if gv else g0
+    ge = gv["equity"] if gv else g0
+    gh = {r["date"]: r["equity"] for r in (gv or {}).get("history", [])}
+    hist, lastg = [], g0
+    for r in sv["history"]:
+        lastg = gh.get(r["date"], lastg)
+        dep = r["deposited"] + gb
+        e = r["equity"] + lastg
+        hist.append({"date": r["date"], "equity": e, "deposited": dep, "return_pct": round((e / dep - 1) * 100, 2) if dep else 0.0})
+    dep = sv["deposited"] + gb
+    eqt = sv["equity"] + ge
+    view = {"updated": datetime.now().strftime("%Y-%m-%d %H:%M"), "start_date": sv["start_date"], "start_cash": START_CASH, "daily": DAILY,
+            "grid_share": GRID_SHARE, "deposited": dep, "equity": eqt, "profit": eqt - dep, "return_pct": round((eqt / dep - 1) * 100, 2) if dep else 0.0,
+            "stock": {k: sv.get(k) for k in ("deposited", "equity", "profit", "return_pct", "cash", "positions", "skipped", "trades", "max_positions")},
+            "grid": ({k: gv.get(k) for k in ("budget", "equity", "profit", "realized", "unrealized", "round_trips", "usd", "rate", "state", "lots", "cfg", "range", "trades")} if gv else None),
+            "history": hist[-400:]}
+    _write_json(config.DATA_DIR / "combo_view.json", view)
+    return eqt
 
 
 def status():

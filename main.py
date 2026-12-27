@@ -335,11 +335,16 @@ def main():
     else:
         print("장중 점검이라 디스코드 알림은 건너뛰었어요 (이상 없음).")
     status.beat("main", True, f"거래 {len(new_trades)}건, 예약 {len(pending_list)}건")
-    try:   # 소액 계좌(100만원 + 평일 2만원씩): 본 전략과 같은 신호를 1주 단위·작은 자금으로 따라 해 봐요 (별도 계좌)
+    try:   # 소액 계좌(500만원 + 매일 3만원씩): 본 전략과 같은 신호를 1주 단위·작은 자금으로 따라 해 봐요 (별도 계좌)
         import small_account
         small_account.run(frames, prices, infos, breadth, weak_market, trading_allowed)
     except Exception as e:
         print("소액 계좌 실패(무시):", str(e)[:80])
+    try:   # 소액+그리드 계좌 (주식 70% + 달러 그리드 30%, 매일 입금은 주식 쪽)
+        import small_account
+        small_account.run_combo(frames, prices, infos, breadth, weak_market, trading_allowed)
+    except Exception as e:
+        print("소액+그리드 실패(무시):", str(e)[:80])
     try:   # 달러 그리드 가상 계좌 (테스트 칸, 주식 계좌와 별개)
         import fx_grid
         fx_grid.run()

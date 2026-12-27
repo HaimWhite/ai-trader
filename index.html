@@ -130,8 +130,8 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
   </div>
 
   <div class="box t-stock"><h2>오늘의 판단</h2><div class="sub" id="rules"></div><div class="scroll" id="gsum" style="margin:8px 0"></div><div class="chips" id="gchips"></div><div class="scroll tall" id="signals"></div></div>
-  <div class="box t-test" id="cmbox" style="display:none"><h2>합산: 소액 주식 계좌 + 달러 그리드</h2><div class="sub" id="cmsum"></div></div>
   <div class="box t-test" id="fxbox" style="display:none"><h2>달러 그리드 가상 계좌 (주식 계좌와 별개)</h2><div class="sub" id="fxsum"></div><div id="fxchart" style="margin-top:6px"></div><div class="scroll" id="fxlots"></div><div class="sub" id="fxtr"></div><div class="sub" id="fxhelp"></div></div>
+  <div class="box t-test" id="cbbox" style="display:none"><h2>소액 + 그리드 계좌 · 500만원으로 시작, 매일 3만원 추가 (주식 + 달러 그리드를 한 계좌로)</h2><div class="sub" id="cbsum"></div><div id="cbchart" style="margin-top:6px"></div><div id="cbparts" style="margin-top:8px"></div><div id="cbhold" style="margin-top:8px"></div></div>
   <div class="box t-test" id="smbox" style="display:none"><h2>소액 계좌 · 500만원으로 시작, 매일(주말·공휴일 포함) 3만원 추가 (1주 단위)</h2><div class="sub" id="smsum"></div><div id="smchart" style="margin-top:6px"></div><div class="scroll" id="smhold"></div><div class="sub" id="smskip"></div><div class="sub" id="smtr"></div></div>
   <div class="box t-stock"><h2>보유 종목</h2><div class="sub" id="hnote" style="margin-bottom:4px"></div><div class="scroll" id="holdings"></div><div id="folders"></div></div>
   <div class="box t-stock" id="reviewbox" style="display:none"><h2>거래 복기 · 실운영 점검</h2><div class="sub" id="revsum"></div><div class="scroll" id="revkind" style="margin-top:8px"></div><div class="sub" id="revm" style="margin:10px 0 4px"></div><div class="scroll tall" id="revmonth"></div></div>
@@ -813,11 +813,22 @@ function render(){
     }
   }
   {
-    const sm = D.sm, fx = D.fx;
-    $("cmbox").style.display = sm && sm.history && fx && fx.history ? "" : "none";
-    if(sm && sm.history && fx && fx.history){
-      const dep = sm.deposited + fx.budget, eq = sm.equity + fx.equity, pf = eq - dep;
-      $("cmsum").innerHTML = `넣은 돈 ${won(dep)} (주식 ${won(sm.deposited)} + 그리드 ${won(fx.budget)}) → 합산 평가금액 <b>${won(eq)}</b> · 손익 <span class="${cls(pf)}">${signWon(pf)}</span> (${sign(dep ? pf / dep * 100 : 0)}) · 주식 ${signWon(sm.profit)} / 그리드 ${signWon(fx.profit)}`;
+    const cb = D.cb;
+    $("cbbox").style.display = cb && cb.history ? "" : "none";
+    if(cb && cb.history){
+      const st = cb.stock, g = cb.grid, gs = Math.round((cb.grid_share || 0) * 100);
+      $("cbsum").innerHTML = `${esc(cb.start_date || "")} 시작 · 처음 자금의 ${gs}%는 달러 그리드, 나머지는 주식 · 매일 입금은 주식 쪽 · 누적 입금 <b>${won(cb.deposited)}</b> → 평가금액 <b>${won(cb.equity)}</b> · 수익 <span class="${cls(cb.profit)}">${signWon(cb.profit)}</span> (${sign(cb.return_pct)})`;
+      const hs = cb.history;
+      if(hs.length >= 2) chart($("cbchart"), [
+        {x: hs.map(r => r.date), y: hs.map(r => r.deposited), color: "var(--sub)", dash: true},
+        {x: hs.map(r => r.date), y: hs.map(r => r.equity), color: "var(--up)"}
+      ], {fmt: v => num(v / 1e4) + "만", tip: won});
+      else $("cbchart").innerHTML = '<div class="empty">데이터가 2일 이상 쌓이면 그래프가 표시됩니다. (점선: 누적 입금, 실선: 평가금액)</div>';
+      $("cbparts").innerHTML = table(["부분", "넣은 돈", "평가금액", "손익"], [
+        `<tr><td>주식</td><td>${won(st.deposited)}</td><td>${won(st.equity)}</td><td><span class="${cls(st.profit)}">${signWon(st.profit)}</span></td></tr>`,
+        g ? `<tr><td>달러 그리드</td><td>${won(g.budget)}</td><td>${won(g.equity)}</td><td><span class="${cls(g.profit)}">${signWon(g.profit)}</span> (실현 ${signWon(g.realized)})</td></tr>` : ""]);
+      $("cbhold").innerHTML = table(["종목", "수량", "평균 매입가", "현재가", "손익"], st.positions.map(p =>
+        `<tr><td>${esc(p.name)}</td><td>${p.qty}주</td><td>${num(p.avg)}원</td><td>${num(p.price)}원</td><td><span class="${cls(p.pnl_pct)}">${sign(p.pnl_pct)}</span></td></tr>`));
     }
   }
   {
@@ -1211,10 +1222,11 @@ async function main(){
     const gy = await load("gap_year").catch(() => null);
     const sm = await load("small_view").catch(() => null);
     const fx = await load("fx_grid_view").catch(() => null);
+    const cb = await load("combo_view").catch(() => null);
     const majority = await load("majority").catch(() => null);
     const adm = await load("master").catch(() => null);
     const mchat = await load("master_chat").catch(() => null);
-    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs, abt, vbt, gy, sm, fx, majority, adm, mchat};
+    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs, abt, vbt, gy, sm, fx, cb, majority, adm, mchat};
     render();
   }catch(e){
     $("updated").textContent = "";
