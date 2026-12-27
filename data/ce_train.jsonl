@@ -3592,3 +3592,4 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: CyberPunkMetalHead/backtesting-for-cryptocurrency-trading)", "output": "다양한 매매 조건을 병렬적으로 테스트하기 위해 TestStrategy 클래스에 buy_trigger, take_profit, stop_loss 등을 파라미터화하여 조합별로 전략을 생성하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: CyberPunkMetalHead/backtesting-for-cryptocurrency-trading)", "output": "탐색 시 여러 코인을 병렬로 데이터 수집하여 시간 절약", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: tradermonty/claude-trading-skills)", "output": "추가적인 검색 전략으로, 유사한 가설 간의 관계를 분석하여 유의미한 패턴을 발견할 수 있도록 하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: DogsTailFarmer/martin-binance)", "output": "탐색 방식에서 다중 스레드 또는 분산 컴퓨팅을 도입하여 최적화 속도를 높일 수 있습니다.", "score": 70.0}
