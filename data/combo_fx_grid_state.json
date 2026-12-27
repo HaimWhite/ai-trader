@@ -1,1 +1,1 @@
-{"cash":1500000.0,"usd":0.0,"lots":{},"realized":0.0,"round_trips":0,"trades":[],"history":[],"last_date":"2026-12-26","prev_close":1332.780029296875,"peak_usd":0.0,"skipped_cash":0,"start_date":"2026-12-26","budget0":1500000.0}
+{"cash":1500000.0,"usd":0.0,"lots":{},"realized":0.0,"round_trips":0,"trades":[],"history":[{"date":"2026-12-27","rate":1332.78,"equity":1500000,"usd":0.0,"realized":0}],"last_date":"2026-12-27","prev_close":1332.780029296875,"peak_usd":0.0,"skipped_cash":0,"start_date":"2026-12-26","budget0":1500000.0}

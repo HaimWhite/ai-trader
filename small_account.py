@@ -150,6 +150,7 @@ def write_view(broker, prices, equity, added=0):
     _write_json(config.DATA_DIR / ("small_view.json" if broker.tag == "small" else f"{broker.tag}_stock_view.json"), view)
 
 
+GRID_QTY = getattr(config, "COMBO_GRID_QTY", 7)   # 소액+그리드 계좌에서 한 칸에 사는 달러 (7달러 = 약 1만원어치)
 GRID_SHARE = getattr(config, "COMBO_GRID_SHARE", 0.3)   # 소액+그리드 계좌에서 처음 자금 중 그리드에 떼어 두는 비율
 
 
@@ -159,7 +160,7 @@ def run_combo(frames, prices, infos, breadth, weak_market, trading_allowed):
     import fx_grid
     g0 = int(START_CASH * GRID_SHARE)
     eq = run(frames, prices, infos, breadth, weak_market, trading_allowed, tag="combo", start=START_CASH - g0)
-    fx_grid.run("combo", {"budget": g0, "levels_down": 10, "levels_up": 10})
+    fx_grid.run("combo", {"budget": g0, "qty": GRID_QTY, "levels_down": 20, "levels_up": 20})
     sv = _read_json(config.DATA_DIR / "combo_stock_view.json", None)
     gv = _read_json(config.DATA_DIR / "combo_fx_grid_view.json", None)
     if not sv:

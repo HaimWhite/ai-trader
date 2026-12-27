@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 15:40",
+  "updated": "2026-12-28 07:27",
   "model": "다수결",
   "cash": 10254936,
   "history": [
@@ -85,6 +85,11 @@
     },
     {
       "date": "2026-12-27",
+      "equity": 20139542,
+      "return_pct": 0.7
+    },
+    {
+      "date": "2026-12-28",
       "equity": 20139542,
       "return_pct": 0.7
     }
@@ -307,13 +312,13 @@
       "side": "SELL",
       "reason": "합의 점수 +0.00 로 식음",
       "date": "2026-12-24",
-      "created": "2026-12-27 15:40"
+      "created": "2026-12-28 07:27"
     },
     "012330": {
       "side": "BUY",
       "reason": "합의 +0.46 (codeeater-ft-latest, R+codeeater-ft-latest, R+codeeater-trader-latest,",
       "date": "2026-12-24",
-      "created": "2026-12-27 15:40"
+      "created": "2026-12-28 07:27"
     }
   },
   "picks": [
@@ -445,7 +450,7 @@
   ],
   "report": "2026-12-24 기준 합의 점수 1위는 현대글로비스 (+0.69)예요. 매수선(+0.40) 이상은 2종목: 현대글로비스 +0.69, 현대모비스 +0.46. 내일 시가 주문: SELL 애플, BUY 현대모비스",
   "panel": {
-    "updated": "2026-12-27 15:40",
+    "updated": "2026-12-28 07:27",
     "accounts": [
       {
         "label": "본 전략",
@@ -456,7 +461,7 @@
         "pos": 4,
         "pend": 1,
         "trades": 22,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "Ollama(기본)",
@@ -467,7 +472,7 @@
         "pos": 6,
         "pend": 2,
         "trades": 26,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "codeeater-ft-latest",
@@ -478,7 +483,7 @@
         "pos": 5,
         "pend": 1,
         "trades": 5,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "codeeater-latest",
@@ -489,7 +494,7 @@
         "pos": 5,
         "pend": 2,
         "trades": 35,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "codeeater-trader-latest",
@@ -500,7 +505,7 @@
         "pos": 5,
         "pend": 1,
         "trades": 17,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "R+codeeater-ft-latest",
@@ -511,7 +516,7 @@
         "pos": 1,
         "pend": 3,
         "trades": 27,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "R+codeeater-trader-latest",
@@ -522,7 +527,7 @@
         "pos": 5,
         "pend": 4,
         "trades": 23,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "R+qwen3-8b",
@@ -533,7 +538,7 @@
         "pos": 4,
         "pend": 5,
         "trades": 12,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "V+codeeater-ft-latest",
@@ -544,7 +549,7 @@
         "pos": 1,
         "pend": 2,
         "trades": 19,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "V+codeeater-trader-latest",
@@ -555,7 +560,7 @@
         "pos": 3,
         "pend": 2,
         "trades": 17,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       },
       {
         "label": "다수결",
@@ -566,7 +571,7 @@
         "pos": 3,
         "pend": 2,
         "trades": 5,
-        "last": "2026-12-27"
+        "last": "2026-12-28"
       }
     ],
     "tasks": [
@@ -590,13 +595,13 @@
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-27 15:40:26",
+        "time": "2026-12-28 07:26:36",
         "ok": true,
         "note": "이번 주 2243개 시험, 후보 0개"
       },
       {
         "name": "main",
-        "time": "2026-12-27 15:20:54",
+        "time": "2026-12-28 07:18:27",
         "ok": true,
         "note": "거래 0건, 예약 1건"
       },
@@ -632,7 +637,7 @@
       },
       {
         "name": "관리자 대화",
-        "time": "2026-12-27 15:36:26",
+        "time": "2026-12-28 07:25:31",
         "ok": true,
         "note": "작동 중"
       }
@@ -641,18 +646,20 @@
       "v": 5,
       "versions": 5,
       "tests": 2243,
-      "rounds": 2806,
+      "rounds": 3171,
       "cands": 0,
       "need": 11.1
     },
     "knowledge": {
       "tips": 80,
       "read": 333,
-      "train": 123,
-      "train_status": "go",
+      "train": 0,
+      "train_status": "",
       "m": [],
       "ft": [
-        "FT1"
+        "FT2",
+        "FT3",
+        "FT4"
       ]
     },
     "bt": {
@@ -685,9 +692,9 @@
       ]
     },
     "ollama": [
-      "codeeater-ft:f1",
       "codeeater-ft:f2",
       "codeeater-ft:f3",
+      "codeeater-ft:f4",
       "codeeater-ft:latest",
       "codeeater-trader:latest",
       "codeeater-trader:m1",
@@ -697,8 +704,8 @@
       "qwen3:8b"
     ],
     "news": {
-      "days": 20,
-      "last": "26.12.27",
+      "days": 21,
+      "last": "26.12.28",
       "research_days": 19,
       "research_date": "2026-12-24"
     }
