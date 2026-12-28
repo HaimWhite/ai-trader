@@ -153,15 +153,23 @@ def run(tag="", over=None):
 
 def _run(tag, over):
     _use(tag)
-    if over and not CFG_FILE.exists():   # 별도 계좌의 첫 시작 설정 (예산·칸 수)
-        c = dict(DEFAULT_CFG)
-        c.update(over)
-        _write(CFG_FILE, c)
     today = datetime.now().strftime("%Y-%m-%d")
     bars = fetch_bars((datetime.now() - timedelta(days=30)).strftime("%Y-%m-%d"))
     if len(bars) < 3:
         print("환율 자료가 부족해요")
         return None
+    if over and not CFG_FILE.exists():   # 별도 계좌의 첫 시작 설정
+        c = dict(DEFAULT_CFG)
+        o = dict(over)
+        lot = o.pop("lot_won", None)     # 한 칸에 사는 금액(원): 그 금액어치 달러로 수량을 정하고, 예산을 다 쓸 수 있게 칸 수를 맞춰요 (남는 돈이 거의 없게)
+        c.update(o)
+        if lot:
+            rate = bars[-1][4]
+            c["qty"] = max(1, round(lot / rate))
+            n = max(2, int(c["budget"] // (c["qty"] * (rate + c["buy_cost"]))))
+            c["levels_down"] = n // 2
+            c["levels_up"] = n - 1 - c["levels_down"]
+        _write(CFG_FILE, c)
     cfg = load_cfg()
     st = _read(STATE_FILE, None)
     live_close = bars[-1][4]

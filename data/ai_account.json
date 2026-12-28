@@ -1,5 +1,5 @@
 {
-  "cash": 6251536,
+  "cash": 4683364,
   "positions": {
     "AAPL": {
       "name": "애플",
@@ -42,20 +42,21 @@
       "avg_price": 231731,
       "cost_basis": 1622360,
       "peak": 231731
+    },
+    "TSLA": {
+      "name": "테슬라",
+      "qty": 3,
+      "avg_price": 520901,
+      "cost_basis": 1568172,
+      "peak": 520901
     }
   },
   "pending": {
     "NFLX": {
       "side": "SELL",
-      "reason": "이익 실현 및 포트폴리오 재구성",
+      "reason": "이익 확보 및 포트폴리오 재구성",
       "date": "2026-12-28",
-      "created": "2026-12-28 20:36"
-    },
-    "TSLA": {
-      "side": "BUY",
-      "reason": "전일 상승세 지속 및 과거 유사 날 중앙값 상승 기대",
-      "date": "2026-12-24",
-      "created": "2026-12-24 19:04"
+      "created": "2026-12-29 06:19"
     }
   }
 }

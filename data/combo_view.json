@@ -1,70 +1,54 @@
 {
-  "updated": "2026-12-28 20:31",
-  "start_date": "2026-12-28",
+  "updated": "2026-12-29 06:13",
+  "start_date": "2026-12-29",
   "start_cash": 5000000,
   "daily": 30000,
-  "grid_share": 0.3,
+  "grid_share": 0.2,
   "deposited": 5000000,
   "equity": 5000000,
   "profit": 0,
   "return_pct": 0.0,
   "stock": {
-    "deposited": 3500000,
-    "equity": 3500000,
+    "deposited": 4000000,
+    "equity": 4000000,
     "profit": 0,
     "return_pct": 0.0,
-    "cash": 3500000,
+    "cash": 4000000,
     "positions": [],
-    "skipped": [
-      {
-        "name": "셀트리온",
-        "why": "보유 자리가 없었어요",
-        "date": "2026-12-28"
-      },
-      {
-        "name": "현대글로비스",
-        "why": "보유 자리가 없었어요",
-        "date": "2026-12-28"
-      },
-      {
-        "name": "메타",
-        "why": "1주 값 988,116원이 종목당 예산 350,000원보다 커서 못 샀어요",
-        "date": "2026-12-28"
-      }
-    ],
+    "skipped": [],
     "trades": [],
     "max_positions": 10
   },
   "grid": {
-    "budget": 1500000,
-    "equity": 1500000,
+    "budget": 1000000,
+    "equity": 1000000,
     "profit": 0,
     "realized": 0,
     "unrealized": 0,
     "round_trips": 0,
     "usd": 0.0,
-    "rate": 1339.43,
+    "rate": 1338.61,
     "state": "범위 안",
     "lots": [],
     "cfg": {
       "base": 1340,
       "step": 5,
-      "qty": 7,
-      "levels_down": 20,
-      "levels_up": 20,
-      "budget": 1500000,
+      "qty": 22,
+      "levels_down": 16,
+      "levels_up": 16,
+      "budget": 1000000,
       "buy_cost": 0.5,
       "sell_cost": 0.5
     },
     "range": [
-      1240,
-      1440
+      1260,
+      1420
     ],
     "trades": []
   },
   "history": [
     {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "equity": 5000000,
       "deposited": 5000000,
       "return_pct": 0.0

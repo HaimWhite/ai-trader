@@ -110,10 +110,10 @@
     "note": "투표 참여 13표 무게, 매수선 +0.40, 매도선 +0.10",
     "orders": [
       {
-        "side": "SELL",
-        "code": "AAPL",
-        "reason": "합의 점수 +0.00 로 식음",
-        "name": "애플"
+        "side": "BUY",
+        "code": "AVGO",
+        "reason": "합의 +0.46 (codeeater-latest, codeeater-trader-latest, R+codeeater-trader-latest, ",
+        "name": "브로드컴"
       }
     ]
   }

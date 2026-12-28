@@ -1,12 +1,20 @@
 {
-  "cash": 19385617,
-  "positions": {},
+  "cash": 17817445,
+  "positions": {
+    "TSLA": {
+      "name": "테슬라",
+      "qty": 3,
+      "avg_price": 520901,
+      "cost_basis": 1568172,
+      "peak": 520901
+    }
+  },
   "pending": {
     "TSLA": {
-      "side": "BUY",
-      "reason": "테슬라 60일 중앙 4.4%로 추세 강해진다",
-      "date": "2026-12-24",
-      "created": "2026-12-24 19:09"
+      "side": "SELL",
+      "reason": "추세 끝났고 손실 확대 위험",
+      "date": "2026-12-28",
+      "created": "2026-12-29 06:24"
     }
   }
 }
