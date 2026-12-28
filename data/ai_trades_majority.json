@@ -58,5 +58,17 @@
     "tax": 3631,
     "pnl": -180777,
     "reason": "AI: 손실 -8.5% 로 손절"
+  },
+  {
+    "time": "2026-12-28 16:33:43",
+    "side": "BUY",
+    "code": "012330",
+    "name": "현대모비스",
+    "price": 462962,
+    "qty": 4,
+    "fee": 277,
+    "tax": 0,
+    "pnl": 0,
+    "reason": "AI: 합의 +0.46 (codeeater-ft-latest, R+codeeater-ft-latest, R+codeeater-trader-latest,"
   }
 ]
