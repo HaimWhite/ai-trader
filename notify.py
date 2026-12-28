@@ -114,35 +114,8 @@ def _send_webhook(message, mention):
         return False
 
 
-def split_message(message, limit=1850):
-    """디스코드는 한 번에 2000자까지만 받아서, 긴 글은 문단 단위로 나눠 여러 번 보내요 (예전엔 1900자에서 잘렸어요)."""
-    if len(message) <= limit:
-        return [message]
-    chunks, cur = [], ""
-    for para in message.split("\n\n"):
-        while len(para) > limit:   # 문단 하나가 너무 길면 줄 단위로, 그래도 길면 글자 수로 자름
-            cut = para.rfind("\n", 0, limit)
-            cut = cut if cut > 0 else limit
-            if cur:
-                chunks.append(cur)
-                cur = ""
-            chunks.append(para[:cut])
-            para = para[cut:].lstrip("\n")
-        if len(cur) + len(para) + 2 > limit and cur:
-            chunks.append(cur)
-            cur = para
-        else:
-            cur = (cur + "\n\n" + para) if cur else para
-    if cur:
-        chunks.append(cur)
-    return chunks
-
-
 def send(message, mention=False):
-    """mention=True: 중요한 알림 (푸시 알림이 울림) / False: 무음 DM으로 조용히 전달. 긴 글은 나눠서 보내고, 알림음은 첫 조각에만 울려요."""
-    ok = True
-    for k, part in enumerate(split_message(message)):
-        loud = mention and k == 0
-        if not (_send_dm(part, loud=loud) or _send_webhook(part, loud)):
-            ok = False
-    return ok
+    """mention=True: 중요한 알림 (푸시 알림이 울림) / False: 무음 DM으로 조용히 전달"""
+    if _send_dm(message, loud=mention):
+        return True
+    return _send_webhook(message, mention)

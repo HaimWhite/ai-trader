@@ -1,0 +1,395 @@
+진단 시각 2026-12-28 17:37:05 · 폴더 C:\Users\haims\Documents\ai-trader
+
+===== 깃 상태 =====
+## main...origin/main [ahead 369, behind 5]
+ M .gitignore
+ M ai_backtest_log.txt
+ M backup.py
+ D catchup.py
+ D check_files.py
+ M data/ce_knowledge.json
+ M data/codeeater.json
+ M data/ft_watch.json
+ M data/status.json
+ D fix_ft_history.py
+ M fx_grid.py
+ M fx_knowledge.json
+ M index.html
+ M main.py
+ M master.py
+ M monthly_log.txt
+ M notify.py
+ D register_catchup.py
+ M run_auto.bat
+ M run_codeeater.bat
+ M run_daily_update.bat
+ M small_account.py
+ M update_all.bat
+?? catchup_log.txt
+?? codeeater_log.txt
+?? diagnose.py
+?? master_log.txt
+?? update_log.txt
+rebase 찌꺼기 없음
+index.lock 없음
+
+===== 깃 최근 기록 =====
+656f148a 12-28 17:31 codeeater
+ba1c8c1a 12-28 17:27 master chat
+f9b3ad68 12-28 17:17 master chat
+0ee3027d 12-28 17:07 master chat
+7d6a3131 12-28 16:40 master chat
+02dfcb41 12-28 16:33 auto update
+e7c4102b 12-28 16:30 codeeater
+b310bbd4 12-28 16:30 master chat
+
+===== 깃 원격과 차이 =====
+From https://github.com/HaimWhite/ai-trader
+ * branch              main       -> FETCH_HEAD
+336c4329 master chat
+499484fc master chat
+ade1cf4b master chat
+0a25baf3 master chat
+63e39cbb master chat
+--- 내 쪽에만 있는 개수 ---
+369
+
+===== 자동 작업 상태 =====
+AITrader | Ready | ������ 2026-12-28 ���� 4:00:00 | ��� 1 | ���� 2026-12-29 ���� 4:00:00
+AITraderAdvisor | Ready | ������ 2026-12-25 ���� 8:16:16 | ��� 0 | ���� 2027-01-01 ���� 4:30:30
+AITraderAIBacktest | Ready | ������ 2026-12-25 ���� 8:16:16 | ��� 0 | ���� 2026-12-28 ���� 6:00:00
+AITraderApprove | Ready | ������ 2026-12-28 ���� 5:30:30 | ��� 0 | ���� 2026-12-28 ���� 6:00:00
+AITraderCatchup | Ready | ������ 2026-12-28 ���� 5:00:00 | ��� 2 | ���� 2026-12-28 ���� 6:00:00
+AITraderCodeEaterScout | Running | ������ 2026-12-28 ���� 5:30:30 | ��� 2147946720 | ���� 2026-12-28 ���� 5:45:45
+AITraderCodeEaterWeekly | Ready | ������ 2026-12-25 ���� 8:16:16 | ��� 0 | ���� 2027-01-01 ���� 4:15:15
+AITraderMaster | Running | ������ 2026-12-28 ���� 5:35:35 | ��� 2147946720 | ���� 2026-12-28 ���� 5:40:40
+AITraderMidday | Ready | ������ 2026-12-28 ���� 12:00:00 | ��� 0 | ���� 2026-12-29 ���� 12:00:00
+AITraderMonitor | Ready | ������ 2026-12-28 ���� 8:55:55 | ��� 267014 | ���� 2026-12-29 ���� 8:55:55
+AITraderMonitorUS | Ready | ������ 2026-12-25 ���� 10:25:25 | ��� 3221225786 | ���� 2026-12-28 ���� 10:25:25
+AITraderMonthly | Ready | ������ 2026-12-28 ���� 5:10:10 | ��� 0 | ���� 2026-12-29 ���� 5:10:10
+AITraderUpdate | Ready | ������ 2026-12-28 ���� 9:00:00 | ��� 1 | ���� 2026-12-29 ���� 9:00:00
+AITraderWeekly | Ready | ������ 2026-12-25 ���� 8:16:16 | ��� 0 | ���� 2027-01-01 ���� 5:00:00
+
+===== 실행 중인 파이썬 =====
+ProcessId    : 21760
+Name         : python.exe
+CreationDate : 2026-12-28 ���� 6:42:29
+CommandLine  : python  fx_grid.py --auto
+
+ProcessId    : 908
+Name         : python.exe
+CreationDate : 2026-12-28 ���� 2:57:03
+CommandLine  : "C:\Users\haims\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Claude Extensions\local.mcpb.blender-lab.
+               blender\.venv\Scripts\python.exe" "C:\Users\haims\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Claude 
+               Extensions\local.mcpb.blender-lab.blender\.venv\Scripts\blender-mcp.exe"
+
+ProcessId    : 7128
+Name         : python.exe
+CreationDate : 2026-12-28 ���� 2:57:03
+CommandLine  : "C:\Program Files\Python310\python.exe" "C:\Users\haims\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\C
+               laude Extensions\local.mcpb.blender-lab.blender\.venv\Scripts\blender-mcp.exe"
+
+ProcessId    : 1772
+Name         : python.exe
+CreationDate : 2026-12-28 ���� 2:57:05
+CommandLine  : "C:\Users\haims\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Claude Extensions\local.mcpb.blender-lab.
+               blender\.venv\Scripts\python.exe" "C:\Users\haims\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\Claude 
+               Extensions\local.mcpb.blender-lab.blender\.venv\Scripts\blender-mcp.exe"
+
+ProcessId    : 23164
+Name         : python.exe
+CreationDate : 2026-12-28 ���� 2:57:05
+CommandLine  : "C:\Program Files\Python310\python.exe" "C:\Users\haims\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\C
+               laude Extensions\local.mcpb.blender-lab.blender\.venv\Scripts\blender-mcp.exe"
+
+ProcessId    : 4176
+Name         : pythonw.exe
+CreationDate : 2026-12-28 ���� 3:20:00
+CommandLine  : "C:\Program Files\Python310\pythonw.exe" master.py --chat
+
+ProcessId    : 9204
+Name         : pythonw.exe
+CreationDate : 2026-12-28 ���� 3:30:00
+CommandLine  : "pythonw.exe" codeeater.py --scout
+
+ProcessId    : 23220
+Name         : python.exe
+CreationDate : 2026-12-28 ���� 5:37:05
+CommandLine  : "C:\Program Files\Python310\python.exe" diagnose.py
+
+===== PC 켜진 시각·절전 기록 =====
+2026�� 12�� 28�� ������ ���� 6:41:38
+
+TimeCreated            Id ProviderName                          
+-----------            -- ------------                          
+2026-12-28 ���� 6:41:48   1 Microsoft-Windows-FilterManager       
+2026-12-28 ���� 6:00:45   1 [가림]
+2026-12-28 ���� 6:00:41   1 [가림]      
+2026-12-27 ���� 11:57:27 42 Microsoft-Windows-Kernel-Power
+
+===== 로그 monitor_log.txt =====
+(전체 5411줄, 마지막 40줄)
+[11:25] Ȯ Ϸ ( 2,  0)
+[11:30] Ȯ Ϸ ( 2,  0)
+[11:35] Ȯ Ϸ ( 2,  0)
+[11:40] Ȯ Ϸ ( 2,  0)
+[11:45] Ȯ Ϸ ( 2,  0)
+[11:50] Ȯ Ϸ ( 2,  0)
+[11:55] Ȯ Ϸ ( 2,  0)
+[12:00] Ȯ Ϸ ( 2,  0)
+[12:05] Ȯ Ϸ ( 2,  0)
+[12:10] Ȯ Ϸ ( 2,  0)
+[12:15] Ȯ Ϸ ( 2,  0)
+[12:20] Ȯ Ϸ ( 2,  0)
+[12:25] Ȯ Ϸ ( 2,  0)
+[12:30] Ȯ Ϸ ( 2,  0)
+[12:35] Ȯ Ϸ ( 2,  0)
+[12:40] Ȯ Ϸ ( 2,  0)
+[12:45] Ȯ Ϸ ( 2,  0)
+[12:50] Ȯ Ϸ ( 2,  0)
+[12:55] Ȯ Ϸ ( 2,  0)
+[13:00] Ȯ Ϸ ( 2,  0)
+[13:05] Ȯ Ϸ ( 2,  0)
+[13:10] Ȯ Ϸ ( 2,  0)
+[13:15] Ȯ Ϸ ( 2,  0)
+[13:20] Ȯ Ϸ ( 2,  0)
+[13:25] Ȯ Ϸ ( 2,  0)
+[13:30] Ȯ Ϸ ( 2,  0)
+[13:35] Ȯ Ϸ ( 2,  0)
+[13:40] Ȯ Ϸ ( 2,  0)
+[13:45] Ȯ Ϸ ( 2,  0)
+[13:50] Ȯ Ϸ ( 2,  0)
+[13:55] Ȯ Ϸ ( 2,  0)
+[14:00] Ȯ Ϸ ( 2,  0)
+[14:05] Ȯ Ϸ ( 2,  0)
+[14:10] Ȯ Ϸ ( 2,  0)
+[14:15] Ȯ Ϸ ( 2,  0)
+[14:20] Ȯ Ϸ ( 2,  0)
+[14:25] Ȯ Ϸ ( 2,  0)
+[14:30] Ȯ Ϸ ( 2,  0)
+[14:35] Ȯ Ϸ ( 2,  0)
+[14:40] Ȯ Ϸ ( 2,  0)
+
+===== 로그 run_log.txt =====
+(전체 3933줄, 오류 근처만)
+To https://github.com/HaimWhite/ai-trader.git
+ ! [rejected]          main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/HaimWhite/ai-trader.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+To https://github.com/HaimWhite/ai-trader.git
+ ! [rejected]          main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/HaimWhite/ai-trader.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+To https://github.com/HaimWhite/ai-trader.git
+ ! [rejected]          main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/HaimWhite/ai-trader.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+--- 마지막 10줄 ---
+error: unable to unlink old 'master_log.txt': Invalid argument
+error: could not apply autostash; your changes are safe in the stash
+error: could not detach HEAD
+To https://github.com/HaimWhite/ai-trader.git
+ ! [rejected]          main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/HaimWhite/ai-trader.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+===== 로그 update_log.txt =====
+(전체 2012줄, 오류 근처만)
+[]  457,599 | 20ϼ(458,185) > 120ϼ(457,034)  ߼ | (̶ Ÿ ,    Ǵ)
+[Ÿ]  м (߸ ó): HTTP Error 429: Too Many Requests
+[Ÿ]  975,815 | 20ϼ(876,007) <= 120ϼ(882,335) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[Ｚ̿]  1,437,000 | 20ϼ(1,381,500) <= 120ϼ(1,414,795) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[Ƹ]  365,139 | 20ϼ(342,026) <= 120ϼ(351,386) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[޾]  м (߸ ó): HTTP Error 429: Too Many Requests
+[޾]  29,150 | 20ϼ(31,472) <= 120ϼ(32,832) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[ＺSDI]  435,000 | 20ϼ(463,375) <= 120ϼ(486,196) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[Ｚ]  280,000 | 20ϼ(265,625) <= 120ϼ(283,379) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[ũμƮ]  м (߸ ó): HTTP Error 429: Too Many Requests
+[ũμƮ]  614,992 | 20ϼ(611,341) <= 120ϼ(662,557) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[κ]  96,300 | 20ϼ(94,985) <= 120ϼ(103,239) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[]  м (߸ ó): HTTP Error 429: Too Many Requests
+[]  445,000 | 20ϼ(377,500) <= 120ϼ(410,854) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[ε]  534,064 | 20ϼ(454,485) <= 120ϼ(494,768) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[]  м (߸ ó): HTTP Error 429: Too Many Requests
+[]  70,800 | 20ϼ(72,380) <= 120ϼ(79,141) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[KB]  142,900 | 20ϼ(145,470) <= 120ϼ(162,696) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[]  85,900 | 20ϼ(86,155) <= 120ϼ(98,581) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[ѱ]  м (߸ ó): HTTP Error 429: Too Many Requests
+[ѱ]  27,100 | 20ϼ(26,765) <= 120ϼ(30,833) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+[]  109,900 | 20ϼ(99,080) <= 120ϼ(117,367) ϶ ߼ | (̶ Ÿ ,    Ǵ)
+--- 마지막 10줄 ---
+2022     -24.7    -36.3   -24.9   -33.1
+2023      51.8    150.9    18.7    43.4
+2024      59.1     60.5    -9.6    28.6
+2025      28.6     37.0    75.6    20.4
+2026      20.3    -18.3    23.9     7.7
+warning: in the working copy of 'update_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main cb9e2bd4] daily update
+ 25 files changed, 1352 insertions(+), 362 deletions(-)
+To https://github.com/HaimWhite/ai-trader.git
+   07d8a8d9..cb9e2bd4  main -> main
+
+===== 로그 master_log.txt =====
+(전체 109줄, 오류 근처만)
+
+대화창 상태 올리기 실패(계속): fatal: unable to write loose object file: No space left on device
+
+대화창 상태 올리기 실패(계속): fatal: unable to write loose object file: No space left on device
+
+대화창 상태 올리기 실패(계속): fatal: unable to write loose object file: No space left on device
+
+대화창 상태 올리기 실패(계속): fatal: unable to write loose object file: No space left on device
+
+대화창 상태 올리기 실패(계속): fatal: unable to write loose object file: No space left on device
+
+대화창 상태 올리기 실패(계속): fatal: unable to write loose object file: No space left on device
+
+[2026-12-24 22:55:01] 관리자 시작
+--- 마지막 10줄 ---
+[2026-12-27 08:00:00] 관리자 시작
+[2026-12-27 12:05:00] 관리자 시작
+[2026-12-27 16:10:01] 관리자 시작
+[2026-12-27 20:15:00] 관리자 시작
+[2026-12-28 06:03:42] 관리자 시작
+[2026-12-28 06:44:53] 관리자 시작
+[2026-12-28 10:45:00] 관리자 시작
+[2026-12-28 11:10:00] 관리자 시작
+[2026-12-28 11:15:00] 관리자 시작
+[2026-12-28 15:20:00] 관리자 시작
+
+===== 로그 catchup_log.txt =====
+(전체 2줄, 마지막 40줄)
+2026-12-28 16:00:00 따라잡기 시작 (마지막 갱신 12-28 09:27, 돌았어야 할 점검 12-28 16:00)
+2026-12-28 16:00:00 끝 (결과 0)
+
+===== 로그 codeeater_log.txt =====
+(전체 40916줄, 오류 근처만)
+이번 탐색 방식: E3 기준 (지금 방식)
+탐색 회차 오류(계속): [Errno 28] No space left on device
+이번 탐색 방식: E3 기준 (지금 방식)
+탐색 회차 오류(계속): [Errno 28] No space left on device
+이번 탐색 방식: E3 기준 (새 방식 시험: 한 번에 3곳 변경 · 좋은 후보 주변 탐색)
+탐색 회차 오류(계속): [Errno 28] No space left on device
+이번 탐색 방식: E3 기준 (지금 방식)
+탐색 회차 오류(계속): [Errno 28] No space left on device
+이번 탐색 방식: E3 기준 (새 방식 시험: 한 번에 3곳 변경 · 좋은 후보 섞기 · 좋은 후보 주변 탐색 · 뒤 30% 구간 검증)
+탐색 회차 오류(계속): [Errno 28] No space left on device
+  [코드 채점] xang1234/stock-screener/backend/app/services/social_signal_query_service.py: 7점 - ...
+  [코드 거름] xang1234/stock-screener/backend/app/services/theme_research.py: 파이썬으로 읽히지 않음
+탐색 1510번째: 이번에 0개 시험(깃허브에서 배운 것 0개), 이번 주 누적 2243개, 후보 풀 0개
+  [코드 채점] 10mohi6/stock-pairs-trading-python/stock_pairs_trading/stock_pairs_trading.py: 7점 - 거래 신호 생성 시 이전 상태를 기반으로 전환 조건을 명확히 정의하여 불필요한 신호 오류를
+지식 창고에 새 팁 1개 저장 (총 36개)
+이번 탐색 방식: E3 기준 (새 방식 시험: 한 번에 2곳 변경 · 좋은 후보 섞기 · 좋은 후보 주변 탐색)
+--- 마지막 10줄 ---
+이번 탐색 방식: E3 기준 (새 방식 시험: 한 번에 3곳 변경 · 좋은 후보 주변 탐색)
+탐색 3495번째: 이번에 0개 시험(깃허브에서 배운 것 0개), 이번 주 누적 2243개, 후보 풀 0개
+이번 탐색 방식: E3 기준 (새 방식 시험: 한 번에 1곳 변경 · 좋은 후보 섞기 · 좋은 후보 주변 탐색)
+탐색 3496번째: 이번에 0개 시험(깃허브에서 배운 것 0개), 이번 주 누적 2243개, 후보 풀 0개
+이번 탐색 방식: E3 기준 (지금 방식)
+탐색 3497번째: 이번에 0개 시험(깃허브에서 배운 것 0개), 이번 주 누적 2243개, 후보 풀 0개
+이번 탐색 방식: E3 기준 (새 방식 시험: 한 번에 3곳 변경 · 좋은 후보 주변 탐색)
+탐색 3498번째: 이번에 0개 시험(깃허브에서 배운 것 0개), 이번 주 누적 2243개, 후보 풀 0개
+이번 탐색 방식: E3 기준 (새 방식 시험: 한 번에 2곳 변경 · 좋은 후보 섞기 · 좋은 후보 주변 탐색)
+탐색 3499번째: 이번에 0개 시험(깃허브에서 배운 것 0개), 이번 주 누적 2243개, 후보 풀 0개
+
+===== 자료 파일 갱신 시각 =====
+data/latest.json: 12-28 16:52 (23,011바이트)
+data/status.json: 12-28 17:36 (1,240바이트)
+data/account.json: 12-28 16:51 (963바이트)
+data/small_view.json: 12-28 16:53 (2,963바이트)
+data/combo_view.json: 없음
+data/fx_grid_view.json: 12-28 16:34 (2,159바이트)
+data/ce_knowledge.json: 12-28 17:35 (24,718바이트)
+data/ce_train.jsonl: 12-28 17:25 (1,629,406바이트)
+data/master.json: 12-28 17:27 (51,118바이트)
+data/codeeater.json: 12-28 17:36 (409,412바이트)
+data/live.json: 없음
+
+===== status.json (작업별 마지막 결과) =====
+{
+ "main": {
+  "time": "2026-12-28 16:53:34",
+  "ok": true,
+  "note": "거래 1건, 예약 1건"
+ },
+ "backtest": {
+  "time": "2026-12-24 19:16:07",
+  "ok": true,
+  "note": "20일/120일 이동평균 · 손절 -7% · 추적 손절 20% · 갭 잦은 종목 건너뜀(7%x3회) · 동시 보유 10종목"
+ },
+ "monitor": {
+  "time": "2026-12-24 14:35:33",
+  "ok": true,
+  "note": "감시 2종목"
+ },
+ "report": {
+  "time": "2026-12-24 12:01:03",
+  "ok": true,
+  "note": "중간 보고"
+ },
+ "weekly": {
+  "time": "2026-12-25 20:17:56",
+  "ok": true,
+  "note": "주간 리포트"
+ },
+ "advisor": {
+  "time": "2026-12-25 20:16:46",
+  "ok": true,
+  "note": "유지"
+ },
+ "monthly": {
+  "time": "2026-11-30 17:10:58",
+  "ok": true,
+  "note": "월간 리포트"
+ },
+ "monitor_us": {
+  "time": "2026-12-25 01:20:10",
+  "ok": true,
+  "note": "미국 1종목"
+ },
+ "codeeater": {
+  "time": "2026-12-23 07:28:38",
+  "ok": true,
+  "note": "V5, 이번 주 2587개 시험"
+ },
+ "codeeater_scout": {
+  "time": "2026-12-28 17:36:02",
+  "ok": true,
+  "note": "이번 주 2243개 시험, 후보 0개"
+ },
+ "관리자 대화": {
+  "time": "2026-12-28 17:28:01",
+  "ok": true,
+  "note": "작동 중"
+ }
+}
+
+===== 파일 버전 확인 =====
+check_files.py 없음
+
+===== Ollama =====
+NAME        ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               
+qwen3:8b    500a1f067a9f    6.1 GB    100% CPU     8192       llamacpp    18 minutes from now
+NAME                       ID              SIZE      MODIFIED      
+codeeater-ft:latest        be8d0478b12a    5.0 GB    5 minutes ago    
+codeeater-ft:f2            be8d0478b12a    5.0 GB    7 minutes ago    
+codeeater-ft:f4            be8d0478b12a    5.0 GB    11 hours ago     
+codeeater-trader:latest    7eee4beb54fe    5.2 GB    13 days ago      
+codeeater-trader:m2        7eee4beb54fe    5.2 GB    13 days ago      
+codeeater-ft:f3            b365661cb101    5.0 GB    2 weeks ago      
+codeeater-trader:m1        122101098c2e    5.2 GB    4 weeks ago      
+codeeater:latest           da1ff7c89372    5.2 GB    5 weeks ago      
+qwen3-vl:4b                1343d82ebee3    3.3 GB    2 months ago     
+qwen3:8b                   500a1f067a9f    5.2 GB    2 months ago
+
+===== 파이썬 문법 검사 =====
+모든 .py 정상

@@ -28,13 +28,7 @@ if errorlevel 1 echo [warn] gap_year.py failed - continuing
 echo [5/5] upload to GitHub
 git add .
 git commit -m "update all"
-if exist .git\rebase-merge git rebase --abort
-git pull --rebase --autostash -X theirs origin main
 git push
-if errorlevel 1 (
-  git pull --rebase --autostash -X theirs origin main
-  git push
-)
 
 echo.
 echo Done. The dashboard updates in 1-2 minutes.

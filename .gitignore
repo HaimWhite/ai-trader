@@ -9,6 +9,4 @@ weekly_log.txt
 ft/
 *.gguf
 news/
-
 *_log.txt
-run_log.txt
