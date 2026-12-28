@@ -3511,3 +3511,5 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: StateOfTheArt-quant/trading_gym)", "output": "다양한 탐색 전략(예: 랜덤 탐색, 유전자 알고리즘, 벨만 오류 기반 탐색)을 구현하여 전략 탐색 범위를 확장하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: erishen/stock-analyzer)", "output": "다양한 매매 전략을 병렬로 테스트하여 성능 비교를 용이하게 하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: gabroliveros/Trailing-stop-loss-for-python-binance)", "output": "시장 변동성에 따라 트레일링 스톱을 동적으로 조정하는 로직을 추가하여, 더 정교한 손절 전략을 구현할 수 있습니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: StateOfTheArt-quant/trading_gym)", "output": "다양한 탐색 전략(예: 랜덤 탐색, 유전자 알고리즘, 블랙박스 최적화)을 구현하여 전략 탐색 범위를 확장하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: StateOfTheArt-quant/trading_gym)", "output": "다양한 탐색 전략(예: 랜덤 탐색, 유전자 알고리즘, 블랙박스 최적화)을 통합하여 전략 탐색 범위를 확장하고, 탐색 효율을 높이는 방식으로 개선할 수 있습니다.", "score": 70.0}
