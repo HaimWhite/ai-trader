@@ -422,11 +422,24 @@ def sync_ft():
     cur = next((m for m in d.get("models", []) if m.get("name") == "codeeater-ft:latest"), None)
     if not cur or not cur.get("digest"):
         return []
+    # Ollama 에 이미 붙어 있는 이름표(codeeater-ft:f3 등)를 기준으로 번호를 정해요. 기록 파일이 옛날로 돌아가도 번호가 꼬이거나 이름표가 덮어씌워지지 않게요.
+    tagged = {}
+    for m in d.get("models", []):
+        mm = re.fullmatch(r"codeeater-ft:f(\d+)", m.get("name") or "")
+        if mm:
+            tagged[int(mm.group(1))] = m.get("digest")
     k = read()
     fts = k["ft"]
+    same = [f for f, dg in tagged.items() if dg == cur["digest"]]
+    if same:   # 이미 이름표가 붙은 모델: 새 버전이 아니라 기록만 맞춰요 (이름표를 덮어쓰지 않고, 숫자 리셋·알림도 없어요)
+        f = max(same)
+        if not fts or fts[-1]["f"] != f or fts[-1]["digest"] != cur["digest"]:
+            fts[:] = [x for x in fts if x["f"] < f] + [{"f": f, "tag": f"codeeater-ft:f{f}", "digest": cur["digest"], "date": datetime.now().strftime("%Y-%m-%d"), "data_n": (k.get("train") or {}).get("count", 0)}]
+            write(k)
+        return []
     if fts and fts[-1]["digest"] == cur["digest"]:
         return []
-    n = (fts[-1]["f"] + 1) if fts else 1
+    n = max([x["f"] for x in fts] + list(tagged) + [0]) + 1
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     try:
         subprocess.run(["ollama", "cp", "codeeater-ft:latest", f"codeeater-ft:f{n}"], capture_output=True, timeout=60, creationflags=flags)

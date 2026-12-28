@@ -1,0 +1,12 @@
+"""ai-trader 폴더 안에서 Claude 가 만든 파일 목록에 없는 파일을 찾아 보여줘요 (지우지는 않아요): python list_extra.py"""
+from pathlib import Path
+D = Path(__file__).resolve().parent
+KNOWN = set(['Modelfile', 'adjust.py', 'advisor.py', 'ai_backtest.py', 'ai_trader.py', 'backtest.py', 'backup.py', 'broker.py', 'catchup.py', 'ce_health.py', 'check_all.bat', 'check_codeeater.py', 'check_files.py', 'check_github.py', 'check_monitor.py', 'check_news.py', 'check_news_shadow.py', 'check_ollama.py', 'check_setup.py', 'codeeater.py', 'codeeater_finetune.ipynb', 'codeeater_finetune_kaggle.ipynb', 'codeknow.py', 'compare.py', 'compare_assets.py', 'compare_band.py', 'compare_cash.py', 'compare_down.py', 'compare_exit.py', 'compare_gap.py', 'compare_lock.py', 'compare_ma.py', 'compare_regime.py', 'compare_sector.py', 'compare_slots.py', 'compare_strategy.py', 'compare_takeprofit.py', 'compare_universe.py', 'compare_vol.py', 'config.py', 'dart_data.py', 'diagnose.py', 'dividends.py', 'drawdown.py', 'earnings.py', 'fix_ft_history.py', 'forecast.py', 'ft_watch.py', 'gap_analysis.py', 'gap_year.py', 'github_scout.py', 'index.html', 'intraday.py', 'ledger.py', 'live_apply.py', 'llm.py', 'ma_select_experiment.py', 'main.py', 'majority.py', 'market.py', 'master.py', 'messages.py', 'ml_experiment.py', 'monitor.py', 'monitor_us.py', 'monthly_report.py', 'news.py', 'news_archive.py', 'notify.py', 'plugins.py', 'register_catchup.py', 'register_master.py', 'register_tasks.py', 'research.py', 'review.py', 'risk.py', 'run.bat', 'run_advisor.bat', 'run_ai_backtest.bat', 'run_ai_backtest_auto.bat', 'run_approve.bat', 'run_auto.bat', 'run_codeeater.bat', 'run_daily_update.bat', 'run_monitor.bat', 'run_monitor_us.bat', 'run_monthly.bat', 'run_report.bat', 'run_weekly.bat', 'small_account.py', 'status.py', 'strategy.py', 'strategy_lab.py', 'symbols.csv', 'symbols_tool.py', 'symbols_watch.csv', 'time_machine.py', 'universe_test.py', 'update_all.bat', 'usd_grid.py', 'watchdog.py', 'weekly_report.py'])
+KNOWN |= {"list_extra.py", "diagnose_report.txt", ".gitignore", ".env", "README.md", "requirements.txt"}
+SKIP = {"data", "ft", "docs", "__pycache__", ".git", ".venv", "venv"}
+extra = [p for p in sorted(D.iterdir()) if p.name not in KNOWN and p.name not in SKIP and not p.name.endswith("_log.txt") and p.suffix != ".bak"]
+print("목록에 없는 파일/폴더 (다른 프로젝트나 옛 파일일 수 있어요. 지우기 전에 이름을 보여 주세요):")
+for p in extra:
+    print(("  [폴더] " if p.is_dir() else "  ") + p.name + ("" if p.is_dir() else f"  ({p.stat().st_size:,}바이트)"))
+if not extra:
+    print("  없어요")

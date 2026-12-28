@@ -82,7 +82,7 @@ def problems():
             out.append((f"json:{p.name}", f"데이터 파일 {p.name} 이(가) 깨졌어요. 10분 안에 제가 깃허브 정상본으로 되살려 볼게요 (안 되면 알려 드릴게요)."))
     except Exception:
         pass
-    for key, fname, label in (("small", "small_view.json", "소액 계좌"), ("grid", "fx_grid_view.json", "달러 그리드 계좌")):
+    for key, fname, label in (("small", "small_view.json", "소액 계좌"), ("combo", "combo_view.json", "소액+그리드 계좌"), ("grid", "fx_grid_view.json", "달러 그리드 계좌")):
         try:   # 테스트 계좌들이 80시간(주말 포함) 넘게 갱신이 없으면 알려요
             v = _load(fname, None)
             if v:
@@ -177,7 +177,7 @@ def problems_text():
 def report_text(day=None):
     day = day or datetime.now().strftime("%Y-%m-%d")
     return (f"{day} 관리자 총괄 보고예요.\n\n[결과]\n{results_text()}\n\n[문제]\n{problems_text()}\n\n[의견 · 다수결]\n{opinion_text()}\n\n"
-            f"[소액 계좌]\n{small_text()}\n\n[달러 그리드]\n{grid_text()}\n\n[예상]\n{expected_text()}\n\n[예상 금액]\n{projection_text()}\n\n[코드이터]\n{codeeater_text()}\n\n모두 가상 계좌 기준이에요. 물어보시려면 '관리자 ...'로 시작해서 보내 주세요.")
+            f"[소액 계좌]\n{small_text()}\n\n[소액+그리드]\n{combo_text()}\n\n[달러 그리드]\n{grid_text()}\n\n[예상]\n{expected_text()}\n\n[예상 금액]\n{projection_text()}\n\n[코드이터]\n{codeeater_text()}\n\n모두 가상 계좌 기준이에요. 물어보시려면 '관리자 ...'로 시작해서 보내 주세요.")
 
 
 HELP = ("제가 답할 수 있는 건 이래요. '관리자'로 시작해서 보내 주세요.\n• 관리자 결과 / 성적 / 현황\n• 관리자 문제 있어?\n• 관리자 의견 (다수결 추천)\n• 관리자 예상 / 관리자 예상 금액 (3개월 뒤 자산)\n• 관리자 코드이터\n• 관리자 보고 (총괄 보고)\n• 관리자 복구 (문제를 제가 고칠 수 있는 만큼 고쳐요)\n• 관리자 그리드 / 관리자 그리드 설정 기준=1400 간격=5 수량=100 (달러 그리드 테스트 계좌)\n그 밖의 질문은 Ollama 가 자료를 보고 대답해요.")
@@ -197,11 +197,11 @@ def grid_text():
 def grid_set(q):
     """'그리드 설정 기준=1400 간격=5 수량=100' 형태의 말을 설정으로 바꿔요."""
     import re
-    import fx_grid
+    import usd_grid
     pairs = dict(re.findall(r"([가-힣A-Za-z_]+)\s*[=:]\s*([0-9.,]+)", q))
     if not pairs:
         return "바꿀 값을 알려 주세요. 예) 관리자 그리드 설정 기준=1400 간격=5 수량=100 (쓸 수 있는 것: 기준, 간격, 수량, 아래, 위, 예산, 매수비용, 매도비용)"
-    ok, msg = fx_grid.set_cfg(pairs)
+    ok, msg = usd_grid.set_cfg(pairs)
     return msg
 
 
@@ -210,10 +210,19 @@ def small_text():
     if not v:
         return "소액 계좌 기록이 아직 없어요 (장 마감 후 점검이 한 번 돌면 생겨요)."
     held = ", ".join(f"{p['name']} {p['qty']}주" for p in v["positions"]) or "없음"
-    t = (f"소액 계좌(100만원 + 평일 2만원씩): 누적 입금 {won(v['deposited'])}, 평가금액 {won(v['equity'])}, 수익 {v['profit']:+,}원({v['return_pct']:+.2f}%), 현금 {won(v['cash'])}. 보유: {held}.")
+    t = (f"소액 계좌(500만원 + 매일 3만원씩): 누적 입금 {won(v['deposited'])}, 평가금액 {won(v['equity'])}, 수익 {v['profit']:+,}원({v['return_pct']:+.2f}%), 현금 {won(v['cash'])}. 보유: {held}.")
     if v.get("skipped"):
         t += " 최근 못 산 종목: " + ", ".join(s["name"] for s in v["skipped"][:3]) + " (1주 값이 종목당 예산보다 커서)."
     return t
+
+
+def combo_text():
+    v = _load("combo_view.json", None)
+    if not v:
+        return "소액+그리드 계좌 기록이 아직 없어요 (장 마감 후 점검이 한 번 돌면 생겨요)."
+    g = v.get("grid") or {}
+    return (f"소액+그리드 계좌(500만원 + 매일 3만원, 그리드 {round((v.get('grid_share') or 0) * 100)}%): 누적 입금 {won(v['deposited'])}, 평가금액 {won(v['equity'])}, "
+            f"수익 {v['profit']:+,}원({v['return_pct']:+.2f}%). 주식 {v['stock']['profit']:+,}원, 그리드 {g.get('profit', 0):+,}원.")
 
 
 def projection_text():
@@ -345,13 +354,13 @@ def _run_py_args(args, timeout):
 
 # 하임님이 '복구' 라고 말하면 해도 되는 조치만 모아 둔 목록 (코드나 설정, 매매 규칙은 절대 바꾸지 않아요)
 def fix_grid():
-    return _run_py("fx_grid.py", 300)
+    return _run_py("usd_grid.py", 300)
 
 
 FIXES = {
     "stale:latest": ("본 전략 점검(main.py)을 한 번 다시 실행", fix_main),
     "ollama": ("Ollama 를 켜기 (ollama serve)", fix_ollama),
-    "stale:grid": ("달러 그리드 계좌 갱신(fx_grid.py)을 한 번 실행", fix_grid),
+    "stale:grid": ("달러 그리드 계좌 갱신(usd_grid.py)을 한 번 실행", fix_grid),
     "ce_apply": ("코드이터 주간 적용(codeeater.py --apply)을 지금 실행 (본 전략은 바뀌지 않고, 코드이터 버전 선택만 해요)", fix_apply),
 }
 
@@ -433,6 +442,10 @@ def snapshot():
         tests["small"] = {"updated": sv.get("updated"), "start_date": sv.get("start_date"), "deposited": sv.get("deposited"), "equity": sv.get("equity"),
                           "profit": sv.get("profit"), "return_pct": sv.get("return_pct"), "cash": sv.get("cash"), "pos": len(sv.get("positions") or []),
                           "skipped": [s.get("name") for s in (sv.get("skipped") or [])[:3]], "trend": [r.get("return_pct") for r in (sv.get("history") or [])[-30:]]}
+    cv = _load("combo_view.json", None)
+    if cv:
+        tests["combo"] = {"updated": cv.get("updated"), "start_date": cv.get("start_date"), "deposited": cv.get("deposited"), "equity": cv.get("equity"),
+                          "profit": cv.get("profit"), "return_pct": cv.get("return_pct"), "trend": [r.get("return_pct") for r in (cv.get("history") or [])[-30:]]}
     gv = _load("fx_grid_view.json", None)
     if gv:
         tests["grid"] = {"updated": gv.get("updated"), "start_date": gv.get("start_date"), "rate": gv.get("rate"), "state": gv.get("state"), "equity": gv.get("equity"),
@@ -571,8 +584,9 @@ TOPICS = [
     ("백테스트·격차", ("백테스트", "단순 보유", "단순보유", "격차", "전략", "낙폭", "승률", "연환산"), backtest_text, "백테스트 자료는 python backtest.py 로 만들어져요 (보통 .\\update_all.bat 이 같이 해줘요)."),
     ("가격 예측", ("예측", "적중", "방향", "오차"), forecast_text, "예측 채점은 장중 감시(5분·1시간)와 16:00 점검(하루)이 쌓아요. 시간이 지나야 채점 건수가 늘어요."),
     ("파인튜닝·학습", ("파인튜닝", "학습", "ft", "데이터", "모델", "팁"), finetune_text, "학습 기록은 코드이터가 만들어요. python codeeater.py --status 로 확인할 수 있어요."),
-    ("소액 계좌", ("소액", "작은 계좌", "2만원", "매일 입금", "입금"), small_text, "소액 계좌 자료는 장 마감 후 점검(main.py)이 만들어요. 한 번도 안 돌았다면 python main.py 를 장 마감 후에 실행해 주세요."),
-    ("달러 그리드", ("그리드", "환율", "달러"), grid_text, "달러 그리드 자료는 python fx_grid.py 가 만들어요. 한 번 실행하면 생겨요."),
+    ("소액+그리드 계좌", ("소액+그리드", "소액 그리드", "통합 계좌"), combo_text, "소액+그리드 자료는 장 마감 후 점검(main.py)이 만들어요."),
+    ("소액 계좌", ("소액", "작은 계좌", "2만원", "3만원", "매일 입금", "입금"), small_text, "소액 계좌 자료는 장 마감 후 점검(main.py)이 만들어요. 한 번도 안 돌았다면 python main.py 를 장 마감 후에 실행해 주세요."),
+    ("달러 그리드", ("그리드", "환율", "달러"), grid_text, "달러 그리드 자료는 python usd_grid.py 가 만들어요. 한 번 실행하면 생겨요."),
     ("거래 내역", ("거래", "매수", "매도", "체결", "샀", "팔았"), trades_text, "아직 거래 기록이 없어요."),
     ("작업 상태", ("작업", "스케줄", "돌고", "실행", "상태"), tasks_text, "작업 상태는 각 작업이 한 번 돌아야 기록돼요."),
     ("전략 설정", ("설정", "손절", "추적", "이동평균", "이평", "조건", "규칙"), settings_text, "설정 자료는 평일 16:00 점검(main.py)이 만들어요."),
@@ -612,7 +626,7 @@ INTENTS = [
     ("보고", ("보고", "총괄", "요약", "브리핑")),
     ("도움", ("도움", "help", "명령", "뭐 할 수", "뭘 할 수", "사용법")),
 ]
-SECTION = {"그리드": grid_text, "소액": small_text, "금액": projection_text, "복구": fix_text, "문제": problems_text, "결과": results_text, "의견": opinion_text, "예상": expected_text, "코드이터": codeeater_text, "보고": report_text, "도움": lambda: HELP}
+SECTION = {"그리드": grid_text, "소액그리드": combo_text, "소액": small_text, "금액": projection_text, "복구": fix_text, "문제": problems_text, "결과": results_text, "의견": opinion_text, "예상": expected_text, "코드이터": codeeater_text, "보고": report_text, "도움": lambda: HELP}
 
 
 def free_answer(q):
