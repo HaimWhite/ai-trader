@@ -1,28 +1,28 @@
 {
  "005930": {
   "ok": true,
-  "yield_pct": 3.22,
+  "yield_pct": 3.31,
   "annual": 5913.0,
   "last_date": "2026-09-29",
   "currency": "KRW"
  },
  "000660": {
   "ok": true,
-  "yield_pct": 1.92,
+  "yield_pct": 2.0,
   "annual": 22625.0,
   "last_date": "2026-11-27",
   "currency": "KRW"
  },
  "035420": {
   "ok": true,
-  "yield_pct": 1.66,
+  "yield_pct": 1.7,
   "annual": 2630.0,
   "last_date": "2026-02-26",
   "currency": "KRW"
  },
  "005380": {
   "ok": true,
-  "yield_pct": 3.06,
+  "yield_pct": 3.22,
   "annual": 10000.0,
   "last_date": "2026-11-27",
   "currency": "KRW"
@@ -42,14 +42,14 @@
  },
  "000270": {
   "ok": true,
-  "yield_pct": 6.1,
+  "yield_pct": 6.24,
   "annual": 6800.0,
   "last_date": "2026-03-24",
   "currency": "KRW"
  },
  "068270": {
   "ok": true,
-  "yield_pct": 0.34,
+  "yield_pct": 0.32,
   "annual": 714.29,
   "last_date": "2025-12-29",
   "currency": "KRW"
@@ -70,35 +70,35 @@
  },
  "012330": {
   "ok": true,
-  "yield_pct": 1.41,
+  "yield_pct": 1.44,
   "annual": 6500.0,
   "last_date": "2026-08-07",
   "currency": "KRW"
  },
  "033780": {
   "ok": true,
-  "yield_pct": 4.15,
+  "yield_pct": 4.14,
   "annual": 6600.0,
   "last_date": "2026-08-20",
   "currency": "KRW"
  },
  "032830": {
   "ok": true,
-  "yield_pct": 1.91,
+  "yield_pct": 1.93,
   "annual": 5300.0,
   "last_date": "2025-12-29",
   "currency": "KRW"
  },
  "086280": {
   "ok": true,
-  "yield_pct": 2.47,
+  "yield_pct": 2.6,
   "annual": 5800.0,
   "last_date": "2026-03-30",
   "currency": "KRW"
  },
  "015760": {
   "ok": true,
-  "yield_pct": 5.66,
+  "yield_pct": 5.65,
   "annual": 1542.0,
   "last_date": "2025-12-29",
   "currency": "KRW"
@@ -138,7 +138,7 @@
  },
  "058470": {
   "ok": true,
-  "yield_pct": 1.52,
+  "yield_pct": 1.55,
   "annual": 800.0,
   "last_date": "2025-12-29",
   "currency": "KRW"

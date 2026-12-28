@@ -58,8 +58,8 @@
   "NVDA": {
     "date": "2026-12-28",
     "result": {
-      "score": 1,
-      "summary": "호재 키워드 발견: 자사주 매입",
+      "score": -1,
+      "summary": "악재 키워드 발견: 급락",
       "ok": true
     }
   },
@@ -75,23 +75,23 @@
     "date": "2026-12-28",
     "result": {
       "score": -1,
-      "summary": "악재 키워드 발견: 폭락",
+      "summary": "악재 키워드 발견: 목표주가 하향",
       "ok": true
     }
   },
   "000660": {
     "date": "2026-12-28",
     "result": {
-      "score": 0,
-      "summary": "특이한 키워드 없음",
+      "score": -1,
+      "summary": "악재 키워드 발견: 급락",
       "ok": true
     }
   },
   "207940": {
     "date": "2026-12-28",
     "result": {
-      "score": -1,
-      "summary": "악재 키워드 발견: 급락",
+      "score": 0,
+      "summary": "특이한 키워드 없음",
       "ok": true
     }
   },
@@ -106,16 +106,16 @@
   "086280": {
     "date": "2026-12-28",
     "result": {
-      "score": 0,
-      "summary": "특이한 키워드 없음",
+      "score": -2,
+      "summary": "큰 악재 키워드 발견: 실적 쇼크",
       "ok": true
     }
   },
   "035420": {
     "date": "2026-12-28",
     "result": {
-      "score": -1,
-      "summary": "악재 키워드 발견: 폭락",
+      "score": 0,
+      "summary": "특이한 키워드 없음",
       "ok": true
     }
   },
@@ -130,16 +130,16 @@
   "032830": {
     "date": "2026-12-28",
     "result": {
-      "score": 0,
-      "summary": "특이한 키워드 없음",
+      "score": -1,
+      "summary": "악재 키워드 발견: 제재",
       "ok": true
     }
   },
   "TSLA": {
     "date": "2026-12-28",
     "result": {
-      "score": 1,
-      "summary": "호재 키워드 발견: 사상 최대",
+      "score": 0,
+      "summary": "특이한 키워드 없음",
       "ok": true
     }
   },
@@ -154,16 +154,16 @@
   "NFLX": {
     "date": "2026-12-28",
     "result": {
-      "score": -1,
-      "summary": "악재 키워드 발견: 소송",
+      "score": 0,
+      "summary": "특이한 키워드 없음",
       "ok": true
     }
   },
   "015760": {
     "date": "2026-12-28",
     "result": {
-      "score": 0,
-      "summary": "특이한 키워드 없음",
+      "score": -1,
+      "summary": "악재 키워드 발견: 목표주가 하향",
       "ok": true
     }
   },
@@ -186,8 +186,8 @@
   "000270": {
     "date": "2026-12-28",
     "result": {
-      "score": 0,
-      "summary": "특이한 키워드 없음",
+      "score": -1,
+      "summary": "악재 키워드 발견: 급락",
       "ok": true
     }
   },
@@ -195,15 +195,15 @@
     "date": "2026-12-28",
     "result": {
       "score": 0,
-      "summary": "최근 3일간 관련 뉴스가 없습니다.",
+      "summary": "특이한 키워드 없음",
       "ok": true
     }
   },
   "012330": {
     "date": "2026-12-28",
     "result": {
-      "score": 0,
-      "summary": "특이한 키워드 없음",
+      "score": -1,
+      "summary": "악재 키워드 발견: 급락",
       "ok": true
     }
   },
@@ -226,8 +226,8 @@
   "005380": {
     "date": "2026-12-28",
     "result": {
-      "score": -1,
-      "summary": "악재 키워드 발견: 실적 부진",
+      "score": -2,
+      "summary": "큰 악재 키워드 발견: 실적 쇼크",
       "ok": true
     }
   },

@@ -305,23 +305,8 @@
     "return_pct": -5.14
   },
   {
-    "date": "2026-12-25",
-    "equity": 19017059,
-    "return_pct": -4.91
-  },
-  {
-    "date": "2026-12-26",
-    "equity": 19017059,
-    "return_pct": -4.91
-  },
-  {
-    "date": "2026-12-27",
-    "equity": 19017059,
-    "return_pct": -4.91
-  },
-  {
     "date": "2026-12-28",
-    "equity": 19009059,
-    "return_pct": -4.95
+    "equity": 18944059,
+    "return_pct": -5.28
   }
 ]

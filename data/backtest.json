@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-28 09:07:07",
+  "generated_at": "2026-12-24 19:16:07",
   "period": [
     "2016-06-17",
-    "2026-12-28"
+    "2026-12-24"
   ],
   "strategy": {
-    "final": 206608843,
-    "total_return": 943.23,
-    "cagr": 24.94,
+    "final": 206667228,
+    "total_return": 943.53,
+    "cagr": 24.98,
     "mdd": -30.38
   },
   "benchmark": {
-    "final": 314312279,
-    "total_return": 1471.56,
-    "cagr": 29.9,
+    "final": 315102902,
+    "total_return": 1475.51,
+    "cagr": 29.97,
     "mdd": -44.06
   },
   "settings": "20일/120일 이동평균 · 손절 -7% · 추적 손절 20% · 갭 잦은 종목 건너뜀(7%x3회) · 동시 보유 10종목",
@@ -90,10 +90,10 @@
     },
     {
       "year": 2026,
-      "strategy": 20.1,
-      "benchmark": -19.0,
+      "strategy": 20.2,
+      "benchmark": -18.8,
       "kospi": 24.5,
-      "nasdaq": 8.4
+      "nasdaq": 7.7
     }
   ],
   "trades": [
@@ -2413,18 +2413,11 @@
       "pnl": -3169131,
       "pct": -15.41,
       "why": "손절"
-    },
-    {
-      "date": "2026-12-28",
-      "name": "애플",
-      "pnl": -114538,
-      "pct": -0.55,
-      "why": "하락 추세"
     }
   ],
-  "trade_count": 332,
-  "win_rate": 32.5,
-  "avg_trade_pct": 10.77,
+  "trade_count": 331,
+  "win_rate": 32.6,
+  "avg_trade_pct": 10.8,
   "by_symbol": {
     "삼성전자": {
       "trades": 12,
@@ -2537,9 +2530,9 @@
       "pnl": 36968147
     },
     "애플": {
-      "trades": 12,
-      "win_rate": 41.7,
-      "pnl": 326996
+      "trades": 11,
+      "win_rate": 45.5,
+      "pnl": 441534
     },
     "마이크로소프트": {
       "trades": 10,
@@ -21669,17 +21662,10 @@
     },
     {
       "date": "2026-12-24",
-      "strategy": 207002306,
-      "benchmark": 316044142,
-      "kospi": 53715880,
-      "nasdaq": 104939030
-    },
-    {
-      "date": "2026-12-28",
-      "strategy": 206608843,
-      "benchmark": 314312279,
-      "kospi": 53715880,
-      "nasdaq": 104939030
+      "strategy": 206667228,
+      "benchmark": 315102902,
+      "kospi": 53738712,
+      "nasdaq": 104279954
     }
   ]
 }
