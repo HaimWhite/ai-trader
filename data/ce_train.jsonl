@@ -3526,3 +3526,9 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ppaanngggg/ParadoxTrading)", "output": "탐색 시 다중 시장 데이터를 병렬 처리하여 속도를 개선할 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ppaanngggg/ParadoxTrading)", "output": "탐색 시 전략의 손절 수준을 자동 조정하는 알고리즘을 도입하여 탐색 효율을 높일 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: duolaAmengweb3/clawquant-trader)", "output": "매매 규칙의 파라미터 조합을 더 효율적으로 탐색하기 위해 랜덤 서치 또는 베이지안 최적화를 추가하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: haoge10241024/Cryptocurrency-Quantitative-Trading-System)", "output": "탐색 시 다양한 전략 파라미터 조합을 자동으로 생성하여 테스트하는 기능을 추가하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: LamNgo1/cma-meta-algorithm)", "output": "다양한 데이터셋과 타임/스텝 기반의 벤치마크 클래스를 활용해 전략 탐색 시 다양한 조건을 시뮬레이션할 수 있도록 확장하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: WISEPLAT/backtrader_binance)", "output": "다중 타이머프레임을 사용하여 전략을 동시에 테스트하여 보다 포괄적인 성능 평가를 수행하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: WISEPLAT/backtrader_binance)", "output": "다양한 지표 조합을 시도해 보세요. 예를 들어, RSI와 MACD를 함께 사용하여 신호를 생성해 보는 것이 전략 탐색에 유용합니다.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: idanya/algo-trader)", "output": "탐색 시 전략의 매매 신호를 기준으로 주식 종목을 필터링하여 탐색 범위를 줄이는 방식을 도입하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: idanya/algo-trader)", "output": "탐색 시 전략의 매매 신호 발생 조건을 동적으로 조정하여 다양한 전략 변형을 시도해 보세요.", "score": 70.0}
