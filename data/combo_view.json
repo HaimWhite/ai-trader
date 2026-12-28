@@ -1,0 +1,57 @@
+{
+  "updated": "2026-12-28 19:11",
+  "start_date": "2026-12-28",
+  "start_cash": 5000000,
+  "daily": 30000,
+  "grid_share": 0.3,
+  "deposited": 5000000,
+  "equity": 5000000,
+  "profit": 0,
+  "return_pct": 0.0,
+  "stock": {
+    "deposited": 3500000,
+    "equity": 3500000,
+    "profit": 0,
+    "return_pct": 0.0,
+    "cash": 3500000,
+    "positions": [],
+    "skipped": [],
+    "trades": [],
+    "max_positions": 10
+  },
+  "grid": {
+    "budget": 1500000,
+    "equity": 1500000,
+    "profit": 0,
+    "realized": 0,
+    "unrealized": 0,
+    "round_trips": 0,
+    "usd": 0.0,
+    "rate": 1339.83,
+    "state": "범위 안",
+    "lots": [],
+    "cfg": {
+      "base": 1340,
+      "step": 5,
+      "qty": 7,
+      "levels_down": 20,
+      "levels_up": 20,
+      "budget": 1500000,
+      "buy_cost": 0.5,
+      "sell_cost": 0.5
+    },
+    "range": [
+      1240,
+      1440
+    ],
+    "trades": []
+  },
+  "history": [
+    {
+      "date": "2026-12-28",
+      "equity": 5000000,
+      "deposited": 5000000,
+      "return_pct": 0.0
+    }
+  ]
+}
