@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 06:13",
+  "updated": "2026-12-29 07:23",
   "start_date": "2026-12-29",
   "start_cash": 5000000,
   "daily": 30000,
@@ -27,22 +27,22 @@
     "unrealized": 0,
     "round_trips": 0,
     "usd": 0.0,
-    "rate": 1338.61,
+    "rate": 1338.71,
     "state": "범위 안",
     "lots": [],
     "cfg": {
       "base": 1340,
       "step": 5,
-      "qty": 22,
-      "levels_down": 16,
-      "levels_up": 16,
+      "qty": 37,
+      "levels_down": 10,
+      "levels_up": 9,
       "budget": 1000000,
       "buy_cost": 0.5,
       "sell_cost": 0.5
     },
     "range": [
-      1260,
-      1420
+      1290,
+      1385
     ],
     "trades": []
   },

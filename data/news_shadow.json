@@ -23378,5 +23378,45 @@
   "ollama": -1,
   "summary": "이차전지 계약 취소 우려와 주가 하락 악재",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2026-12-29",
+  "code": "NFLX",
+  "name": "넷플릭스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "광고 규제 완화와 신작 기대감 등 호재와 악재가 혼재된 중립적 소식",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2026-12-29",
+  "code": "NFLX",
+  "name": "넷플릭스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "광고 규제 완화와 신작 기대감 있지만, 해외 시장 부진 우려로 판단 불확실",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2026-12-29",
+  "code": "NFLX",
+  "name": "넷플릭스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "광고 규제 완화와 신작 기대감 등 호재와 악재가 혼재된 중립적 소식",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2026-12-29",
+  "code": "NFLX",
+  "name": "넷플릭스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "광고 규제 완화와 신작 기대감 등 호재와 악재가 혼재된 중립적 소식",
+  "model": "codeeater:latest"
  }
 ]

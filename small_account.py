@@ -55,6 +55,31 @@ def credit_deposits(acct, today):
     return n
 
 
+def sweep(broker, prices, infos, pending, blocked, reserve):
+    """남는 돈 투자: 정수 주로 사고 남은 돈(잔돈)과 못 산 종목 자리의 돈을, 이미 들고 있고 팔 신호가 없는 종목에 1주씩 더 사서 굴려요.
+    가장 비중이 작은 종목부터 1주씩 사요. 내일 체결될 매수 예약 몫(reserve)은 남겨 둬요. 들고 있는 종목이 없으면(시장이 약할 때) 현금으로 둬요."""
+    acct = broker.account
+    n = 0
+    while n < 3000:
+        cands = []
+        for code, pos in acct["positions"].items():
+            if code not in prices or pending.get(code, {}).get("side") == "SELL" or code in blocked:
+                continue
+            if infos.get(code, {}).get("signal") == "SELL":
+                continue
+            price = round(prices[code] * (1 + config.SLIPPAGE_RATE))
+            if price * (1 + config.fee_rate(code)) + 1 <= acct["cash"] - reserve:
+                cands.append((pos["qty"] * prices[code], code, pos["name"]))
+        if not cands:
+            break
+        cands.sort()
+        _, code, name = cands[0]
+        if not broker.buy_qty(code, name, prices[code], 1, "남는 돈 투자"):
+            break
+        n += 1
+    return n
+
+
 def run(frames, prices, infos, breadth, weak_market, trading_allowed, tag="small", start=None):
     if not trading_allowed:   # 장중 점검에서는 매매·입금 없이 지나가요 (본 전략과 같은 규칙)
         return None
@@ -123,6 +148,10 @@ def run(frames, prices, infos, breadth, weak_market, trading_allowed, tag="small
                 new_pending[code] = {"side": pend[0], "reason": pend[1], "name": config.SYMBOLS[code], "rank": info.get("rank", 0),
                                      "date": df.index[-1].strftime("%Y-%m-%d"), "created": now.strftime("%Y-%m-%d %H:%M:%S")}
         acct["pending"] = new_pending
+        reserve = sum(budget for o in new_pending.values() if o["side"] == "BUY")
+        swept = sweep(broker, prices, infos, new_pending, blocked, reserve)
+        if swept:
+            print(f"남는 돈 투자: {swept}주 추가 매수 (현금 {acct['cash']:,.0f}원 남음)")
     finally:
         config.MAX_POSITIONS = keep_mp
     equity = broker.equity(prices)
@@ -150,7 +179,7 @@ def write_view(broker, prices, equity, added=0):
     _write_json(config.DATA_DIR / ("small_view.json" if broker.tag == "small" else f"{broker.tag}_stock_view.json"), view)
 
 
-GRID_LOT_WON = getattr(config, "COMBO_GRID_LOT_WON", 30_000)   # 소액+그리드 계좌에서 한 칸(1회)에 사는 금액 (약 3만원어치 달러)
+GRID_LOTS = getattr(config, "COMBO_GRID_LOTS", 20)   # 소액+그리드 계좌의 그리드가 동시에 살 수 있는 칸 수 (그리드 예산을 이 칸 수로 나눠 한 칸 금액을 정해요, 예비자금 없음)
 GRID_SHARE = getattr(config, "COMBO_GRID_SHARE", 0.2)   # 소액+그리드 계좌에서 처음 자금 중 그리드에 떼어 두는 비율
 
 
@@ -160,7 +189,7 @@ def run_combo(frames, prices, infos, breadth, weak_market, trading_allowed):
     import usd_grid
     g0 = int(START_CASH * GRID_SHARE)
     eq = run(frames, prices, infos, breadth, weak_market, trading_allowed, tag="combo", start=START_CASH - g0)
-    usd_grid.run("combo", {"budget": g0, "lot_won": GRID_LOT_WON})
+    usd_grid.run("combo", {"budget": g0, "lots": GRID_LOTS})
     sv = _read_json(config.DATA_DIR / "combo_stock_view.json", None)
     gv = _read_json(config.DATA_DIR / "combo_fx_grid_view.json", None)
     if not sv:

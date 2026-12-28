@@ -161,14 +161,16 @@ def _run(tag, over):
     if over and not CFG_FILE.exists():   # 별도 계좌의 첫 시작 설정
         c = dict(DEFAULT_CFG)
         o = dict(over)
-        lot = o.pop("lot_won", None)     # 한 칸에 사는 금액(원): 그 금액어치 달러로 수량을 정하고, 예산을 다 쓸 수 있게 칸 수를 맞춰요 (남는 돈이 거의 없게)
+        lots = o.pop("lots", None)       # 동시에 살 수 있는 칸 수: 그 칸 수만큼 한꺼번에 사도 예산 안에 들어오고, 예산이 거의 다 쓰이게(예비자금 없이) 수량을 정해요
         c.update(o)
-        if lot:
+        if lots:
             rate = bars[-1][4]
-            c["qty"] = max(1, round(lot / rate))
-            n = max(2, int(c["budget"] // (c["qty"] * (rate + c["buy_cost"]))))
+            n = max(2, int(lots))
             c["levels_down"] = n // 2
             c["levels_up"] = n - 1 - c["levels_down"]
+            c["base"] = int(round(rate / c["step"]) * c["step"])
+            total = sum(c["base"] + k * c["step"] + c["buy_cost"] for k in range(-c["levels_down"], c["levels_up"] + 1))
+            c["qty"] = max(1, int(c["budget"] // total))
         _write(CFG_FILE, c)
     cfg = load_cfg()
     st = _read(STATE_FILE, None)
