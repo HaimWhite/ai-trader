@@ -84,12 +84,13 @@ def propose_rules(ctx):
     if ctx["기록일수"] < 10:
         return {}, "기록이 아직 적어서 판단하기 이릅니다."
     if dd <= -10:
-        changes["TRAIL_STOP_PCT"] = cur["TRAIL_STOP_PCT"] - 0.03
+        if "TRAIL_STOP_PCT" in cur:
+            changes["TRAIL_STOP_PCT"] = cur["TRAIL_STOP_PCT"] - 0.03
         changes["MAX_POSITIONS"] = cur["MAX_POSITIONS"] - 1
         why.append(f"최고 자산 대비 {dd:.1f}% 내려와 방어를 강화합니다.")
     elif dd >= -3:
         for k in ("TRAIL_STOP_PCT", "MAX_POSITIONS", "STOP_LOSS_PCT", "GAP_DAYS"):
-            if cur[k] != base[k]:
+            if k in cur and cur[k] != base[k]:
                 step = config.TUNABLE[k][2]
                 changes[k] = cur[k] + step if base[k] > cur[k] else cur[k] - step
         if changes:
@@ -251,7 +252,7 @@ def test_proposal():
         if e["status"] == "pending":
             e["status"] = "superseded"
     entry = {"id": len(log) + 1, "time": datetime.now().strftime("%Y-%m-%d %H:%M"), "engine": "test",
-             "changes": {"TRAIL_STOP_PCT": {"from": cur["TRAIL_STOP_PCT"], "to": cur["TRAIL_STOP_PCT"]}},
+             "changes": {(k := next(iter(cur))): {"from": cur[k], "to": cur[k]}},
              "reason": "시험용 제안입니다. 승인해도 실제 설정은 바뀌지 않아요.", "status": "pending"}
     log.append(entry)
     _write(LOG, log)

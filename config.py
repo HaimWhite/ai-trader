@@ -99,7 +99,7 @@ US_FEE_RATE = 0.0025    # 미국 주식 수수료 0.25% (증권사마다 다름,
 US_FX_COST = 0.001      # 환전 비용(환율 스프레드) 0.1% (매수/매도 각각, 증권사·우대 조건마다 다름)
 # 미국 주식은 매도 거래세가 없지만, 연간 양도소득세(수익의 22%, 연 250만 원 공제)는 반영하지 않았습니다.
 
-MAX_POSITIONS = 10       # 동시에 보유할 최대 종목 수. 종목당 투자 한도 = 총자산 ÷ 이 값
+MAX_POSITIONS = 5       # 동시에 보유할 최대 종목 수. 종목당 투자 한도 = 총자산 ÷ 이 값
 
 
 def is_us(code):
@@ -128,7 +128,8 @@ LONG_MAS = None         # 예: (60, 90, 120) -> 단기선을 이 장기선들과
 LONG_RULE = "all"       # "all": 모든 장기선 위일 때만 상승 / "majority": 절반 넘게 위 / "any": 하나라도 위
 SHOW_MAS = (60, 90, 120)   # 대시보드·판단표에 참고용으로 보여줄 장기선 (매매에 쓰는지와는 별개)
 STOP_LOSS_PCT = -0.07   # 매입가 대비 -7% 이하이면 손절
-TRAIL_STOP_PCT = 0.20   # 추적 손절: 매수 후 최고가 대비 이 비율만큼 내려오면 매도 (끄려면 None)
+TRAIL_OFF = True        # True: 추적 손절을 모든 곳(본 전략, 코드이터 V, 소액 계좌, 자동 조정)에서 끔 (2026-12-29: 편향 없는 목록 시험에서 근거가 약해서). 다시 쓰려면 False 로 바꾸고 아래 값을 쓰세요
+TRAIL_STOP_PCT = None if TRAIL_OFF else 0.20   # 추적 손절: 매수 후 최고가 대비 이 비율만큼 내려오면 매도 (끄려면 None)
 
 # 백테스트 설정
 BACKTEST_START = "2016-01-01"   # 백테스트 시작일 (예전 2021-01-01 에서 5년 늘렸어요)
@@ -166,6 +167,7 @@ OLLAMA_TRADER_TIMEOUT = 180
 OLLAMA_TRADER_MODELS = ["qwen3:8b", "codeeater:latest", "codeeater-trader:latest", "codeeater-ft:latest"]  # 세 번째는 코드이터가 만든 두뇌(M) 모델이에요. 아직 없으면 건너뛰어요.   # 모델마다 별도 가상 계좌로 매매해서 대시보드에서 비교해요 (모델 이름은 ollama list 와 똑같이)
 AI_V_MODELS = ["codeeater-trader:latest", "codeeater-ft:latest"]   # 'V+모델' 계좌: 코드이터 V 의 단기선·장기선 조건을 통과한 종목만 사야 하고, 그 안에서 이 모델이 고르고 팔아요 (V+M, V+FT)
 AI_R_MODELS = ["qwen3:8b", "codeeater-trader:latest", "codeeater-ft:latest"]   # 'R' 계좌(리서치 요약을 참고해서 매매): Ollama+R, M+R, FT+R. 설치된 모델만 돌아요. 비교용이라 본 전략·기존 계좌와는 무관해요
+AI_VR_MODELS = ["qwen3:8b", "codeeater-trader:latest", "codeeater-ft:latest"]   # 'V+R' 계좌: V 의 상승 추세 종목만 사야 하고(V+), 질문에 리서치 요약(R)도 붙여서 이 모델이 고르고 팔아요 (V+R(일반 Ollama), V+M+R, V+FT+R). 비워 두면([]) 안 만들어요
 AI_BT_VPLUS = True   # False 로 바꾸면 자동 백테스트에서 V+ 계열(V+M, V+FT)을 빼요
 AI_BT_MODELS = ["qwen3:8b", "codeeater:latest", "codeeater-trader:latest", "codeeater-ft:latest"]   # AI 모델별 백테스트(ai_backtest.py) 대상: Ollama, 코드이터, M, FT. 매주 금요일 판단
 DART_DAYS = 7   # R 리서치가 읽는 공시 기간(일)
@@ -196,6 +198,8 @@ TUNABLE = {   # 항목: (최소, 최대, 한 번에 바꿀 수 있는 최대 폭
     "MAX_POSITIONS": (3, 7, 1),
     "GAP_DAYS": (2, 5, 1),
 }
+if TRAIL_OFF:   # 추적 손절을 끈 동안에는 자동 조정이 건드리지 않아요
+    TUNABLE.pop("TRAIL_STOP_PCT")
 ADVISOR_ENGINE = "auto"            # "claude"(API 사용, 유료) / "rules"(무료, 정해진 규칙) / "auto"(키가 있으면 claude, 없으면 rules)
 ADVISOR_MODEL = "claude-sonnet-5-5"
 ADVISOR_AUTO_APPLY = False         # True 로 바꾸면 제안을 승인 없이 바로 적용합니다 (권장하지 않음)
@@ -228,10 +232,11 @@ def _apply_live_override():
         return
     try:
         d = json.load(open(p, encoding="utf-8"))
-        s, l, sl, tr = int(d["SHORT_MA"]), int(d["LONG_MA"]), float(d["STOP_LOSS_PCT"]), float(d["TRAIL_STOP_PCT"])
+        s, l, sl = int(d["SHORT_MA"]), int(d["LONG_MA"]), float(d["STOP_LOSS_PCT"])
+        tr = None if (globals().get("TRAIL_OFF") or d.get("TRAIL_STOP_PCT") is None) else float(d["TRAIL_STOP_PCT"])
     except Exception:
         return
-    if 3 <= s < l <= 250 and -0.15 <= sl <= -0.02 and 0.05 <= tr <= 0.40 and not globals().get("LONG_MAS"):
+    if 3 <= s < l <= 250 and -0.15 <= sl <= -0.02 and (tr is None or 0.05 <= tr <= 0.40) and not globals().get("LONG_MAS"):
         globals().update(SHORT_MA=s, LONG_MA=l, STOP_LOSS_PCT=sl, TRAIL_STOP_PCT=tr)
 
 

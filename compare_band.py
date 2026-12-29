@@ -35,7 +35,7 @@ def main():
     base = live_options()
     st = f"-{stop * 100:.0f}%"
     cases = {
-        f"지금 방식 (손절 {config.STOP_LOSS_PCT * 100:.0f}%, 추적 {config.TRAIL_STOP_PCT * 100:.0f}%)": (config.STOP_LOSS_PCT, {}),
+        f"지금 방식 (손절 {config.STOP_LOSS_PCT * 100:.0f}%, 추적 {(config.TRAIL_STOP_PCT or 0) * 100:.0f}%)": (config.STOP_LOSS_PCT, {}),
         f"손절 {st}, 익절 +{take * 100:.0f}% (재진입 금지)": (-stop, {"trail": None, "take": take, "take_block": True}),
         f"손절 {st}, 익절 +{take * 100:.0f}% (재진입 허용)": (-stop, {"trail": None, "take": take, "take_block": False}),
         f"손절 {st}만 바꿈 (익절 없음, 추적 유지)": (-stop, {}),

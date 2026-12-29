@@ -36,7 +36,7 @@ def _ai_label(path_name):
     if not s:
         return "Ollama(기본)"
     s = s[1:]
-    for pre, lab in (("v-", "V+"), ("r-", "R+")):
+    for pre, lab in (("vr-", "V+R+"), ("v-", "V+"), ("r-", "R+")):
         if s.startswith(pre):
             return lab + s[len(pre):]
     return s

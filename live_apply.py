@@ -61,7 +61,8 @@ def can_apply(g):
 
 
 def _text(g):
-    return f"{g['short']}/{g['long']}일선 · 손절 {g['stop'] * 100:.0f}% · 추적 {g['trail'] * 100:.0f}%"
+    tr = f"추적 {g['trail'] * 100:.0f}%" if g.get("trail") and not getattr(config, "TRAIL_OFF", False) else "추적손절 없음"
+    return f"{g['short']}/{g['long']}일선 · 손절 {g['stop'] * 100:.0f}% · {tr}"
 
 
 def _live_now():
@@ -72,7 +73,7 @@ def _write_override(g):
     config.DATA_DIR.mkdir(exist_ok=True)
     with open(OVERRIDE, "w", encoding="utf-8") as f:
         json.dump({"SHORT_MA": int(g["short"]), "LONG_MA": int(g["long"]), "STOP_LOSS_PCT": float(g["stop"]),
-                   "TRAIL_STOP_PCT": float(g["trail"])}, f)
+                   "TRAIL_STOP_PCT": (None if getattr(config, "TRAIL_OFF", False) or g.get("trail") is None else float(g["trail"]))}, f)
 
 
 def _pend(st, kind, v, genome, extra=""):

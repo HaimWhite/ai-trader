@@ -57,6 +57,9 @@ def _merge(a, b):
 
 
 ALL = {k: ([None] if None in GRID[k] else []) + _merge([v for v in GRID[k] if v is not None], WIDE.get(k, [])) for k in GRID}
+if getattr(config, "TRAIL_OFF", False):   # 추적 손절을 끈 동안 V 는 추적 값을 탐색하지 않아요 (모두 '없음')
+    GRID["trail"] = [None]
+    ALL["trail"] = [None]
 ALIAS = {"short_ma": "short", "long_ma": "long"}
 MA_LIST = sorted(set(ALL["short"]) | set(ALL["long"]) | {config.SHORT_MA, config.LONG_MA})
 
@@ -70,12 +73,12 @@ START_I = max(MA_LIST) + 2
 
 
 def base_genome():
-    return {"short": config.SHORT_MA, "long": config.LONG_MA, "stop": config.STOP_LOSS_PCT, "trail": config.TRAIL_STOP_PCT or 0.20,
+    return {"short": config.SHORT_MA, "long": config.LONG_MA, "stop": config.STOP_LOSS_PCT, "trail": (None if getattr(config, "TRAIL_OFF", False) else (config.TRAIL_STOP_PCT or 0.20)),
             "rsi_max": None, "breakout_n": None, "mom_min": None, "vol_max": None, "slope_up": False}
 
 
 def describe(g):
-    parts = [f"{g['short']}/{g['long']}일선", f"손절 {g['stop'] * 100:.0f}%", f"추적 {g['trail'] * 100:.0f}%"]
+    parts = [f"{g['short']}/{g['long']}일선", f"손절 {g['stop'] * 100:.0f}%", (f"추적 {g['trail'] * 100:.0f}%" if g.get("trail") and not getattr(config, "TRAIL_OFF", False) else "추적손절 없음")]
     if g.get("rsi_max"):
         parts.append(f"RSI≤{g['rsi_max']}")
     if g.get("breakout_n"):
@@ -194,6 +197,8 @@ def make_mask(g, ctx):
 
 
 def key_of(g):
+    if getattr(config, "TRAIL_OFF", False) and g.get("trail") is not None:   # 추적 손절을 끈 동안은 추적 값이 달라도 같은 설정으로 봐요
+        g = {**g, "trail": None}
     return json.dumps(g, sort_keys=True)
 
 
@@ -230,7 +235,7 @@ def evaluate(g, ctx, since_i=None):
     if since_i is None and key_of(g) in ctx["cache"]:
         return ctx["cache"][key_of(g)]
     opts = backtest.live_options()
-    opts.update(longs=None, long_rule="all", trail=g["trail"])
+    opts.update(longs=None, long_rule="all", trail=(None if getattr(config, "TRAIL_OFF", False) else g.get("trail")))
     start = START_I if since_i is None else since_i
     curve, trades = backtest.simulate(ctx["n"], ctx["data"], g["short"], g["long"], g["stop"], trade_from=start, entry_mask=make_mask(g, ctx), **opts)
     idx = ctx["idx"]

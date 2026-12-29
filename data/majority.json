@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 16:17",
+  "updated": "2026-12-29 16:24",
   "model": "다수결",
   "cash": 10254936,
   "history": [
@@ -349,14 +349,6 @@
       "held": false
     },
     {
-      "code": "012330",
-      "name": "현대모비스",
-      "score": 0.25,
-      "yes": "codeeater-ft-latest, R+codeeater-ft-latest, V+codeeater-trader-latest, V5 추세",
-      "no": "",
-      "held": false
-    },
-    {
       "code": "MSFT",
       "name": "마이크로소프트",
       "score": 0.25,
@@ -395,6 +387,14 @@
       "yes": "R+qwen3-8b, 리서치 호재",
       "no": "",
       "held": false
+    },
+    {
+      "code": "055550",
+      "name": "신한지주",
+      "score": 0.125,
+      "yes": "R+qwen3-8b, 리서치 호재",
+      "no": "",
+      "held": false
     }
   ],
   "total_weight": 16.0,
@@ -428,23 +428,23 @@
       "no": "리서치 악재"
     },
     {
+      "code": "012330",
+      "name": "현대모비스",
+      "score": 0.125,
+      "yes": "codeeater-ft-latest, V+codeeater-trader-latest, V5 추세",
+      "no": "R+codeeater-ft-latest"
+    },
+    {
       "code": "TSLA",
       "name": "테슬라",
       "score": 0.125,
       "yes": "Ollama(기본), R+codeeater-trader-latest, V+codeeater-trader-latest, V5 추세",
       "no": "V+codeeater-ft-latest, 리서치 악재"
-    },
-    {
-      "code": "NFLX",
-      "name": "넷플릭스",
-      "score": -0.125,
-      "yes": "R+codeeater-trader-latest",
-      "no": "Ollama(기본), codeeater-trader-latest, 리서치 악재"
     }
   ],
   "report": "2026-12-29 기준 합의 점수 1위는 셀트리온 (+0.44)예요. 매수선(+0.40) 이상은 1종목: 셀트리온 +0.44. 내일 시가 주문: SELL 애플, BUY 브로드컴",
   "panel": {
-    "updated": "2026-12-29 16:17",
+    "updated": "2026-12-29 16:24",
     "accounts": [
       {
         "label": "본 전략",
@@ -508,7 +508,7 @@
         "day": 0.41,
         "ret": -0.77,
         "pos": 1,
-        "pend": 1,
+        "pend": 2,
         "trades": 31,
         "last": "2026-12-29"
       },
@@ -622,9 +622,9 @@
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-29 16:16:25",
+        "time": "2026-12-29 16:24:03",
         "ok": true,
-        "note": "이번 주 3746개 시험, 후보 30개"
+        "note": "이번 주 3749개 시험, 후보 30개"
       },
       {
         "name": "main",
@@ -664,7 +664,7 @@
       },
       {
         "name": "관리자 대화",
-        "time": "2026-12-29 16:10:55",
+        "time": "2026-12-29 16:20:56",
         "ok": true,
         "note": "작동 중"
       }
@@ -672,15 +672,15 @@
     "codeeater": {
       "v": 5,
       "versions": 5,
-      "tests": 3746,
-      "rounds": 4394,
+      "tests": 3749,
+      "rounds": 4401,
       "cands": 30,
       "need": 11.9
     },
     "knowledge": {
       "tips": 80,
       "read": 287,
-      "train": 475,
+      "train": 476,
       "train_status": "",
       "m": [],
       "ft": [

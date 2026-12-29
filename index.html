@@ -188,7 +188,7 @@ const cls = n => n > 0 ? "up" : n < 0 ? "down" : "";
 const sign = n => (n > 0 ? "+" : "") + n.toFixed(2) + "%";
 const LIVE_URL = "https://raw.githubusercontent.com/HaimWhite/ai-trader/live/live.json";
 let RANGE = 365, SEL = null, D = {}, CTYPE = "line";
-let BT_SORT = {key: "pnl", dir: -1}, DIV_SORT = {key: "y", dir: -1}, HOLD_SORT = {key: "val", dir: -1}, FC_SORT = {key: "n", dir: -1};
+let BT_SORT = {key: "pnl", dir: -1}, DIV_SORT = {key: "y", dir: -1}, HOLD_SORT = {key: "val", dir: -1}, FC_SORT = {key: "n", dir: -1}, AI_SORT = {key: "ret", dir: -1}, AIH_SORT = {key: "pct", dir: -1}, CBH_SORT = {key: "pl", dir: -1}, SMH_SORT = {key: "pl", dir: -1};
 let TMH = 60;
 let GSEL = "전체", FC_H = "1d";
 
@@ -450,7 +450,7 @@ function candles(el, dates, op, hi, lo, cl, o){
 /* ---------- 화면 그리기 ---------- */
 function render(){
   const {latest, account, trades, history, prices, bt, live, div, tune, stat, indices} = D;
-  const rules = Object.assign({stop_loss_pct: -0.07, trail_pct: 0.2, short_ma: 20, long_ma: 120, max_positions: 5, long_mas: null, long_rule: "all", show_mas: [60, 90, 120]}, latest.rules || {});
+  const rules = Object.assign({stop_loss_pct: -0.07, trail_pct: null, short_ma: 20, long_ma: 120, max_positions: 5, long_mas: null, long_rule: "all", show_mas: [60, 90, 120]}, latest.rules || {});
   const multi = !!(rules.long_mas && rules.long_mas.length > 1), RULE_KO = {all: "모두", majority: "과반", any: "하나라도"};
   const longTxt = multi ? rules.long_mas.join("·") + "일선 " + RULE_KO[rules.long_rule] + " 위" : rules.long_ma + "일선 위";
   const sellTxt = multi ? rules.long_mas.join("·") + "일선 기준 상승 조건(" + RULE_KO[rules.long_rule] + " 위)을 더 이상 채우지 못함" : rules.long_ma + "일선 아래로 내려감";
@@ -830,8 +830,11 @@ function render(){
         prow("주식", st.deposited, st.equity, st.profit),
         g ? prow("달러 그리드", g.budget, g.equity, g.profit) : "",
         prow("<b>복합 합계</b>", cb.deposited, cb.equity, cb.profit)]) + (g ? `<div class="sub" style="margin-top:6px">그리드 실현 ${signWon(g.realized)} · 평가 ${signWon(g.unrealized)} · 왕복 ${g.round_trips}번</div>` : "");
-      $("cbhold").innerHTML = table(["종목", "수량", "평균 매입가", "현재가", "손익"], st.positions.map(p =>
-        `<tr><td>${esc(p.name)}</td><td>${p.qty}주</td><td>${num(p.avg)}원</td><td>${num(p.price)}원</td><td><span class="${cls(p.pnl_pct)}">${sign(p.pnl_pct)}</span></td></tr>`));
+      $("cbhold").innerHTML = !st.positions.length ? '<div class="empty">보유 종목이 없어요.</div>' : sortTable("cbholdtbl", CBH_SORT, [
+        ["name", "종목", r => `<td>${esc(r.name)}</td>`], ["qty", "수량", r => `<td>${r.qty}주</td>`], ["avg", "평균 매입가", r => `<td>${num(r.avg)}원</td>`],
+        ["price", "현재가", r => `<td>${num(r.price)}원</td>`], ["pl", "손익(원)", r => `<td class="${cls(r.pl)}">${signWon(r.pl)}</td>`], ["pct", "수익률", r => `<td class="${cls(r.pct)}">${sign(r.pct)}</td>`]],
+        st.positions.map(p => ({name: p.name, qty: p.qty, avg: p.avg, price: p.price, pl: (p.price - p.avg) * p.qty, pct: +p.pnl_pct})));
+      if(st.positions.length) bindSort("cbholdtbl", CBH_SORT);
     }
   }
   {
@@ -846,8 +849,11 @@ function render(){
         {x: hs.map(r => r.date), y: hs.map(r => r.equity), color: "var(--up)"}
       ], {fmt: v => num(v / 1e4) + "만", tip: won});
       else $("smchart").innerHTML = '<div class="empty">데이터가 2일 이상 쌓이면 그래프가 표시됩니다. (점선: 누적 입금, 실선: 평가금액)</div>';
-      $("smhold").innerHTML = table(["종목", "수량", "평균 매입가", "현재가", "평가금액", "손익"], sm.positions.map(p =>
-        `<tr><td>${esc(p.name)}</td><td>${p.qty}주</td><td>${num(p.avg)}원</td><td>${num(p.price)}원</td><td>${won(p.value)}</td><td>${pct(p.pnl_pct)}</td></tr>`));
+      $("smhold").innerHTML = !sm.positions.length ? '<div class="empty">보유 종목이 없어요.</div>' : sortTable("smholdtbl", SMH_SORT, [
+        ["name", "종목", r => `<td>${esc(r.name)}</td>`], ["qty", "수량", r => `<td>${r.qty}주</td>`], ["avg", "평균 매입가", r => `<td>${num(r.avg)}원</td>`],
+        ["price", "현재가", r => `<td>${num(r.price)}원</td>`], ["value", "평가금액", r => `<td>${won(r.value)}</td>`], ["pl", "손익(원)", r => `<td class="${cls(r.pl)}">${signWon(r.pl)}</td>`], ["pct", "수익률", r => `<td>${pct(r.pct)}</td>`]],
+        sm.positions.map(p => ({name: p.name, qty: p.qty, avg: p.avg, price: p.price, value: p.value, pl: (p.price - p.avg) * p.qty, pct: +p.pnl_pct})));
+      if(sm.positions.length) bindSort("smholdtbl", SMH_SORT);
       $("smskip").innerHTML = sm.skipped.length ? "<b>최근 못 산 종목</b>: " + sm.skipped.slice(0, 4).map(s => `${esc(s.name)}(${esc(s.why)})`).join(" · ") : "";
       $("smtr").innerHTML = sm.trades.length ? "<b>최근 거래</b>: " + sm.trades.slice(-5).reverse().map(t => `${esc(t.time.slice(5, 10))} ${t.side === "BUY" ? "매수" : "매도"} ${esc(t.name)} ${t.qty}주`).join(" · ") : "";
     }
@@ -909,10 +915,10 @@ function render(){
   const AI = D.ai;
   $("aibox").style.display = AI && AI.history && AI.history.length ? "" : "none";
   if(AI && AI.history && AI.history.length){
-    const AIS = [AI].concat(AI.others || []).filter(x => x.history && x.history.length), COLORS = ["#8b5cf6", "#f59e0b", "#10b981", "#3b82f6", "#ec4899", "#14b8a6"];
+    const AIS = [AI].concat(AI.others || []).filter(x => x.history && x.history.length), COLORS = ["#3b82f6", "#f59e0b", "#22c55e", "#d946ef", "#06b6d4", "#ef4444", "#a3e635", "#f97316", "#a78bfa", "#fbbf24", "#2dd4bf", "#fb7185"], DASH = i => i >= 6 ? "6 3" : "";
     const ceV = D.ce && D.ce.versions && D.ce.versions.length ? D.ce.versions[D.ce.versions.length - 1].v : null;
     const mNow = D.ck && (D.ck.models || []).length ? D.ck.models[D.ck.models.length - 1].m : null;
-    const aiName = (m, mode) => mode === "r" ? (/codeeater-ft/i.test(m || "") ? "FT+R" : /codeeater-trader/i.test(m || "") ? "M+R" : /codeeater/i.test(m || "") ? "코드이터+R" : "Ollama+R") : mode === "v" ? (/codeeater-ft/i.test(m || "") ? "V+FT" : /codeeater-trader/i.test(m || "") ? "V+M" : "V+" + (m || "")) : /codeeater-ft/i.test(m || "") ? "FT (파인튜닝)" : /codeeater-trader/i.test(m || "") ? "코드이터 두뇌" + (mNow ? " M" + mNow : "") : /codeeater/i.test(m || "") ? "코드이터" + (ceV ? " V" + ceV : "") : "일반 Ollama";
+    const aiName = (m, mode) => mode === "vr" ? (/codeeater-ft/i.test(m || "") ? "V+FT+R" : /codeeater-trader/i.test(m || "") ? "V+M+R" : "V+R (일반 Ollama)") : mode === "r" ? (/codeeater-ft/i.test(m || "") ? "FT+R" : /codeeater-trader/i.test(m || "") ? "M+R" : /codeeater/i.test(m || "") ? "코드이터+R" : "Ollama+R") : mode === "v" ? (/codeeater-ft/i.test(m || "") ? "V+FT" : /codeeater-trader/i.test(m || "") ? "V+M" : "V+" + (m || "")) : /codeeater-ft/i.test(m || "") ? "FT (파인튜닝)" : /codeeater-trader/i.test(m || "") ? "코드이터 두뇌" + (mNow ? " M" + mNow : "") : /codeeater/i.test(m || "") ? "코드이터" + (ceV ? " V" + ceV : "") : "일반 Ollama";
     AIS.forEach(x => { x.label = aiName(x.model, x.mode); });
     if(typeof AISEL === "undefined" || AISEL >= AIS.length) window.AISEL = 0;
     const start = AIS.map(x => x.history[0].date).sort().pop();   // 모두가 거래를 시작한 뒤의 같은 기간으로 비교
@@ -921,8 +927,17 @@ function render(){
     const ser = AIS.map(x => x.history.filter(h => h.date >= start));
     const ret = r => r.length > 1 ? (r[r.length - 1].equity / r[0].equity - 1) * 100 : null, fp = v => v == null ? "-" : (v >= 0 ? "+" : "") + v.toFixed(2) + "%";
     $("aisum").innerHTML = `내 PC의 AI들이 같은 원금의 별도 가상 계좌로 각자 매매해 본 결과예요. 본 전략의 매매에는 영향이 없어요. 비교 기간은 모두가 매매를 시작한 <b>${esc(start)}</b>부터예요.<br>`
-      + table(["", "AI 모델", "기간 수익률", "총 자산", "거래", "이익 매도"], AIS.map((x, i) => `<tr><td><span style="color:${COLORS[i % COLORS.length]}">━</span></td><td style="text-align:left">${esc(x.label)}</td><td class="${(ret(ser[i]) || 0) >= 0 ? "up" : "down"}">${fp(ret(ser[i]))}</td><td>${num(x.history[x.history.length - 1].equity)}원</td><td>${x.n_trades}건</td><td>${x.wins}/${x.n_sells}</td></tr>`).concat([`<tr><td><span>━</span></td><td style="text-align:left">본 전략</td><td class="${(myRet || 0) >= 0 ? "up" : "down"}">${fp(myRet)}</td><td>${mine.length ? num(mine[mine.length - 1].equity) + "원" : "-"}</td><td></td><td></td></tr>`]))
+      + '<div class="sub" style="margin-bottom:4px">제목(기간 수익률·총 자산 등)을 누르면 오름차순/내림차순으로 정렬돼요.</div><div class="scroll">' + sortTable("aitbl", AI_SORT, [
+        [null, "", r => `<td><span style="color:${COLORS[r.i % COLORS.length]}">${r.i >= 6 ? "╍" : "━"}</span></td>`],
+        ["label", "AI 모델", r => `<td style="text-align:left">${esc(r.label)}</td>`],
+        ["ret", "기간 수익률", r => `<td class="${(r.rv || 0) >= 0 ? "up" : "down"}">${fp(r.rv)}</td>`],
+        ["eq", "총 자산", r => `<td>${num(r.eq)}원</td>`],
+        ["n", "거래", r => `<td>${r.n}건</td>`],
+        ["wins", "이익 매도", r => `<td>${r.wins}/${r.sells}</td>`]],
+        AIS.map((x, i) => ({i, label: x.label, rv: ret(ser[i]), ret: ret(ser[i]) == null ? -1e9 : ret(ser[i]), eq: x.history[x.history.length - 1].equity, n: x.n_trades, wins: x.wins, sells: x.n_sells})),
+        `<tr class="tot"><td><span>━</span></td><td style="text-align:left">본 전략 (비교 기준)</td><td class="${(myRet || 0) >= 0 ? "up" : "down"}">${fp(myRet)}</td><td>${mine.length ? num(mine[mine.length - 1].equity) + "원" : "-"}</td><td></td><td></td></tr>`) + "</div>"
       + `<span class="sub">작은 AI의 판단은 틀릴 수 있고 기간이 짧을수록 우연이 커요. 몇 달 이상 쌓인 뒤에 비교하세요.</span>`;
+    bindSort("aitbl", AI_SORT);
     // 수익률 그래프 (비교 시작일을 0%로)
     // 그래프는 각 AI 가 자기 시작일부터 보여줘요(새로 시작한 AI 의 기록이 하루뿐이어도 선이 보이도록). 선마다 자기 시작일이 0% 예요.
     const gstart = AIS.map(x => x.history[0].date).sort()[0], gmine = (D.history || []).filter(x => x.date >= gstart);
@@ -938,23 +953,26 @@ function render(){
       let g = ticks(y0, y1, 4).map(v => `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(1)}%</text>`).join("");
       g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--sub)" stroke-dasharray="4 4"/>`;
       const path = arr => arr.map((v, i) => v == null ? null : X(i).toFixed(1) + "," + Y(v).toFixed(1)).filter(Boolean).join(" ");
-      lines.forEach((ln, i) => { g += `<polyline fill="none" stroke-width="2" stroke="${COLORS[i % COLORS.length]}" points="${path(ln)}"/>`; const k = ln.map(v => v != null).lastIndexOf(true); if(k >= 0) g += `<circle cx="${X(k).toFixed(1)}" cy="${Y(ln[k]).toFixed(1)}" r="3.5" fill="${COLORS[i % COLORS.length]}"/>`; });
+      lines.forEach((ln, i) => { g += `<polyline fill="none" stroke-width="${i === AISEL ? 3.5 : 1.8}" opacity="${i === AISEL ? 1 : 0.75}" stroke-dasharray="${DASH(i)}" stroke="${COLORS[i % COLORS.length]}" points="${path(ln)}"/>`; const k = ln.map(v => v != null).lastIndexOf(true); if(k >= 0) g += `<circle cx="${X(k).toFixed(1)}" cy="${Y(ln[k]).toFixed(1)}" r="3.5" fill="${COLORS[i % COLORS.length]}"/>`; });
       g += `<polyline fill="none" stroke-width="2" style="stroke:var(--text)" points="${path(M)}"/>`;
       g += `<text class="ax" x="${L}" y="${H - 6}">${esc(dts[0].slice(5))}</text><text class="ax" x="${W - R}" y="${H - 6}" text-anchor="end">${esc(dts[dts.length - 1].slice(5))}</text>`;
-      el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg><div class="sub">${AIS.map((x, i) => `<span style="color:${COLORS[i % COLORS.length]}">━</span> ${esc(x.label)}`).join(" &nbsp; ")} &nbsp; <span style="color:var(--text)">━</span> 본 전략 &nbsp; (선마다 자기 시작일이 0%)</div>`;
+      el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg><div class="sub">${AIS.map((x, i) => `<span style="color:${COLORS[i % COLORS.length]}">${i >= 6 ? "╍" : "━"}</span> ${esc(x.label)}`).join(" &nbsp; ")} &nbsp; <span style="color:var(--text)">━</span> 본 전략 &nbsp; (선마다 자기 시작일이 0%, 아래 버튼으로 고른 AI 선이 굵게 보여요)</div>`;
     }
     // 모델 선택 버튼 + 선택한 모델의 보유 종목·판단
     const sel = AIS[AISEL];
     $("aisel").innerHTML = AIS.length > 1 ? AIS.map((x, i) => `<button data-i="${i}" class="${i === AISEL ? "on" : ""}">${esc(x.label)}</button>`).join("") : "";
     $("aisel").querySelectorAll("button").forEach(bt => bt.addEventListener("click", () => { window.AISEL = +bt.dataset.i; render(); }));
-    $("aihold").innerHTML = (sel.positions && sel.positions.length) ? table(["보유 종목", "수량", "매입가", "현재가", "손익"], sel.positions.map(p =>
-      `<tr><td>${esc(p.name)}</td><td>${num(p.qty)}</td><td>${num(p.avg)}</td><td>${num(p.price)}</td><td class="${p.pct >= 0 ? "up" : "down"}">${p.pct >= 0 ? "+" : ""}${p.pct}%</td></tr>`)) : `<div class="empty">${esc(sel.model)}이(가) 지금 보유한 종목이 없어요.</div>`;
+    $("aihold").innerHTML = (sel.positions && sel.positions.length) ? sortTable("aiholdtbl", AIH_SORT, [
+      ["name", "보유 종목", r => `<td>${esc(r.name)}</td>`], ["qty", "수량", r => `<td>${num(r.qty)}</td>`], ["avg", "매입가", r => `<td>${num(r.avg)}</td>`],
+      ["price", "현재가", r => `<td>${num(r.price)}</td>`], ["pct", "손익", r => `<td class="${r.pct >= 0 ? "up" : "down"}">${r.pct >= 0 ? "+" : ""}${r.pct}%</td>`]],
+      sel.positions.map(p => ({name: p.name, qty: p.qty, avg: p.avg, price: p.price, pct: +p.pct}))) : `<div class="empty">${esc(sel.model)}이(가) 지금 보유한 종목이 없어요.</div>`;
+    if(sel.positions && sel.positions.length) bindSort("aiholdtbl", AIH_SORT);
     // 모델별 백테스트 (본 전략과 같은 기간, 매주 금요일 판단)
     (function(){
       const el = $("aibt"), AB = D.abt, lv = D.ce && D.ce.versions && D.ce.versions.length ? D.ce.versions[D.ce.versions.length - 1] : null, vk = (g) => "v:" + g.short + "-" + g.long + "|" + sel.model,
-        st = AB && AB.models && sel.mode !== "r" ? (sel.mode === "v" ? (lv ? AB.models[vk(lv.genome)] : null) : AB.models[sel.model]) : null;
+        st = AB && AB.models && sel.mode !== "r" && sel.mode !== "vr" ? (sel.mode === "v" ? (lv ? AB.models[vk(lv.genome)] : null) : AB.models[sel.model]) : null;
       if(!AB || !AB.models || !Object.keys(AB.models).length){ el.innerHTML = '<div class="sub"><b>백테스트</b> · 아직 돌리지 않았어요. 내 PC에서 <b>.\\run_ai_backtest.bat</b> 을 실행하면 모델별로 본 전략과 같은 기간을 돌려 여기에 보여줘요.</div>'; return; }
-      if(!st || !st.curve || st.curve.length < 2){ el.innerHTML = `<div class="sub"><b>백테스트</b> · ${sel.mode === "r" ? "R 계좌는 과거 뉴스를 되돌려 받을 수 없어서 백테스트 대상이 아니에요." : sel.mode === "v" ? "V+ 백테스트는 아직 돌지 않았어요. 내 PC에서 <b>.\\run_ai_backtest.bat --vplus</b> 를 실행하면 V+M, V+FT 만 먼저 돌려서 몇 분 뒤부터 그래프가 생겨요. (그냥 두면 평일 18:00 이후 남은 시간에 자동으로 돌아요)" : "아직 기록이 없어요. (남은 시간에 차례로 돌아요)"}</div>`; return; }
+      if(!st || !st.curve || st.curve.length < 2){ el.innerHTML = `<div class="sub"><b>백테스트</b> · ${sel.mode === "r" || sel.mode === "vr" ? "R 계좌는 과거 뉴스를 되돌려 받을 수 없어서 백테스트 대상이 아니에요." : sel.mode === "v" ? "V+ 백테스트는 아직 돌지 않았어요. 내 PC에서 <b>.\\run_ai_backtest.bat --vplus</b> 를 실행하면 V+M, V+FT 만 먼저 돌려서 몇 분 뒤부터 그래프가 생겨요. (그냥 두면 평일 18:00 이후 남은 시간에 자동으로 돌아요)" : "아직 기록이 없어요. (남은 시간에 차례로 돌아요)"}</div>`; return; }
       const m = st.m || {}, sm = st.sm || {}, fp = v => v == null ? "-" : (v >= 0 ? "+" : "") + v.toFixed(1) + "%", total = AB.total_weeks || 0, done = st.done || 0;
       const bm = (label, arr) => { const tt = (arr[arr.length - 1] / arr[0] - 1) * 100, yrs = (Date.parse(st.curve[arr.length - 1][0]) - Date.parse(st.curve[0][0])) / 31557600000; let pk = arr[0], dd = 0; arr.forEach(v => { pk = Math.max(pk, v); dd = Math.min(dd, v / pk - 1); });
         return `<tr style="opacity:.8"><td style="text-align:left">${label}</td><td class="${tt >= 0 ? "up" : "down"}">${fp(tt)}</td><td>${yrs >= 1 && done >= total ? fp((Math.pow(arr[arr.length - 1] / arr[0], 1 / yrs) - 1) * 100) : "-"}</td><td>${fp(dd * 100)}</td><td>${num(arr[arr.length - 1])}</td></tr>`; };
@@ -1002,7 +1020,7 @@ function render(){
       trN = D.ck && D.ck.train ? (D.ck.train.new ?? D.ck.train.count ?? 0) : 0, bar = f => `<span style="display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100, f * 100).toFixed(0)}%;background:#10b981"></span></span>`,
       chip = (t, on) => `<span style="padding:3px 10px;border-radius:12px;border:1px solid var(--line);font-size:13px;${on ? "font-weight:700" : "opacity:.6"}">${t}</span>`;
     const LA = D.la || {}, laWait = (LA.pending || []).filter(x => x.status === "pending");
-    const ftOn = !!((D.ai && [D.ai].concat(D.ai.others || []).some(x => /codeeater-ft/i.test(x.model || "") && x.mode !== "v" && x.mode !== "r")));
+    const ftOn = !!((D.ai && [D.ai].concat(D.ai.others || []).some(x => /codeeater-ft/i.test(x.model || "") && x.mode !== "v" && x.mode !== "r" && x.mode !== "vr")));
     $("celine").innerHTML = chip("본 전략 <b>V" + (LA.live_v || 1) + "</b>" + (laWait.length ? " · 승인 대기 V" + laWait[0].v : ""), true) + chip("전략 <b>V" + cur.v + "</b>", true) + chip("탐색 방식 <b>" + (eV ? "E" + eV : "-") + "</b>", !!eV) + chip(mV ? "두뇌 <b>M" + mV + "</b>" : "두뇌 <b>M0</b> · 팁 " + Math.min(3, ((D.ck || {}).tips || []).length) + "/3", !!mV)
       + chip("도구 <b>" + plOn + "개</b> 설치" + (plWait ? " · 승인 대기 " + plWait : ""), plOn > 0 || plWait > 0)
      
