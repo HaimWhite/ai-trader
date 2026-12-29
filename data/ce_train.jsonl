@@ -3545,3 +3545,5 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: JohnLyu2/z3alpha)", "output": "탐색 시 if_rule을 먼저 적용해 조건 분기 전략을 우선적으로 확장하는 방식을 고려하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: JohnLyu2/z3alpha)", "output": "탐색 시 전략 트리의 노드를 기반으로 조건부 분기 전략을 생성하여 탐색 효율을 높일 수 있습니다.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: kay-ou/ptradeAPI)", "output": "탐색 방식으로, 각 전략의 사용 시나리오와 관련된 키워드를 추출해 검색 필터로 활용하여 더 정교한 전략 탐색을 가능하게 하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ChipaDevTeam/BinaryOptionsToolsV1)", "output": "탐색 시 RSI 기준으로 매수/매도 신호를 자동화하여 전략을 시험해보세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ChipaDevTeam/BinaryOptionsToolsV1)", "output": "탐색 시 다양한 SMA 기간을 자동으로 시도해 성능을 비교해 보세요.", "score": 70.0}
