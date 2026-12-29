@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 12:57",
+  "updated": "2026-12-29 16:17",
   "model": "다수결",
   "cash": 10254936,
   "history": [
@@ -80,8 +80,8 @@
     },
     {
       "date": "2026-12-29",
-      "equity": 20033661,
-      "return_pct": 0.17
+      "equity": 20206208,
+      "return_pct": 1.03
     }
   ],
   "positions": [
@@ -90,16 +90,16 @@
       "name": "셀트리온",
       "qty": 18,
       "avg": 217217,
-      "price": 222000.0,
-      "pct": 2.2
+      "price": 224500.0,
+      "pct": 3.35
     },
     {
       "code": "086280",
       "name": "현대글로비스",
       "qty": 18,
       "avg": 213713,
-      "price": 224500.0,
-      "pct": 5.05
+      "price": 226500.0,
+      "pct": 5.98
     },
     {
       "code": "AAPL",
@@ -232,6 +232,11 @@
           "name": "브로드컴"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "note": "투표 참여 16표 무게, 매수선 +0.40, 매도선 +0.10",
+      "orders": []
     }
   ],
   "recent_trades": [
@@ -314,32 +319,24 @@
     {
       "code": "068270",
       "name": "셀트리온",
-      "score": 0.417,
-      "yes": "본 전략, codeeater-trader-latest, R+qwen3-8b, V5 추세",
+      "score": 0.438,
+      "yes": "본 전략, codeeater-trader-latest, V+codeeater-trader-latest, V+R+codeeater-ft-latest, V+R+codeeater-trader-latest, V5 추세",
+      "no": "",
+      "held": true
+    },
+    {
+      "code": "086280",
+      "name": "현대글로비스",
+      "score": 0.375,
+      "yes": "본 전략, Ollama(기본), codeeater-latest, R+codeeater-trader-latest, V5 추세",
       "no": "",
       "held": true
     },
     {
       "code": "AVGO",
       "name": "브로드컴",
-      "score": 0.417,
-      "yes": "codeeater-latest, codeeater-trader-latest, R+codeeater-trader-latest, R+qwen3-8b, V5 추세",
-      "no": "",
-      "held": false
-    },
-    {
-      "code": "012330",
-      "name": "현대모비스",
-      "score": 0.333,
-      "yes": "codeeater-ft-latest, R+codeeater-ft-latest, V+codeeater-trader-latest, V5 추세",
-      "no": "",
-      "held": false
-    },
-    {
-      "code": "207940",
-      "name": "삼성바이오로직스",
-      "score": 0.25,
-      "yes": "codeeater-latest, R+codeeater-trader-latest, R+qwen3-8b",
+      "score": 0.375,
+      "yes": "codeeater-latest, codeeater-trader-latest, R+codeeater-trader-latest, R+qwen3-8b, V5 추세, 리서치 호재",
       "no": "",
       "held": false
     },
@@ -347,53 +344,75 @@
       "code": "000270",
       "name": "기아",
       "score": 0.25,
-      "yes": "Ollama(기본), codeeater-ft-latest, codeeater-trader-latest",
+      "yes": "Ollama(기본), codeeater-ft-latest, codeeater-trader-latest, 리서치 호재",
       "no": "",
       "held": false
     },
     {
-      "code": "086280",
-      "name": "현대글로비스",
+      "code": "012330",
+      "name": "현대모비스",
       "score": 0.25,
-      "yes": "본 전략, Ollama(기본), codeeater-latest, R+codeeater-trader-latest, V5 추세",
-      "no": "R+codeeater-ft-latest, R+qwen3-8b, V+codeeater-trader-latest",
-      "held": true
-    },
-    {
-      "code": "AAPL",
-      "name": "애플",
-      "score": 0.25,
-      "yes": "Ollama(기본), codeeater-ft-latest, V5 추세",
+      "yes": "codeeater-ft-latest, R+codeeater-ft-latest, V+codeeater-trader-latest, V5 추세",
       "no": "",
-      "held": true
+      "held": false
     },
     {
       "code": "MSFT",
       "name": "마이크로소프트",
       "score": 0.25,
-      "yes": "Ollama(기본), codeeater-latest, R+codeeater-trader-latest",
+      "yes": "Ollama(기본), codeeater-latest, R+codeeater-trader-latest, 리서치 호재",
       "no": "",
+      "held": false
+    },
+    {
+      "code": "AAPL",
+      "name": "애플",
+      "score": 0.188,
+      "yes": "Ollama(기본), codeeater-ft-latest, V5 추세",
+      "no": "",
+      "held": true
+    },
+    {
+      "code": "AMZN",
+      "name": "아마존",
+      "score": 0.188,
+      "yes": "R+codeeater-ft-latest, V+codeeater-trader-latest, V5 추세, 리서치 호재",
+      "no": "codeeater-ft-latest",
       "held": false
     },
     {
       "code": "META",
       "name": "메타",
-      "score": 0.25,
+      "score": 0.188,
       "yes": "본 전략, codeeater-trader-latest, V5 추세",
       "no": "R+codeeater-trader-latest",
       "held": false
     },
     {
-      "code": "TSLA",
-      "name": "테슬라",
-      "score": 0.25,
-      "yes": "Ollama(기본), R+codeeater-trader-latest, V+codeeater-trader-latest, V5 추세",
-      "no": "V+codeeater-ft-latest",
+      "code": "105560",
+      "name": "KB금융",
+      "score": 0.125,
+      "yes": "R+qwen3-8b, 리서치 호재",
+      "no": "",
       "held": false
     }
   ],
-  "total_weight": 12.0,
+  "total_weight": 16.0,
   "conflicts": [
+    {
+      "code": "005380",
+      "name": "현대차",
+      "score": 0.0,
+      "yes": "R+codeeater-trader-latest",
+      "no": "리서치 악재"
+    },
+    {
+      "code": "032830",
+      "name": "삼성생명",
+      "score": 0.0,
+      "yes": "V5 추세",
+      "no": "리서치 악재"
+    },
     {
       "code": "GOOGL",
       "name": "알파벳",
@@ -402,51 +421,37 @@
       "no": "codeeater-latest"
     },
     {
-      "code": "AMZN",
-      "name": "아마존",
-      "score": 0.083,
-      "yes": "V+codeeater-trader-latest, V5 추세",
-      "no": "codeeater-ft-latest"
-    },
-    {
-      "code": "NFLX",
-      "name": "넷플릭스",
-      "score": -0.083,
-      "yes": "R+codeeater-trader-latest",
-      "no": "Ollama(기본), codeeater-trader-latest"
-    },
-    {
-      "code": "086280",
-      "name": "현대글로비스",
-      "score": 0.25,
-      "yes": "본 전략, Ollama(기본), codeeater-latest, R+codeeater-trader-latest, V5 추세",
-      "no": "R+codeeater-ft-latest, R+qwen3-8b, V+codeeater-trader-latest"
-    },
-    {
-      "code": "META",
-      "name": "메타",
-      "score": 0.25,
-      "yes": "본 전략, codeeater-trader-latest, V5 추세",
-      "no": "R+codeeater-trader-latest"
+      "code": "NVDA",
+      "name": "엔비디아",
+      "score": 0.062,
+      "yes": "codeeater-ft-latest, R+qwen3-8b",
+      "no": "리서치 악재"
     },
     {
       "code": "TSLA",
       "name": "테슬라",
-      "score": 0.25,
+      "score": 0.125,
       "yes": "Ollama(기본), R+codeeater-trader-latest, V+codeeater-trader-latest, V5 추세",
-      "no": "V+codeeater-ft-latest"
+      "no": "V+codeeater-ft-latest, 리서치 악재"
+    },
+    {
+      "code": "NFLX",
+      "name": "넷플릭스",
+      "score": -0.125,
+      "yes": "R+codeeater-trader-latest",
+      "no": "Ollama(기본), codeeater-trader-latest, 리서치 악재"
     }
   ],
-  "report": "2026-12-29 기준 합의 점수 1위는 셀트리온 (+0.42)예요. 매수선(+0.40) 이상은 2종목: 셀트리온 +0.42, 브로드컴 +0.42. 내일 시가 주문: SELL 애플, BUY 브로드컴",
+  "report": "2026-12-29 기준 합의 점수 1위는 셀트리온 (+0.44)예요. 매수선(+0.40) 이상은 1종목: 셀트리온 +0.44. 내일 시가 주문: SELL 애플, BUY 브로드컴",
   "panel": {
-    "updated": "2026-12-29 12:57",
+    "updated": "2026-12-29 16:17",
     "accounts": [
       {
         "label": "본 전략",
         "kind": "main",
-        "equity": 19015848,
-        "day": 0.48,
-        "ret": -4.92,
+        "equity": 19099348,
+        "day": 0.92,
+        "ret": -4.5,
         "pos": 3,
         "pend": 0,
         "trades": 23,
@@ -455,9 +460,9 @@
       {
         "label": "Ollama(기본)",
         "kind": "ai",
-        "equity": 17927214,
-        "day": -0.35,
-        "ret": -10.36,
+        "equity": 18151455,
+        "day": 0.9,
+        "ret": -9.24,
         "pos": 7,
         "pend": 1,
         "trades": 27,
@@ -466,9 +471,9 @@
       {
         "label": "codeeater-ft-latest",
         "kind": "ai",
-        "equity": 19858456,
-        "day": -0.01,
-        "ret": -0.71,
+        "equity": 19903004,
+        "day": 0.21,
+        "ret": -0.48,
         "pos": 5,
         "pend": 1,
         "trades": 5,
@@ -477,64 +482,64 @@
       {
         "label": "codeeater-latest",
         "kind": "ai",
-        "equity": 18590960,
-        "day": 0.05,
-        "ret": -7.05,
+        "equity": 18674471,
+        "day": 0.5,
+        "ret": -6.63,
         "pos": 6,
-        "pend": 2,
+        "pend": 1,
         "trades": 36,
         "last": "2026-12-29"
       },
       {
         "label": "codeeater-trader-latest",
         "kind": "ai",
-        "equity": 19829783,
-        "day": -0.25,
-        "ret": -0.85,
+        "equity": 19870601,
+        "day": -0.04,
+        "ret": -0.65,
         "pos": 5,
-        "pend": 2,
+        "pend": 1,
         "trades": 17,
         "last": "2026-12-29"
       },
       {
         "label": "R+codeeater-ft-latest",
         "kind": "ai",
-        "equity": 19755272,
-        "day": -0.04,
-        "ret": -1.22,
-        "pos": 2,
+        "equity": 19845632,
+        "day": 0.41,
+        "ret": -0.77,
+        "pos": 1,
         "pend": 1,
-        "trades": 30,
+        "trades": 31,
         "last": "2026-12-29"
       },
       {
         "label": "R+codeeater-trader-latest",
         "kind": "ai",
-        "equity": 18722193,
-        "day": -0.14,
-        "ret": -6.39,
+        "equity": 18844427,
+        "day": 0.51,
+        "ret": -5.78,
         "pos": 6,
-        "pend": 3,
+        "pend": 2,
         "trades": 24,
         "last": "2026-12-29"
       },
       {
         "label": "R+qwen3-8b",
         "kind": "ai",
-        "equity": 20497489,
-        "day": 0.1,
-        "ret": 2.49,
-        "pos": 6,
-        "pend": 3,
-        "trades": 14,
+        "equity": 20558298,
+        "day": 0.4,
+        "ret": 2.79,
+        "pos": 5,
+        "pend": 0,
+        "trades": 15,
         "last": "2026-12-29"
       },
       {
         "label": "V+codeeater-ft-latest",
         "kind": "ai",
-        "equity": 19366942,
-        "day": -0.1,
-        "ret": -3.17,
+        "equity": 19360668,
+        "day": -0.13,
+        "ret": -3.2,
         "pos": 1,
         "pend": 1,
         "trades": 21,
@@ -543,20 +548,53 @@
       {
         "label": "V+codeeater-trader-latest",
         "kind": "ai",
-        "equity": 20479239,
-        "day": 0.03,
-        "ret": 2.4,
-        "pos": 3,
+        "equity": 20553260,
+        "day": 0.39,
+        "ret": 2.77,
+        "pos": 2,
         "pend": 2,
-        "trades": 19,
+        "trades": 20,
+        "last": "2026-12-29"
+      },
+      {
+        "label": "V+R+codeeater-ft-latest",
+        "kind": "ai",
+        "equity": 20000000,
+        "day": null,
+        "ret": 0.0,
+        "pos": 0,
+        "pend": 1,
+        "trades": 0,
+        "last": "2026-12-29"
+      },
+      {
+        "label": "V+R+codeeater-trader-latest",
+        "kind": "ai",
+        "equity": 20000000,
+        "day": null,
+        "ret": 0.0,
+        "pos": 0,
+        "pend": 1,
+        "trades": 0,
+        "last": "2026-12-29"
+      },
+      {
+        "label": "V+R+qwen3-8b",
+        "kind": "ai",
+        "equity": 20000000,
+        "day": null,
+        "ret": 0.0,
+        "pos": 0,
+        "pend": 0,
+        "trades": 0,
         "last": "2026-12-29"
       },
       {
         "label": "다수결",
         "kind": "majority",
-        "equity": 20033661,
-        "day": -0.03,
-        "ret": 0.17,
+        "equity": 20206208,
+        "day": 0.83,
+        "ret": 1.03,
         "pos": 3,
         "pend": 2,
         "trades": 5,
@@ -584,19 +622,19 @@
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-29 12:56:46",
+        "time": "2026-12-29 16:16:25",
         "ok": true,
-        "note": "이번 주 2243개 시험, 후보 0개"
+        "note": "이번 주 3746개 시험, 후보 30개"
       },
       {
         "name": "main",
-        "time": "2026-12-29 12:54:01",
+        "time": "2026-12-29 16:02:32",
         "ok": true,
         "note": "거래 0건, 예약 0건"
       },
       {
         "name": "monitor",
-        "time": "2026-12-29 12:55:26",
+        "time": "2026-12-29 14:00:25",
         "ok": true,
         "note": "감시 2종목"
       },
@@ -626,7 +664,7 @@
       },
       {
         "name": "관리자 대화",
-        "time": "2026-12-29 12:56:09",
+        "time": "2026-12-29 16:10:55",
         "ok": true,
         "note": "작동 중"
       }
@@ -634,15 +672,15 @@
     "codeeater": {
       "v": 5,
       "versions": 5,
-      "tests": 2243,
-      "rounds": 4030,
-      "cands": 0,
-      "need": 11.1
+      "tests": 3746,
+      "rounds": 4394,
+      "cands": 30,
+      "need": 11.9
     },
     "knowledge": {
-      "tips": 76,
-      "read": 271,
-      "train": 8,
+      "tips": 80,
+      "read": 287,
+      "train": 475,
       "train_status": "",
       "m": [],
       "ft": [
@@ -693,8 +731,8 @@
     "news": {
       "days": 22,
       "last": "26.12.29",
-      "research_days": 20,
-      "research_date": "2026-12-28"
+      "research_days": 21,
+      "research_date": "2026-12-29"
     }
   },
   "rules": {

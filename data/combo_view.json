@@ -1,23 +1,172 @@
 {
-  "updated": "2026-12-29 12:54",
+  "updated": "2026-12-29 16:02",
   "start_date": "2026-12-29",
   "start_cash": 5000000,
   "daily": 30000,
   "grid_share": 0.2,
   "deposited": 5000000,
-  "equity": 5000000,
-  "profit": 0,
-  "return_pct": 0.0,
+  "equity": 5009894,
+  "profit": 9894,
+  "return_pct": 0.2,
   "stock": {
     "deposited": 4000000,
-    "equity": 4000000,
-    "profit": 0,
-    "return_pct": 0.0,
-    "cash": 4000000,
-    "positions": [],
-    "skipped": [],
-    "trades": [],
-    "max_positions": 10
+    "equity": 4009894,
+    "profit": 9894,
+    "return_pct": 0.25,
+    "cash": 852894,
+    "positions": [
+      {
+        "name": "셀트리온",
+        "qty": 7,
+        "avg": 223865,
+        "price": 224500,
+        "value": 1571500,
+        "pnl_pct": 0.28
+      },
+      {
+        "name": "현대글로비스",
+        "qty": 7,
+        "avg": 225654,
+        "price": 226500,
+        "value": 1585500,
+        "pnl_pct": 0.37
+      }
+    ],
+    "skipped": [
+      {
+        "name": "메타",
+        "why": "1주 값 975,488원이 종목당 예산 801,979원보다 커서 못 샀어요",
+        "date": "2026-12-29"
+      },
+      {
+        "name": "메타",
+        "why": "1주 값 975,488원이 종목당 예산 802,392원보다 커서 못 샀어요",
+        "date": "2026-12-29"
+      }
+    ],
+    "trades": [
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "068270",
+        "name": "셀트리온",
+        "price": 222722,
+        "qty": 3,
+        "fee": 100,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "20일선(217,300) > 120일선(194,422) 상승 추세"
+      },
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "086280",
+        "name": "현대글로비스",
+        "price": 224224,
+        "qty": 3,
+        "fee": 100,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "20일선(216,450) > 120일선(200,242) 상승 추세"
+      },
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "068270",
+        "name": "셀트리온",
+        "price": 224724,
+        "qty": 1,
+        "fee": 33,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
+      },
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "086280",
+        "name": "현대글로비스",
+        "price": 226726,
+        "qty": 1,
+        "fee": 34,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
+      },
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "068270",
+        "name": "셀트리온",
+        "price": 224724,
+        "qty": 1,
+        "fee": 33,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
+      },
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "086280",
+        "name": "현대글로비스",
+        "price": 226726,
+        "qty": 1,
+        "fee": 34,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
+      },
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "068270",
+        "name": "셀트리온",
+        "price": 224724,
+        "qty": 1,
+        "fee": 33,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
+      },
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "086280",
+        "name": "현대글로비스",
+        "price": 226726,
+        "qty": 1,
+        "fee": 34,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
+      },
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "068270",
+        "name": "셀트리온",
+        "price": 224724,
+        "qty": 1,
+        "fee": 33,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
+      },
+      {
+        "time": "2026-12-29 15:57:14",
+        "side": "BUY",
+        "code": "086280",
+        "name": "현대글로비스",
+        "price": 226726,
+        "qty": 1,
+        "fee": 34,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
+      }
+    ],
+    "max_positions": 5
   },
   "grid": {
     "budget": 1000000,
@@ -27,7 +176,7 @@
     "unrealized": 0,
     "round_trips": 0,
     "usd": 0.0,
-    "rate": 1334.15,
+    "rate": 1331.9,
     "state": "범위 안",
     "lots": [],
     "cfg": {
@@ -49,9 +198,9 @@
   "history": [
     {
       "date": "2026-12-29",
-      "equity": 5000000,
+      "equity": 5009894,
       "deposited": 5000000,
-      "return_pct": 0.0
+      "return_pct": 0.2
     }
   ]
 }
