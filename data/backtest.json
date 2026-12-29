@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-24 19:16:07",
+  "generated_at": "2026-12-29 09:06:45",
   "period": [
     "2016-06-17",
-    "2026-12-24"
+    "2026-12-29"
   ],
   "strategy": {
-    "final": 206667228,
-    "total_return": 943.53,
-    "cagr": 24.98,
+    "final": 206815003,
+    "total_return": 944.27,
+    "cagr": 24.95,
     "mdd": -30.38
   },
   "benchmark": {
-    "final": 315102902,
-    "total_return": 1475.51,
-    "cagr": 29.97,
+    "final": 315855028,
+    "total_return": 1479.28,
+    "cagr": 29.95,
     "mdd": -44.06
   },
   "settings": "20일/120일 이동평균 · 손절 -7% · 추적 손절 20% · 갭 잦은 종목 건너뜀(7%x3회) · 동시 보유 10종목",
@@ -91,9 +91,9 @@
     {
       "year": 2026,
       "strategy": 20.2,
-      "benchmark": -18.8,
-      "kospi": 24.5,
-      "nasdaq": 7.7
+      "benchmark": -18.6,
+      "kospi": 21.9,
+      "nasdaq": 8.0
     }
   ],
   "trades": [
@@ -2413,11 +2413,18 @@
       "pnl": -3169131,
       "pct": -15.41,
       "why": "손절"
+    },
+    {
+      "date": "2026-12-28",
+      "name": "애플",
+      "pnl": -88128,
+      "pct": -0.42,
+      "why": "하락 추세"
     }
   ],
-  "trade_count": 331,
-  "win_rate": 32.6,
-  "avg_trade_pct": 10.8,
+  "trade_count": 332,
+  "win_rate": 32.5,
+  "avg_trade_pct": 10.77,
   "by_symbol": {
     "삼성전자": {
       "trades": 12,
@@ -2530,9 +2537,9 @@
       "pnl": 36968147
     },
     "애플": {
-      "trades": 11,
-      "win_rate": 45.5,
-      "pnl": 441534
+      "trades": 12,
+      "win_rate": 41.7,
+      "pnl": 353407
     },
     "마이크로소프트": {
       "trades": 10,
@@ -21662,10 +21669,24 @@
     },
     {
       "date": "2026-12-24",
-      "strategy": 206667228,
-      "benchmark": 315102902,
-      "kospi": 53738712,
-      "nasdaq": 104279954
+      "strategy": 207002306,
+      "benchmark": 316044142,
+      "kospi": 53715880,
+      "nasdaq": 104939030
+    },
+    {
+      "date": "2026-12-28",
+      "strategy": 206140003,
+      "benchmark": 312471383,
+      "kospi": 52616873,
+      "nasdaq": 104536894
+    },
+    {
+      "date": "2026-12-29",
+      "strategy": 206815003,
+      "benchmark": 315855028,
+      "kospi": 52616873,
+      "nasdaq": 104536894
     }
   ]
 }
