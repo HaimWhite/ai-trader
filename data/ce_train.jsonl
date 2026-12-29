@@ -3547,3 +3547,6 @@
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: kay-ou/ptradeAPI)", "output": "탐색 방식으로, 각 전략의 사용 시나리오와 관련된 키워드를 추출해 검색 필터로 활용하여 더 정교한 전략 탐색을 가능하게 하세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ChipaDevTeam/BinaryOptionsToolsV1)", "output": "탐색 시 RSI 기준으로 매수/매도 신호를 자동화하여 전략을 시험해보세요.", "score": 70.0}
 {"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: ChipaDevTeam/BinaryOptionsToolsV1)", "output": "탐색 시 다양한 SMA 기간을 자동으로 시도해 성능을 비교해 보세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: Ceruleanacg/Personae)", "output": "탐색 로직을 handle_bar 함수 내부에 구현하여, 매수/매도 조건을 다양한 전략으로 변경해 테스트할 수 있도록 구조화하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: codfish-zz/cn-trader)", "output": "다양한 매매 기간 조합을 자동으로 생성하여 탐색 범위를 확장하세요.", "score": 70.0}
+{"instruction": "주식 전략을 탐색·시험하는 프로그램을 개선하는 방법을 한 줄로 알려줘. (참고 코드: codfish-zz/cn-trader)", "output": "다양한 탐색 전략(예: 랜덤 서치, 벨리데이션 기반 탐색)을 구현하여 최적의 매매 규칙을 자동 탐색하도록 확장할 수 있습니다.", "score": 70.0}
