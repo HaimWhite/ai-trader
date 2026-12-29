@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 07:23",
+  "updated": "2026-12-29 09:02",
   "start_date": "2026-12-29",
   "start_cash": 5000000,
   "daily": 30000,
@@ -27,7 +27,7 @@
     "unrealized": 0,
     "round_trips": 0,
     "usd": 0.0,
-    "rate": 1338.71,
+    "rate": 1336.75,
     "state": "범위 안",
     "lots": [],
     "cfg": {
