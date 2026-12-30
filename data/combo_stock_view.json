@@ -1,40 +1,45 @@
 {
-  "updated": "2026-12-29 16:02",
+  "updated": "2026-12-30 16:02",
   "start_date": "2026-12-29",
   "start_cash": 4000000,
   "daily": 30000,
-  "max_positions": 5,
-  "deposited": 4000000,
-  "cash": 852894,
-  "equity": 4009894,
-  "profit": 9894,
-  "return_pct": 0.25,
+  "max_positions": 10,
+  "deposited": 4030000,
+  "cash": 421366,
+  "equity": 4109366,
+  "profit": 79366,
+  "return_pct": 1.97,
   "positions": [
     {
       "name": "셀트리온",
-      "qty": 7,
-      "avg": 223865,
-      "price": 224500,
-      "value": 1571500,
-      "pnl_pct": 0.28
+      "qty": 8,
+      "avg": 224973,
+      "price": 232500,
+      "value": 1860000,
+      "pnl_pct": 3.35
     },
     {
       "name": "현대글로비스",
-      "qty": 7,
-      "avg": 225654,
-      "price": 226500,
-      "value": 1585500,
-      "pnl_pct": 0.37
+      "qty": 8,
+      "avg": 226038,
+      "price": 228500,
+      "value": 1828000,
+      "pnl_pct": 1.09
     }
   ],
   "pending": [
     {
       "name": "메타",
       "side": "BUY",
-      "reason": "20일선(899,838) > 120일선(883,764) 상승 추세"
+      "reason": "20일선(905,941) > 120일선(883,885) 상승 추세"
     }
   ],
   "skipped": [
+    {
+      "name": "메타",
+      "why": "1주 값 968,888원이 종목당 예산 410,989원보다 커서 못 샀어요",
+      "date": "2026-12-30"
+    },
     {
       "name": "메타",
       "why": "1주 값 975,488원이 종목당 예산 801,979원보다 커서 못 샀어요",
@@ -52,6 +57,12 @@
       "equity": 4009894,
       "deposited": 4000000,
       "return_pct": 0.25
+    },
+    {
+      "date": "2026-12-30",
+      "equity": 4109366,
+      "deposited": 4030000,
+      "return_pct": 1.97
     }
   ],
   "trades": [
@@ -174,7 +185,31 @@
       "tax": 0,
       "pnl": 0,
       "reason": "남는 돈 투자"
+    },
+    {
+      "time": "2026-12-30 16:02:53",
+      "side": "BUY",
+      "code": "086280",
+      "name": "현대글로비스",
+      "price": 228728,
+      "qty": 1,
+      "fee": 34,
+      "tax": 0,
+      "pnl": 0,
+      "reason": "남는 돈 투자"
+    },
+    {
+      "time": "2026-12-30 16:02:53",
+      "side": "BUY",
+      "code": "068270",
+      "name": "셀트리온",
+      "price": 232732,
+      "qty": 1,
+      "fee": 34,
+      "tax": 0,
+      "pnl": 0,
+      "reason": "남는 돈 투자"
     }
   ],
-  "trade_count": 10
+  "trade_count": 12
 }

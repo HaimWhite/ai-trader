@@ -1,38 +1,43 @@
 {
-  "updated": "2026-12-30 09:01",
+  "updated": "2026-12-30 16:02",
   "start_date": "2026-12-29",
   "start_cash": 5000000,
   "daily": 30000,
   "grid_share": 0.2,
-  "deposited": 5000000,
-  "equity": 5009759,
-  "profit": 9759,
-  "return_pct": 0.2,
+  "deposited": 5030000,
+  "equity": 5109135,
+  "profit": 79135,
+  "return_pct": 1.57,
   "stock": {
-    "deposited": 4000000,
-    "equity": 4009894,
-    "profit": 9894,
-    "return_pct": 0.25,
-    "cash": 852894,
+    "deposited": 4030000,
+    "equity": 4109366,
+    "profit": 79366,
+    "return_pct": 1.97,
+    "cash": 421366,
     "positions": [
       {
         "name": "셀트리온",
-        "qty": 7,
-        "avg": 223865,
-        "price": 224500,
-        "value": 1571500,
-        "pnl_pct": 0.28
+        "qty": 8,
+        "avg": 224973,
+        "price": 232500,
+        "value": 1860000,
+        "pnl_pct": 3.35
       },
       {
         "name": "현대글로비스",
-        "qty": 7,
-        "avg": 225654,
-        "price": 226500,
-        "value": 1585500,
-        "pnl_pct": 0.37
+        "qty": 8,
+        "avg": 226038,
+        "price": 228500,
+        "value": 1828000,
+        "pnl_pct": 1.09
       }
     ],
     "skipped": [
+      {
+        "name": "메타",
+        "why": "1주 값 968,888원이 종목당 예산 410,989원보다 커서 못 샀어요",
+        "date": "2026-12-30"
+      },
       {
         "name": "메타",
         "why": "1주 값 975,488원이 종목당 예산 801,979원보다 커서 못 샀어요",
@@ -164,19 +169,43 @@
         "tax": 0,
         "pnl": 0,
         "reason": "남는 돈 투자"
+      },
+      {
+        "time": "2026-12-30 16:02:53",
+        "side": "BUY",
+        "code": "086280",
+        "name": "현대글로비스",
+        "price": 228728,
+        "qty": 1,
+        "fee": 34,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
+      },
+      {
+        "time": "2026-12-30 16:02:53",
+        "side": "BUY",
+        "code": "068270",
+        "name": "셀트리온",
+        "price": 232732,
+        "qty": 1,
+        "fee": 34,
+        "tax": 0,
+        "pnl": 0,
+        "reason": "남는 돈 투자"
       }
     ],
-    "max_positions": 5
+    "max_positions": 10
   },
   "grid": {
     "budget": 1000000,
-    "equity": 999865,
-    "profit": -135,
+    "equity": 999769,
+    "profit": -231,
     "realized": 0,
-    "unrealized": -171,
+    "unrealized": -267,
     "round_trips": 0,
     "usd": 74.0,
-    "rate": 1331.18,
+    "rate": 1329.88,
     "state": "범위 안",
     "lots": [
       {
@@ -184,7 +213,7 @@
         "qty": 37,
         "buy": 1335.5,
         "sell": 1340,
-        "now_gain": -178,
+        "now_gain": -226,
         "date": "2026-12-29"
       },
       {
@@ -192,7 +221,7 @@
         "qty": 37,
         "buy": 1330.5,
         "sell": 1335,
-        "now_gain": 7,
+        "now_gain": -41,
         "date": "2026-12-29"
       }
     ],
@@ -235,6 +264,12 @@
       "equity": 5010200,
       "deposited": 5000000,
       "return_pct": 0.2
+    },
+    {
+      "date": "2026-12-30",
+      "equity": 5109672,
+      "deposited": 5030000,
+      "return_pct": 1.58
     }
   ]
 }
