@@ -8,7 +8,6 @@ echo ===== after close %date% %time% ===== > %R%
 git check-ignore -q .env
 if errorlevel 1 (
   echo [STOP] .env is not listed in .gitignore. Nothing was done.
-  pause
   exit /b 1
 )
 if exist .git\rebase-merge git rebase --abort
@@ -48,17 +47,24 @@ python usd_grid.py --status >> %R% 2>&1
 
 echo [9/9] upload to GitHub
 echo. >> %R% & echo ### 9. git >> %R%
-git add . >> %R% 2>&1
-git commit -m "after close update" >> %R% 2>&1
-git fetch origin main >> %R% 2>&1
-git rebase --autostash -X theirs origin/main >> %R% 2>&1
-git push >> %R% 2>&1
+set G=after_close_git.txt
+echo git log > %G%
+git rm --cached -q after_close_report.txt >> %G% 2>&1
+git rm --cached -q after_close_git.txt >> %G% 2>&1
+git add . >> %G% 2>&1
+git reset -q -- after_close_report.txt after_close_git.txt >> %G% 2>&1
+git commit -m "after close update" >> %G% 2>&1
+git fetch origin main >> %G% 2>&1
+git rebase --autostash -X theirs origin/main >> %G% 2>&1
+git push >> %G% 2>&1
 if errorlevel 1 (
-  git fetch origin main >> %R% 2>&1
-  git rebase --autostash -X theirs origin/main >> %R% 2>&1
-  git push >> %R% 2>&1
+  git fetch origin main >> %G% 2>&1
+  git rebase --autostash -X theirs origin/main >> %G% 2>&1
+  git push >> %G% 2>&1
 )
-git status -sb >> %R% 2>&1
+git status -sb >> %G% 2>&1
+git stash list >> %G% 2>&1
+type %G% >> %R%
 
 echo ===== done %date% %time% ===== >> %R%
 echo.

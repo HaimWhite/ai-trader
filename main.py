@@ -1,5 +1,7 @@
 import json
+import os
 import sys
+import time
 from datetime import datetime, time as dtime, timedelta
 
 import pandas as pd
@@ -406,7 +408,41 @@ def report():
     status.beat("report", True, "중간 보고")
 
 
+def _acquire_run_lock(max_min=120):
+    """점검(main.py)이 동시에 두 번 돌아 같은 보고가 두 번 가지 않게 해요. 이미 도는 점검이 있으면 False.
+    잠금 파일은 끝나면 지워요. 비정상 종료로 남아도 max_min 분이 지나면 무시해요."""
+    lock = config.DATA_DIR / "main.lock"
+    lock.parent.mkdir(exist_ok=True)
+    for _ in range(2):
+        try:
+            fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, datetime.now().strftime("%Y-%m-%d %H:%M:%S").encode())
+            os.close(fd)
+            return True
+        except FileExistsError:
+            try:
+                if time.time() - lock.stat().st_mtime < max_min * 60:
+                    return False
+                lock.unlink()
+            except Exception:
+                return False
+    return False
+
+
+def _release_run_lock():
+    try:
+        (config.DATA_DIR / "main.lock").unlink()
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
+    _locked = False
+    if "--report" not in sys.argv:
+        if not _acquire_run_lock():
+            print("다른 점검(main.py)이 이미 돌고 있어서 이번 실행은 건너뛰어요. (같은 보고가 두 번 가지 않게 해요)")
+            sys.exit(0)
+        _locked = True
     try:
         report() if "--report" in sys.argv else main()
     except Exception:
@@ -415,3 +451,6 @@ if __name__ == "__main__":
         status.beat("report" if "--report" in sys.argv else "main", False, tb.strip().splitlines()[-1])
         notify.send(messages.error_message(tb), mention=True)
         raise
+    finally:
+        if _locked:
+            _release_run_lock()

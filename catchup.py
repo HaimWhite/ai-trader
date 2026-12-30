@@ -67,6 +67,8 @@ def main():
         st = {}
     if not force and st.get("last_try") and now - datetime.fromisoformat(st["last_try"]) < timedelta(minutes=50):
         return
+    if not force and recently(D / "data" / "main.lock", 120):
+        return   # 점검(main.py)이 돌고 있어요 (끝나면 잠금 파일이 지워져요)
     if not force and (recently(D / "run_log.txt", 10) or recently(D / "update_log.txt", 10) or recently(LATEST, 10)):
         return   # 다른 점검이 방금 돌았거나 돌고 있어요
     st["last_try"] = now.isoformat(timespec="seconds")

@@ -161,3 +161,18 @@ V5 백테스트: 총 1030.3% | 연 25.89% | 낙폭 -36.98%
 예산 5,000,000원 → 평가금액 5,000,040원 (손익 +40원: 실현 +40 / 평가 +0) · 왕복 1번 · 보유 0.0달러 (최대 10.0)
   
 ### 9. git 
+[main 017898a2] after close update
+ 33 files changed, 3948 insertions(+), 4734 deletions(-)
+ create mode 100644 after_close.bat
+ create mode 100644 after_close_report.txt
+From https://github.com/HaimWhite/ai-trader
+ * branch              main       -> FETCH_HEAD
+warning: in the working copy of 'after_close_report.txt', LF will be replaced by CRLF the next time Git touches it
+error: unable to unlink old 'after_close_report.txt': Invalid argument
+fatal: could not reset --hard
+Created autostash: 561801b1
+To https://github.com/HaimWhite/ai-trader.git
+   b5ff110d..017898a2  main -> main
+## main...origin/main
+ M after_close_report.txt
+===== done 2026-12-29 16:25:12.68 ===== 

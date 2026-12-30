@@ -6,7 +6,7 @@ from pathlib import Path
 D = Path(__file__).resolve().parent
 # (파일, [최신판에만 있는 글귀...], 설명)
 CHECKS = [
-    ("small_account.py", ["run_combo", "GRID_QTY", "5_000_000", "30_000"], "소액 계좌 500만원+매일 3만원, 소액+그리드"),
+    ("small_account.py", ["run_combo", "GRID_LOTS", "5_000_000", "30_000"], "소액 계좌 500만원+매일 3만원, 소액+그리드"),
     ("usd_grid.py", ["def _use(tag)", "combo"], "그리드 별도 계좌 지원"),
     ("main.py", ["run_combo", "small_account.run("], "소액+그리드 호출"),
     ("index.html", ["cbbox", "load(\"combo_view\")", "500만원으로 시작"], "대시보드 테스트 탭"),

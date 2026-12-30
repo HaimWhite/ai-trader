@@ -656,6 +656,11 @@ def answer(q):
     hits = [name for name, kws in INTENTS if any(k in qn for k in kws)]
     if not qq:
         return HELP
+    rc = run_cmd(qq)
+    if rc:
+        return rc
+    if qn.startswith(("python ", "py ", "실행 ")) or qn in ("업데이트", "after_close"):   # 목록에 없는 명령은 거절
+        return "그 명령은 안전하게 정해 둔 목록에 없어서 실행하지 않아요. 돌릴 수 있는 것: " + ", ".join(list(RUN_CMDS)[:-1]) + ", 업데이트"
     if "그리드 설정" in qn or "그리드설정" in qn:
         return grid_set(qq)
     for first in ("복구", "금액"):   # 이 말이 있으면 다른 주제와 섞지 않고 그것만 답해요
@@ -680,6 +685,78 @@ def answer(q):
             parts.append(f"[{name}]\n" + (body if body else (miss if miss.startswith("아직") else f"아직 이 자료가 없어요. {miss}")))
         return "\n\n".join(parts) + "\n\n(자유로운 질문은 Ollama 가 켜져 있어야 풀어서 답할 수 있어요.)"
     return "질문의 주제를 정확히 못 알아들었어요. 그래서 요약을 보여 드릴게요.\n\n" + results_text() + "\n\n" + HELP
+
+
+# ---------------- 대화창에서 정해진 명령 실행 ----------------
+# 정해 둔 명령만 돌려요. 임의의 명령은 절대 실행하지 않아요 (이 목록에 없으면 거절). 끝나면 디스코드와 대화창으로 결과를 알려요.
+RUN_CMDS = {
+    "python main.py": (["main.py"], 2400, "본 전략·소액·AI 계좌 점검(main.py)"),
+    "python backtest.py": (["backtest.py"], 1800, "본 전략 백테스트"),
+    "python ai_backtest.py --v-only": (["ai_backtest.py", "--v-only"], 1800, "V 버전 백테스트"),
+    "python check_files.py": (["check_files.py"], 300, "파일 점검"),
+    "python codeknow.py": (["codeknow.py"], 300, "코드이터 지식·M·FT 상태 확인"),
+    "python codeknow.py --build": (["codeknow.py", "--build"], 900, "두뇌 M 만들기"),
+    "python codeknow.py --ft-sync": (["codeknow.py", "--ft-sync"], 300, "FT 버전 확인"),
+    "python fix_ft_history.py": (["fix_ft_history.py"], 300, "FT 기록 점검(미리보기만, 고치지는 않아요)"),
+    "python usd_grid.py --status": (["usd_grid.py", "--status"], 300, "달러 그리드 상태"),
+    "python gap_analysis.py": (["gap_analysis.py"], 3000, "전략 vs 보유 격차 분석"),
+    "python strategy_lab.py": (["strategy_lab.py"], 3000, "전략 점검실"),
+    "after_close": (["cmd", "/c", "after_close.bat"], 7200, "장 마감 뒤 전체 업데이트(점검·백테스트·M·FT 확인·깃허브 올리기)"),
+}
+RUN_ALIAS = {"업데이트": "after_close", "마감 업데이트": "after_close", "점검": "python main.py", "백테스트": "python backtest.py"}
+RUN_LOCK = __import__("threading").Lock()
+RUN_REPLIES = []   # 끝난 작업의 결과 글 (relay_once 가 대화창에 올려요)
+
+
+def _run_key(text):
+    t = re.sub(r"\s+", " ", text.strip().lower())
+    t = re.sub(r"^(관리자|실행|run)\s+", "", t)
+    t = re.sub(r"^(관리자|실행|run)\s+", "", t)
+    t = re.sub(r"^py3? ", "python ", t)
+    if t in RUN_ALIAS:
+        return RUN_ALIAS[t]
+    return t if t in RUN_CMDS else None
+
+
+def _run_job(key):
+    args, timeout, title = RUN_CMDS[key]
+    t0 = time.time()
+    env = dict(__import__("os").environ, PYTHONIOENCODING="utf-8")
+    try:
+        cmd = args if args[0] == "cmd" else [sys.executable] + args
+        r = subprocess.run(cmd, cwd=str(config.BASE_DIR), capture_output=True, timeout=timeout, env=env,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        out = (r.stdout or b"").decode("utf-8", "replace") + (r.stderr or b"").decode("utf-8", "replace")
+        ok = r.returncode == 0
+    except subprocess.TimeoutExpired:
+        out, ok = "제한 시간이 지나서 멈췄어요.", False
+    except Exception as e:
+        out, ok = "실행 오류: " + str(e)[:120], False
+    if key == "after_close":   # 결과는 after_close_report.txt 에 있어요: 끝부분을 보여 줘요
+        try:
+            out = open(config.BASE_DIR / "after_close_report.txt", encoding="utf-8", errors="replace").read()
+        except Exception:
+            pass
+    tail = "\n".join([ln for ln in out.splitlines() if ln.strip()][-14:])[-900:]
+    mins = (time.time() - t0) / 60
+    msg = f"[{title}] {'끝났어요' if ok else '실패했어요'} ({mins:.1f}분 걸림)\n{tail}" if tail else f"[{title}] {'끝났어요' if ok else '실패했어요'} ({mins:.1f}분 걸림)"
+    try:
+        notify.send("하임님, " + msg, mention=True)
+    except Exception as e:
+        print("실행 결과 알림 실패:", str(e)[:80])
+    RUN_REPLIES.append(msg)
+    RUN_LOCK.release()
+
+
+def run_cmd(text):
+    """대화창 글이 정해 둔 명령이면 백그라운드로 돌리고 시작 안내를 돌려줘요. 아니면 None."""
+    key = _run_key(text)
+    if not key:
+        return None
+    if not RUN_LOCK.acquire(blocking=False):
+        return "지금 다른 작업이 돌고 있어요. 끝나면 디스코드로 알려 드릴 테니, 그 뒤에 다시 보내 주세요."
+    __import__("threading").Thread(target=_run_job, args=(key,), daemon=True).start()
+    return f"시작했어요: {RUN_CMDS[key][2]}. 끝나면 디스코드로 알려 드릴게요 (대화창에도 올려요)."
 
 
 # ---------------- 대시보드 대화창 (깃허브 가지로 주고받기) ----------------
@@ -722,6 +799,9 @@ def add_outbox(st, who, text, t=None, **kw):
 
 def relay_once(st):
     """새 질문에 답하고 결과를 올려요. 처리한 질문 수를 돌려줘요."""
+    while RUN_REPLIES:   # 끝난 작업 결과를 대화창에 올려요
+        add_outbox(st, "관리자", RUN_REPLIES.pop(0))
+        log_chat("관리자", "작업 결과를 올렸어요")
     inbox = fetch_inbox()
     now = time.time()
     n = 0

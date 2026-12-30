@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 16:24",
+  "updated": "2026-12-30 09:01",
   "model": "다수결",
   "cash": 10254936,
   "history": [
@@ -90,8 +90,8 @@
       "name": "셀트리온",
       "qty": 18,
       "avg": 217217,
-      "price": 224500.0,
-      "pct": 3.35
+      "price": 224000.0,
+      "pct": 3.12
     },
     {
       "code": "086280",
@@ -106,8 +106,8 @@
       "name": "애플",
       "qty": 4,
       "avg": 450021,
-      "price": 458318.03302001953,
-      "pct": 1.84
+      "price": 459173.87286901847,
+      "pct": 2.03
     }
   ],
   "n_trades": 5,
@@ -357,14 +357,6 @@
       "held": false
     },
     {
-      "code": "AAPL",
-      "name": "애플",
-      "score": 0.188,
-      "yes": "Ollama(기본), codeeater-ft-latest, V5 추세",
-      "no": "",
-      "held": true
-    },
-    {
       "code": "AMZN",
       "name": "아마존",
       "score": 0.188,
@@ -394,6 +386,14 @@
       "score": 0.125,
       "yes": "R+qwen3-8b, 리서치 호재",
       "no": "",
+      "held": false
+    },
+    {
+      "code": "012330",
+      "name": "현대모비스",
+      "score": 0.125,
+      "yes": "codeeater-ft-latest, V+codeeater-trader-latest, V5 추세",
+      "no": "R+codeeater-ft-latest",
       "held": false
     }
   ],
@@ -444,18 +444,18 @@
   ],
   "report": "2026-12-29 기준 합의 점수 1위는 셀트리온 (+0.44)예요. 매수선(+0.40) 이상은 1종목: 셀트리온 +0.44. 내일 시가 주문: SELL 애플, BUY 브로드컴",
   "panel": {
-    "updated": "2026-12-29 16:24",
+    "updated": "2026-12-30 09:01",
     "accounts": [
       {
         "label": "본 전략",
         "kind": "main",
-        "equity": 19099348,
-        "day": 0.92,
-        "ret": -4.5,
+        "equity": 19083271,
+        "day": -0.08,
+        "ret": -4.58,
         "pos": 3,
         "pend": 0,
         "trades": 23,
-        "last": "2026-12-29"
+        "last": "2026-12-30"
       },
       {
         "label": "Ollama(기본)",
@@ -610,9 +610,9 @@
       },
       {
         "name": "backtest",
-        "time": "2026-12-29 09:06:46",
+        "time": "2026-12-29 18:53:49",
         "ok": true,
-        "note": "20일/120일 이동평균 · 손절 -7% · 추적 손절 20% · 갭 잦은 종목 건너뜀(7%x3회) · 동시 보유 10종목"
+        "note": "20일/120일 이동평균 · 손절 -7% · 갭 잦은 종목 건너뜀(7%x3회) · 동시 보유 10종목"
       },
       {
         "name": "codeeater",
@@ -622,19 +622,19 @@
       },
       {
         "name": "codeeater_scout",
-        "time": "2026-12-29 16:24:03",
+        "time": "2026-12-30 08:59:54",
         "ok": true,
-        "note": "이번 주 3749개 시험, 후보 30개"
+        "note": "이번 주 3862개 시험, 후보 30개"
       },
       {
         "name": "main",
-        "time": "2026-12-29 16:02:32",
+        "time": "2026-12-30 09:01:06",
         "ok": true,
         "note": "거래 0건, 예약 0건"
       },
       {
         "name": "monitor",
-        "time": "2026-12-29 14:00:25",
+        "time": "2026-12-30 09:00:31",
         "ok": true,
         "note": "감시 2종목"
       },
@@ -664,7 +664,7 @@
       },
       {
         "name": "관리자 대화",
-        "time": "2026-12-29 16:20:56",
+        "time": "2026-12-30 08:55:12",
         "ok": true,
         "note": "작동 중"
       }
@@ -672,17 +672,19 @@
     "codeeater": {
       "v": 5,
       "versions": 5,
-      "tests": 3749,
-      "rounds": 4401,
+      "tests": 3862,
+      "rounds": 4821,
       "cands": 30,
       "need": 11.9
     },
     "knowledge": {
       "tips": 80,
-      "read": 287,
-      "train": 476,
+      "read": 326,
+      "train": 525,
       "train_status": "",
-      "m": [],
+      "m": [
+        "codeeater-trader:m1"
+      ],
       "ft": [
         "FT3",
         "FT4"
@@ -695,11 +697,6 @@
         "2026-12-24"
       ],
       "models": [
-        {
-          "model": "qwen3:8b",
-          "done": 550,
-          "total": 550
-        },
         {
           "model": "codeeater:latest",
           "done": 550,
@@ -717,20 +714,10 @@
         }
       ]
     },
-    "ollama": [
-      "codeeater-ft:f3",
-      "codeeater-ft:f4",
-      "codeeater-ft:latest",
-      "codeeater-trader:latest",
-      "codeeater-trader:m1",
-      "codeeater-trader:m2",
-      "codeeater:latest",
-      "qwen3-vl:4b",
-      "qwen3:8b"
-    ],
+    "ollama": [],
     "news": {
-      "days": 22,
-      "last": "26.12.29",
+      "days": 23,
+      "last": "26.12.30",
       "research_days": 21,
       "research_date": "2026-12-29"
     }
