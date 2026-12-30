@@ -58,5 +58,29 @@
     "tax": 3631,
     "pnl": -180777,
     "reason": "AI: 손실 -8.5% 로 손절"
+  },
+  {
+    "time": "2026-12-30 16:36:55",
+    "side": "SELL",
+    "code": "AAPL",
+    "name": "애플",
+    "price": 459930,
+    "qty": 4,
+    "fee": 6439,
+    "tax": 0,
+    "pnl": 26897,
+    "reason": "AI: 합의 점수 +0.00 로 식음"
+  },
+  {
+    "time": "2026-12-30 16:36:55",
+    "side": "BUY",
+    "code": "AVGO",
+    "name": "브로드컴",
+    "price": 535391,
+    "qty": 3,
+    "fee": 5621,
+    "tax": 0,
+    "pnl": 0,
+    "reason": "AI: 합의 +0.46 (codeeater-latest, codeeater-trader-latest, R+codeeater-trader-latest, "
   }
 ]

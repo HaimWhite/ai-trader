@@ -1,5 +1,5 @@
 {
-  "cash": 10254936,
+  "cash": 10476423,
   "positions": {
     "068270": {
       "name": "셀트리온",
@@ -15,26 +15,20 @@
       "cost_basis": 3847411,
       "peak": 213713
     },
-    "AAPL": {
-      "name": "애플",
-      "qty": 4,
-      "avg_price": 450021,
-      "cost_basis": 1806384,
-      "peak": 450021
+    "AVGO": {
+      "name": "브로드컴",
+      "qty": 3,
+      "avg_price": 535391,
+      "cost_basis": 1611794,
+      "peak": 535391
     }
   },
   "pending": {
-    "AAPL": {
-      "side": "SELL",
-      "reason": "합의 점수 +0.00 로 식음",
-      "date": "2026-12-28",
-      "created": "2026-12-28 20:47"
-    },
-    "AVGO": {
+    "012330": {
       "side": "BUY",
-      "reason": "합의 +0.46 (codeeater-latest, codeeater-trader-latest, R+codeeater-trader-latest, ",
-      "date": "2026-12-28",
-      "created": "2026-12-29 07:38"
+      "reason": "합의 +0.56 (codeeater-ft-latest, R+codeeater-trader-latest, R+qwen3-8b, V+codeeate",
+      "date": "2026-12-30",
+      "created": "2026-12-30 16:36"
     }
   }
 }

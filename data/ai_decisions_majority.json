@@ -121,5 +121,17 @@
     "date": "2026-12-29",
     "note": "투표 참여 16표 무게, 매수선 +0.40, 매도선 +0.10",
     "orders": []
+  },
+  {
+    "date": "2026-12-30",
+    "note": "투표 참여 16표 무게, 매수선 +0.40, 매도선 +0.10",
+    "orders": [
+      {
+        "side": "BUY",
+        "code": "012330",
+        "reason": "합의 +0.56 (codeeater-ft-latest, R+codeeater-trader-latest, R+qwen3-8b, V+codeeate",
+        "name": "현대모비스"
+      }
+    ]
   }
 ]
