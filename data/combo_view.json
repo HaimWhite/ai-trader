@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-31 09:15",
+  "updated": "2026-12-31 16:05",
   "start_date": "2026-12-29",
   "start_cash": 5000000,
   "daily": 30000,
   "grid_share": 0.2,
-  "deposited": 5030000,
-  "equity": 5109387,
-  "profit": 79387,
-  "return_pct": 1.58,
+  "deposited": 5060000,
+  "equity": 5139251,
+  "profit": 79251,
+  "return_pct": 1.57,
   "stock": {
-    "deposited": 4030000,
-    "equity": 4109366,
+    "deposited": 4060000,
+    "equity": 4139366,
     "profit": 79366,
-    "return_pct": 1.97,
-    "cash": 421366,
+    "return_pct": 1.95,
+    "cash": 451366,
     "positions": [
       {
         "name": "셀트리온",
@@ -33,6 +33,11 @@
       }
     ],
     "skipped": [
+      {
+        "name": "메타",
+        "why": "1주 값 941,575원이 종목당 예산 413,937원보다 커서 못 샀어요",
+        "date": "2026-12-31"
+      },
       {
         "name": "메타",
         "why": "1주 값 968,888원이 종목당 예산 410,989원보다 커서 못 샀어요",
@@ -199,13 +204,13 @@
   },
   "grid": {
     "budget": 1000000,
-    "equity": 1000021,
-    "profit": 21,
+    "equity": 999885,
+    "profit": -115,
     "realized": 148,
-    "unrealized": -145,
+    "unrealized": -282,
     "round_trips": 1,
     "usd": 37.0,
-    "rate": 1332.08,
+    "rate": 1328.38,
     "state": "범위 안",
     "lots": [
       {
@@ -213,7 +218,7 @@
         "qty": 37,
         "buy": 1335.5,
         "sell": 1340,
-        "now_gain": -145,
+        "now_gain": -282,
         "date": "2026-12-29"
       }
     ],
@@ -270,6 +275,12 @@
       "equity": 5109331,
       "deposited": 5030000,
       "return_pct": 1.58
+    },
+    {
+      "date": "2026-12-31",
+      "equity": 5139331,
+      "deposited": 5060000,
+      "return_pct": 1.57
     }
   ]
 }

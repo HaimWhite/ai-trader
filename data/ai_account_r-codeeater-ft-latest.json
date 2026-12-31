@@ -1,18 +1,26 @@
 {
-  "cash": 19815879,
-  "positions": {},
-  "pending": {
+  "cash": 17981607,
+  "positions": {
     "AMZN": {
-      "side": "BUY",
-      "reason": "호재 요약 있음, 60일 변동성 낮음",
-      "date": "2026-12-29",
-      "created": "2026-12-29 16:14"
-    },
+      "name": "아마존",
+      "qty": 5,
+      "avg_price": 365575,
+      "cost_basis": 1834272,
+      "peak": 365575
+    }
+  },
+  "pending": {
     "000270": {
       "side": "BUY",
       "reason": "기아 주가 상승세 지속 기대",
       "date": "2026-12-30",
       "created": "2026-12-30 16:32"
+    },
+    "AMZN": {
+      "side": "SELL",
+      "reason": "손절 -1.1%로 손실 작게 자르기",
+      "date": "2026-12-30",
+      "created": "2026-12-31 16:21"
     }
   }
 }

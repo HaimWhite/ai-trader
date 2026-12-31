@@ -131,6 +131,12 @@
         "code": "012330",
         "reason": "합의 +0.56 (codeeater-ft-latest, R+codeeater-trader-latest, R+qwen3-8b, V+codeeate",
         "name": "현대모비스"
+      },
+      {
+        "side": "BUY",
+        "code": "207940",
+        "reason": "합의 +0.44 (R+codeeater-trader-latest, V+codeeater-trader-latest, V+R+codeeater-ft",
+        "name": "삼성바이오로직스"
       }
     ]
   }
