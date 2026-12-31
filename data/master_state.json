@@ -26,7 +26,8 @@
     "1798443728616758",
     "1798444387546875",
     "1798620324918734",
-    "1798655462709343"
+    "1798655462709343",
+    "1798729571419304"
   ],
   "outbox": {
     "chat": [
@@ -478,13 +479,32 @@
         "t": "2026-12-31 17:36",
         "who": "보고",
         "text": "2026-12-31 관리자 총괄 보고예요.\n\n[결과]\n본 전략은 -3.73%, 1위 계좌는 'V+codeeater-trader-latest' (+2.85%)예요.\n• V+codeeater-trader-latest: 20,569,289원 (+2.85%), 보유 4종목\n• 다수결: 20,345,896원 (+1.73%), 보유 3종목\n• R+qwen3-8b: 20,208,498원 (+1.04%), 보유 5종목\n• V+R+codeeater-ft-latest: 20,057,930원 (+0.29%), 보유 1종목\n• V+R+codeeater-trader-latest: 20,057,930원 (+0.29%), 보유 1종목\n• V+R+qwen3-8b: 20,000,000원 (+0.00%), 보유 0종목\n• R+codeeater-ft-latest: 19,790,091원 (-1.05%), 보유 1종목\n• codeeater-ft-latest: 19,667,575원 (-1.66%), 보유 5종목\n• codeeater-trader-latest: 19,642,640원 (-1.79%), 보유 5종목\n• V+codeeater-ft-latest: 19,357,253원 (-3.21%), 보유 0종목\n• 본 전략: 19,253,553원 (-3.73%), 보유 3종목\n• R+codeeater-trader-latest: 18,725,283원 (-6.37%), 보유 6종목\n최근 본 전략 거래:  매도 테슬라,  매수 메타,  매도 애플\n\n[문제]\n지금 확인된 문제가 없어요.\n\n[의견 · 다수결]\n2026-12-30 기준 합의 점수 1위는 현대모비스 (+0.56)예요. 매수선(+0.40) 이상은 4종목: 현대모비스 +0.56, 삼성바이오로직스 +0.44, 셀트리온 +0.44, 브로드컴 +0.44. 내일 시가 주문: BUY 현대모비스, BUY 삼성바이오로직스\n• 현대모비스 +0.56 · 찬성: codeeater-ft-latest, R+codeeater-trader-latest, R+qwen3-8b, V+codeeater-trader-latest, V+R+codeeater-ft-latest, V+R+codeeater-trader-latest, V+R+qwen3-8b, V5 추세, 리서치 호재\n• 삼성바이오로직스 +0.44 · 찬성: R+codeeater-trader-latest, V+codeeater-trader-latest, V+R+codeeater-ft-latest, V+R+codeeater-trader-latest, V+R+qwen3-8b, V5 추세, 리서치 호재\n• 셀트리온 +0.44 · 찬성: 본 전략, codeeater-trader-latest, V+codeeater-ft-latest, V+codeeater-trader-latest, V+R+codeeater-trader-latest, V+R+qwen3-8b, V5 추세 · 반대: V+R+codeeater-ft-latest\n• 브로드컴 +0.44 · 찬성: codeeater-latest, codeeater-trader-l"
+      },
+      {
+        "t": "2027-01-01 00:05",
+        "who": "알림",
+        "text": "하임님, 관리자가 확인이 필요한 점을 찾았어요.\n• 코드이터 주간 적용이 9일째 안 돌았어요 (마지막 2026-12-23). 금요일 16:15 작업이 건너뛰어졌거나 실패한 것 같아요.\n제가 할 수 있는 조치가 있어요. 대시보드 대화창에서 '관리자 복구'라고 보내 주시면 해 드릴게요."
+      },
+      {
+        "t": "2027-01-01 00:06",
+        "who": "하임님",
+        "text": "관리자 복구",
+        "id": "1798729571419304"
+      },
+      {
+        "t": "2027-01-01 00:13",
+        "who": "관리자",
+        "text": "• 코드이터 주간 적용(codeeater.py --apply)을 지금 실행 (본 전략은 바뀌지 않고, 코드이터 버전 선택만 해요): 끝났어요.\n조치 후 다시 확인했더니 남은 문제는 없어요.",
+        "re": "1798729571419304"
       }
     ],
     "busy": "",
-    "alive": "2026-12-31 23:11:52"
+    "alive": "2027-01-01 01:02:28"
   },
   "dirty": false,
-  "last_push": 1798726312.702827,
-  "alerts": {},
+  "last_push": 1798732948.3756943,
+  "alerts": {
+    "ce_apply": "2027-01-01"
+  },
   "report_day": "2026-12-31"
 }
