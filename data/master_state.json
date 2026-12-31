@@ -473,13 +473,18 @@
         "who": "관리자",
         "text": "AI 벡테스트는 정상 상태입니다. 2026-12-30 09:01 기준 20일/120일 이동평균, 손절 -7%, 갭 잦은 종목 건너뜀(7%x3회), 동시 보류 중입니다.",
         "re": "1798655462709343"
+      },
+      {
+        "t": "2026-12-31 17:36",
+        "who": "보고",
+        "text": "2026-12-31 관리자 총괄 보고예요.\n\n[결과]\n본 전략은 -3.73%, 1위 계좌는 'V+codeeater-trader-latest' (+2.85%)예요.\n• V+codeeater-trader-latest: 20,569,289원 (+2.85%), 보유 4종목\n• 다수결: 20,345,896원 (+1.73%), 보유 3종목\n• R+qwen3-8b: 20,208,498원 (+1.04%), 보유 5종목\n• V+R+codeeater-ft-latest: 20,057,930원 (+0.29%), 보유 1종목\n• V+R+codeeater-trader-latest: 20,057,930원 (+0.29%), 보유 1종목\n• V+R+qwen3-8b: 20,000,000원 (+0.00%), 보유 0종목\n• R+codeeater-ft-latest: 19,790,091원 (-1.05%), 보유 1종목\n• codeeater-ft-latest: 19,667,575원 (-1.66%), 보유 5종목\n• codeeater-trader-latest: 19,642,640원 (-1.79%), 보유 5종목\n• V+codeeater-ft-latest: 19,357,253원 (-3.21%), 보유 0종목\n• 본 전략: 19,253,553원 (-3.73%), 보유 3종목\n• R+codeeater-trader-latest: 18,725,283원 (-6.37%), 보유 6종목\n최근 본 전략 거래:  매도 테슬라,  매수 메타,  매도 애플\n\n[문제]\n지금 확인된 문제가 없어요.\n\n[의견 · 다수결]\n2026-12-30 기준 합의 점수 1위는 현대모비스 (+0.56)예요. 매수선(+0.40) 이상은 4종목: 현대모비스 +0.56, 삼성바이오로직스 +0.44, 셀트리온 +0.44, 브로드컴 +0.44. 내일 시가 주문: BUY 현대모비스, BUY 삼성바이오로직스\n• 현대모비스 +0.56 · 찬성: codeeater-ft-latest, R+codeeater-trader-latest, R+qwen3-8b, V+codeeater-trader-latest, V+R+codeeater-ft-latest, V+R+codeeater-trader-latest, V+R+qwen3-8b, V5 추세, 리서치 호재\n• 삼성바이오로직스 +0.44 · 찬성: R+codeeater-trader-latest, V+codeeater-trader-latest, V+R+codeeater-ft-latest, V+R+codeeater-trader-latest, V+R+qwen3-8b, V5 추세, 리서치 호재\n• 셀트리온 +0.44 · 찬성: 본 전략, codeeater-trader-latest, V+codeeater-ft-latest, V+codeeater-trader-latest, V+R+codeeater-trader-latest, V+R+qwen3-8b, V5 추세 · 반대: V+R+codeeater-ft-latest\n• 브로드컴 +0.44 · 찬성: codeeater-latest, codeeater-trader-l"
       }
     ],
     "busy": "",
-    "alive": "2026-12-31 16:54:59"
+    "alive": "2026-12-31 17:53:05"
   },
   "dirty": false,
-  "last_push": 1798703699.1136773,
+  "last_push": 1798707185.5140219,
   "alerts": {},
-  "report_day": "2026-12-30"
+  "report_day": "2026-12-31"
 }
