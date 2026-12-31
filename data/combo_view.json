@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-30 16:02",
+  "updated": "2026-12-31 09:15",
   "start_date": "2026-12-29",
   "start_cash": 5000000,
   "daily": 30000,
   "grid_share": 0.2,
   "deposited": 5030000,
-  "equity": 5109135,
-  "profit": 79135,
-  "return_pct": 1.57,
+  "equity": 5109387,
+  "profit": 79387,
+  "return_pct": 1.58,
   "stock": {
     "deposited": 4030000,
     "equity": 4109366,
@@ -199,13 +199,13 @@
   },
   "grid": {
     "budget": 1000000,
-    "equity": 999769,
-    "profit": -231,
-    "realized": 0,
-    "unrealized": -267,
-    "round_trips": 0,
-    "usd": 74.0,
-    "rate": 1329.88,
+    "equity": 1000021,
+    "profit": 21,
+    "realized": 148,
+    "unrealized": -145,
+    "round_trips": 1,
+    "usd": 37.0,
+    "rate": 1332.08,
     "state": "범위 안",
     "lots": [
       {
@@ -213,15 +213,7 @@
         "qty": 37,
         "buy": 1335.5,
         "sell": 1340,
-        "now_gain": -226,
-        "date": "2026-12-29"
-      },
-      {
-        "line": 1330.0,
-        "qty": 37,
-        "buy": 1330.5,
-        "sell": 1335,
-        "now_gain": -41,
+        "now_gain": -145,
         "date": "2026-12-29"
       }
     ],
@@ -255,6 +247,14 @@
         "price": 1330.5,
         "qty": 37,
         "gain": 0
+      },
+      {
+        "date": "2026-12-30",
+        "side": "SELL",
+        "line": 1330.0,
+        "price": 1334.5,
+        "qty": 37,
+        "gain": 148
       }
     ]
   },
@@ -267,7 +267,7 @@
     },
     {
       "date": "2026-12-30",
-      "equity": 5109672,
+      "equity": 5109331,
       "deposited": 5030000,
       "return_pct": 1.58
     }

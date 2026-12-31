@@ -1,35 +1,35 @@
 {
  "005930": {
   "ok": true,
-  "yield_pct": 2.95,
+  "yield_pct": 3.04,
   "annual": 5347.0,
   "last_date": "2026-09-29",
   "currency": "KRW"
  },
  "000660": {
   "ok": true,
-  "yield_pct": 1.96,
+  "yield_pct": 2.01,
   "annual": 22625.0,
   "last_date": "2026-11-27",
   "currency": "KRW"
  },
  "035420": {
   "ok": true,
-  "yield_pct": 1.67,
+  "yield_pct": 1.7,
   "annual": 2630.0,
   "last_date": "2026-02-26",
   "currency": "KRW"
  },
  "005380": {
   "ok": true,
-  "yield_pct": 3.14,
+  "yield_pct": 3.15,
   "annual": 10000.0,
   "last_date": "2026-11-27",
   "currency": "KRW"
  },
  "105560": {
   "ok": true,
-  "yield_pct": 3.5,
+  "yield_pct": 3.56,
   "annual": 5070.0,
   "last_date": "2026-11-11",
   "currency": "KRW"
@@ -42,7 +42,7 @@
  },
  "000270": {
   "ok": true,
-  "yield_pct": 6.23,
+  "yield_pct": 6.26,
   "annual": 6800.0,
   "last_date": "2026-03-24",
   "currency": "KRW"
@@ -63,21 +63,21 @@
  },
  "055550": {
   "ok": true,
-  "yield_pct": 3.53,
+  "yield_pct": 3.58,
   "annual": 3100.0,
   "last_date": "2026-11-02",
   "currency": "KRW"
  },
  "012330": {
   "ok": true,
-  "yield_pct": 1.4,
+  "yield_pct": 1.41,
   "annual": 6500.0,
   "last_date": "2026-08-07",
   "currency": "KRW"
  },
  "033780": {
   "ok": true,
-  "yield_pct": 4.13,
+  "yield_pct": 4.11,
   "annual": 6600.0,
   "last_date": "2026-08-20",
   "currency": "KRW"
@@ -91,7 +91,7 @@
  },
  "086280": {
   "ok": true,
-  "yield_pct": 2.56,
+  "yield_pct": 2.54,
   "annual": 5800.0,
   "last_date": "2026-03-30",
   "currency": "KRW"
@@ -125,7 +125,7 @@
  },
  "086520": {
   "ok": true,
-  "yield_pct": 0.2,
+  "yield_pct": 0.19,
   "annual": 150.0,
   "last_date": "2026-03-30",
   "currency": "KRW"
@@ -145,7 +145,7 @@
  },
  "NVDA": {
   "ok": true,
-  "yield_pct": 0.54,
+  "yield_pct": 0.56,
   "annual": 0.76,
   "last_date": "2026-12-02",
   "currency": "USD"
@@ -172,14 +172,14 @@
  },
  "GOOGL": {
   "ok": true,
-  "yield_pct": 0.3,
+  "yield_pct": 0.31,
   "annual": 0.87,
   "last_date": "2026-12-07",
   "currency": "USD"
  },
  "META": {
   "ok": true,
-  "yield_pct": 0.29,
+  "yield_pct": 0.3,
   "annual": 2.1,
   "last_date": "2026-12-14",
   "currency": "USD"
@@ -192,7 +192,7 @@
  },
  "AVGO": {
   "ok": true,
-  "yield_pct": 0.67,
+  "yield_pct": 0.68,
   "annual": 2.67,
   "last_date": "2026-12-21",
   "currency": "USD"
@@ -203,5 +203,5 @@
   "annual": 0,
   "last_date": null
  },
- "_updated": "2026-12-30"
+ "_updated": "2026-12-31"
 }
