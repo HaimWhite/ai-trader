@@ -35,6 +35,12 @@
       "reason": "합의 +0.44 (R+codeeater-trader-latest, V+codeeater-trader-latest, V+R+codeeater-ft",
       "date": "2026-12-30",
       "created": "2026-12-31 16:25"
+    },
+    "086280": {
+      "side": "SELL",
+      "reason": "합의 점수 +0.06 로 식음",
+      "date": "2026-12-31",
+      "created": "2027-01-01 16:38"
     }
   }
 }

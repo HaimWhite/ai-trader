@@ -1,19 +1,19 @@
 {
-  "updated": "2027-01-01 09:13",
+  "updated": "2027-01-01 16:09",
   "start_date": "2026-12-29",
   "start_cash": 5000000,
   "daily": 30000,
   "grid_share": 0.2,
-  "deposited": 5060000,
-  "equity": 5139559,
-  "profit": 79559,
-  "return_pct": 1.57,
+  "deposited": 5090000,
+  "equity": 5169055,
+  "profit": 79055,
+  "return_pct": 1.55,
   "stock": {
-    "deposited": 4060000,
-    "equity": 4139366,
+    "deposited": 4090000,
+    "equity": 4169366,
     "profit": 79366,
-    "return_pct": 1.95,
-    "cash": 451366,
+    "return_pct": 1.94,
+    "cash": 481366,
     "positions": [
       {
         "name": "셀트리온",
@@ -33,6 +33,16 @@
       }
     ],
     "skipped": [
+      {
+        "name": "메타",
+        "why": "1주 값 940,983원이 종목당 예산 416,937원보다 커서 못 샀어요",
+        "date": "2027-01-01"
+      },
+      {
+        "name": "테슬라",
+        "why": "1주 값 521,915원이 종목당 예산 416,937원보다 커서 못 샀어요",
+        "date": "2027-01-01"
+      },
       {
         "name": "메타",
         "why": "1주 값 941,575원이 종목당 예산 413,937원보다 커서 못 샀어요",
@@ -204,13 +214,13 @@
   },
   "grid": {
     "budget": 1000000,
-    "equity": 1000193,
-    "profit": 193,
+    "equity": 999689,
+    "profit": -311,
     "realized": 148,
-    "unrealized": 9,
+    "unrealized": -495,
     "round_trips": 1,
     "usd": 74.0,
-    "rate": 1333.61,
+    "rate": 1326.8,
     "state": "범위 안",
     "lots": [
       {
@@ -218,7 +228,7 @@
         "qty": 37,
         "buy": 1335.5,
         "sell": 1340,
-        "now_gain": -88,
+        "now_gain": -340,
         "date": "2026-12-29"
       },
       {
@@ -226,7 +236,7 @@
         "qty": 37,
         "buy": 1330.5,
         "sell": 1335,
-        "now_gain": 97,
+        "now_gain": -155,
         "date": "2026-12-31"
       }
     ],
@@ -297,6 +307,12 @@
       "equity": 5139559,
       "deposited": 5060000,
       "return_pct": 1.57
+    },
+    {
+      "date": "2027-01-01",
+      "equity": 5169559,
+      "deposited": 5090000,
+      "return_pct": 1.56
     }
   ]
 }

@@ -22,5 +22,11 @@
     "equity": 5190834,
     "deposited": 5090000,
     "return_pct": 1.98
+  },
+  {
+    "date": "2027-01-01",
+    "equity": 5221855,
+    "deposited": 5120000,
+    "return_pct": 1.99
   }
 ]

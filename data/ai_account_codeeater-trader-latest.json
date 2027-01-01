@@ -1,13 +1,6 @@
 {
-  "cash": 5734553,
+  "cash": 9855480,
   "positions": {
-    "NFLX": {
-      "name": "넷플릭스",
-      "qty": 50,
-      "avg_price": 81089,
-      "cost_basis": 4068640,
-      "peak": 81089
-    },
     "000270": {
       "name": "기아",
       "qty": 41,
@@ -37,12 +30,5 @@
       "peak": 515416
     }
   },
-  "pending": {
-    "NFLX": {
-      "side": "SELL",
-      "reason": "이익 실현 및 포트폴리오 재구성",
-      "date": "2026-12-30",
-      "created": "2026-12-31 16:11"
-    }
-  }
+  "pending": {}
 }
