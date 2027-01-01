@@ -24188,5 +24188,775 @@
   "ollama": 0,
   "summary": "중립적 뉴스가 많아 단기 주가 영향 미미",
   "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "068270",
+  "name": "셀트리온",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "셀트리온, 주가 상승 및 실적 호조로 큰 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 7,
+  "kw": 1,
+  "ollama": 1,
+  "summary": "현대글로비스, 중국 수출 호재와 주가 상승세로 단기 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 관련 논란과 주가 하락 압력으로 악재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "테슬라 주가 4년 만에 연간 하락 전망, AI 기대감 약화 및 주가 하락세",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "보안 취약점 우려와 DRAM 비용 증가로 악재 영향",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 관련 논의와 상용화 지연 소식으로 영향 불확실",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 2,
+  "summary": "노사 갈등 해소와 투자자 관심으로 큰 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 하락과 호재·악재 혼합으로 판단 불가",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "매각 추진 및 주가 상승세로 단기 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 및 건전성 우려로 악재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "263750",
+  "name": "펄어비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "신작 기대감과 해외 성과로 단기 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "중국 배터리 수출 제한 기대감과 해외 공장 운영 확대로 큰 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "247540",
+  "name": "에코프로비엠",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "외국인 순매수와 2차전지 소재 호재로 단기 상승세",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 2,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "KT&G 관련 뉴스 없음, 중립",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "086520",
+  "name": "에코프로",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "외국인 순매수와 주가 급등으로 큰 호재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 관련 리스크 우려로 주가 약세 압박",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "중립적 뉴스 혼합으로 단기 주가 영향 미미",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "해외 원전 진출 기대감으로 주가 상승 기대",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "신한지주, 주가 하락 및 경영 구조 변화 관련 악재",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "000270",
+  "name": "기아",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "엔진결함 소송 합의로 신뢰도 하락 및 재무 부담",
+  "model": "qwen3:8b"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "068270",
+  "name": "셀트리온",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "주가 상승 기대감과 신제형 허가 소식으로 호재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 7,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "주가 상승세이지만 소송·재무 악재로 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 책임자 발언 논란으로 주가 하락 악재",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "주가 연간 하락 전망에 실적 악재로 판단",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "보안 취약점 제기로 악재 우상향",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 관련 호재와 악재 요소 혼재로 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 2,
+  "summary": "노사 갈등 해소로 생산 차질 없어 주가 상승세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "브로드컴, 오픈AI 칩 대출로 리스크 확대에 주가 하락",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 변동성 있음, 매각 소식으로 호재 가능성 있음",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락세에 실적 호재 기대감으로 갈등",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "263750",
+  "name": "펄어비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "글로벌 성공 기대되나 신작 흥행 불확실성으로 중립",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "중국 배터리 수출 제한 기대로 주가 급등세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "247540",
+  "name": "에코프로비엠",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "외국인 연속 순매수와 연말 반등 기대로 상승세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 2,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "관련 뉴스 없음",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "086520",
+  "name": "에코프로",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "외국인 순매수와 호재 기대로 주가 상승세",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 리더십 우려로 주가 하향 전망",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "KB금융, 최근 뉴스에 호재와 악재가 섞여 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "해외 원전 진출 호재 있지만 최근 주가 변동성 큰 것으로 보여 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "신한지주 관련 뉴스는 호재와 악재가 혼재되어 판단 불가",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "000270",
+  "name": "기아",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "미국 엔진결함 소송 1000억 합의로 신뢰도 하락",
+  "model": "codeeater-ft:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "068270",
+  "name": "셀트리온",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "셀트리온, 주가 상승 및 실적 호재로 큰 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 7,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "주가 상승 소식과 함께 중립적 요소가 혼재되어 판단 불가",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 관련 논란과 주가 하락 압력으로 악재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "테슬라 주가 4년 만에 연간 하락 전망, AI 기대감 약화 및 주가 하락세",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "보안 취약점 제기와 DRAM 비용 증가로 악재 영향",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 관련 논의와 상용화 지연 소식으로 영향 불확실",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 2,
+  "summary": "노사 갈등 해소와 투자자 관심으로 큰 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 하락과 호재·악재 혼합으로 판단 불가",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "매각 추진 및 주가 상승세로 단기 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 및 건전성 우려로 악재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "263750",
+  "name": "펄어비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "신작 기대감과 해외 성과로 단기 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "중국 배터리 수출 제한 기대감과 해외 공장 운영 확대로 큰 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "247540",
+  "name": "에코프로비엠",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "외국인 순매수와 2차전지 소재 호재로 단기 상승세",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 2,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "KT&G 관련 뉴스 없음, 중립",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "086520",
+  "name": "에코프로",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "외국인 순매수와 주가 급등으로 큰 호재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 관련 리스크 우려로 주가 약세 압박",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "중립적 뉴스 혼합으로 단기 주가 영향 미미",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "015760",
+  "name": "한국전력",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "해외 원전 진출 기대감으로 주가 상승 기대",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "055550",
+  "name": "신한지주",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "신한지주, 주가 하락 및 금융 관련 소식 혼합으로 약세 악재",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "000270",
+  "name": "기아",
+  "n": 8,
+  "kw": -1,
+  "ollama": -2,
+  "summary": "엔진결함 소송 합의로 신뢰도 하락 및 재무 부담",
+  "model": "codeeater-trader:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "068270",
+  "name": "셀트리온",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "셀트리온, 주가 상승 및 실적 호재로 큰 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "086280",
+  "name": "현대글로비스",
+  "n": 7,
+  "kw": 1,
+  "ollama": 0,
+  "summary": "주가 상승 소식과 함께 중립적 요소가 혼재되어 판단 불가",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "META",
+  "name": "메타",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 관련 논란과 주가 하락 압력으로 악재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "TSLA",
+  "name": "테슬라",
+  "n": 8,
+  "kw": 0,
+  "ollama": -2,
+  "summary": "테슬라 주가 4년 만에 연간 하락 전망, AI 기대감 약화 및 주가 하락세",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AAPL",
+  "name": "애플",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "보안 취약점 제기와 DRAM 비용 증가로 악재 영향",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AMZN",
+  "name": "아마존",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "AI 관련 논의와 상용화 지연 소식으로 영향 불확실",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "207940",
+  "name": "삼성바이오로직스",
+  "n": 8,
+  "kw": -1,
+  "ollama": 2,
+  "summary": "노사 갈등 해소와 투자자 관심으로 큰 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "AVGO",
+  "name": "브로드컴",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "주가 하락과 호재·악재 혼합으로 판단 불가",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "012330",
+  "name": "현대모비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "매각 추진 및 주가 상승세로 단기 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "032830",
+  "name": "삼성생명",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "주가 하락 및 건전성 우려로 악재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "263750",
+  "name": "펄어비스",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "신작 기대감과 해외 성과로 단기 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "006400",
+  "name": "삼성SDI",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "중국 배터리 수출 제한 기대감과 해외 공장 운영 확대로 큰 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "247540",
+  "name": "에코프로비엠",
+  "n": 8,
+  "kw": 0,
+  "ollama": 1,
+  "summary": "외국인 순매수와 2차전지 소재 호재로 단기 상승세",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "033780",
+  "name": "KT&G",
+  "n": 2,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "KT&G 관련 뉴스 없음, 중립",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "086520",
+  "name": "에코프로",
+  "n": 8,
+  "kw": 0,
+  "ollama": 2,
+  "summary": "외국인 순매수와 주가 급등으로 큰 호재",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "MSFT",
+  "name": "마이크로소프트",
+  "n": 8,
+  "kw": 0,
+  "ollama": -1,
+  "summary": "AI 관련 리스크 우려로 주가 약세 압박",
+  "model": "codeeater:latest"
+ },
+ {
+  "date": "2027-01-01",
+  "code": "105560",
+  "name": "KB금융",
+  "n": 8,
+  "kw": 0,
+  "ollama": 0,
+  "summary": "중립적 뉴스 혼합으로 단기 주가 영향 미미",
+  "model": "codeeater:latest"
  }
 ]

@@ -10,6 +10,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
+PRICE_CACHE = True   # 받은 일봉을 PC 에 저장해 두고 다음부터는 새로 생긴 날짜만 받아요 (빠르고, 인터넷이 끊겨도 저장해 둔 값으로 돌아가요). False 면 매번 전부 받아요
+PRICE_CACHE_DIR = BASE_DIR.parent / "ai-trader-prices"   # ai-trader 폴더 '옆'에 저장해서 GitHub 에는 올라가지 않아요
 
 # 매매할 종목 (코드: 이름)
 SYMBOLS = {
@@ -127,7 +129,7 @@ LONG_MA = 120           # 장기 이동평균 (일)
 LONG_MAS = None         # 예: (60, 90, 120) -> 단기선을 이 장기선들과 함께 비교 (가장 긴 값이 LONG_MA 와 같아야 함)
 LONG_RULE = "all"       # "all": 모든 장기선 위일 때만 상승 / "majority": 절반 넘게 위 / "any": 하나라도 위
 SHOW_MAS = (60, 90, 120)   # 대시보드·판단표에 참고용으로 보여줄 장기선 (매매에 쓰는지와는 별개)
-STOP_LOSS_PCT = -0.07   # 매입가 대비 -7% 이하이면 손절
+STOP_LOSS_PCT = -0.10   # 매입가 대비 -10% 이하이면 손절 (2026-12-31 부터. 그 전에는 -7%. 시험 stop_test 에서 -8~-15% 구간이 -7% 보다 세 목록 모두 나았어요)
 TRAIL_OFF = True        # True: 추적 손절을 모든 곳(본 전략, 코드이터 V, 소액 계좌, 자동 조정)에서 끔 (2026-12-29: 편향 없는 목록 시험에서 근거가 약해서). 다시 쓰려면 False 로 바꾸고 아래 값을 쓰세요
 TRAIL_STOP_PCT = None if TRAIL_OFF else 0.20   # 추적 손절: 매수 후 최고가 대비 이 비율만큼 내려오면 매도 (끄려면 None)
 
@@ -167,6 +169,7 @@ OLLAMA_TRADER_TIMEOUT = 180
 OLLAMA_TRADER_MODELS = ["qwen3:8b", "codeeater:latest", "codeeater-trader:latest", "codeeater-ft:latest"]  # 세 번째는 코드이터가 만든 두뇌(M) 모델이에요. 아직 없으면 건너뛰어요.   # 모델마다 별도 가상 계좌로 매매해서 대시보드에서 비교해요 (모델 이름은 ollama list 와 똑같이)
 AI_V_MODELS = ["codeeater-trader:latest", "codeeater-ft:latest"]   # 'V+모델' 계좌: 코드이터 V 의 단기선·장기선 조건을 통과한 종목만 사야 하고, 그 안에서 이 모델이 고르고 팔아요 (V+M, V+FT)
 AI_R_MODELS = ["qwen3:8b", "codeeater-trader:latest", "codeeater-ft:latest"]   # 'R' 계좌(리서치 요약을 참고해서 매매): Ollama+R, M+R, FT+R. 설치된 모델만 돌아요. 비교용이라 본 전략·기존 계좌와는 무관해요
+AI_FC_MODELS = ["qwen3:8b", "codeeater-trader:latest", "codeeater-ft:latest"]   # AI 가격 예측 비교(ai_forecast.py)에 쓸 모델. 비워 두면([]) 안 해요. 통계 방식과 적중률을 견주는 기록용이고 매매에는 안 쓰여요
 AI_VR_MODELS = ["qwen3:8b", "codeeater-trader:latest", "codeeater-ft:latest"]   # 'V+R' 계좌: V 의 상승 추세 종목만 사야 하고(V+), 질문에 리서치 요약(R)도 붙여서 이 모델이 고르고 팔아요 (V+R(일반 Ollama), V+M+R, V+FT+R). 비워 두면([]) 안 만들어요
 AI_BT_VPLUS = True   # False 로 바꾸면 자동 백테스트에서 V+ 계열(V+M, V+FT)을 빼요
 AI_BT_MODELS = ["qwen3:8b", "codeeater:latest", "codeeater-trader:latest", "codeeater-ft:latest"]   # AI 모델별 백테스트(ai_backtest.py) 대상: Ollama, 코드이터, M, FT. 매주 금요일 판단
@@ -183,7 +186,7 @@ OLLAMA_BUDGET_SEC = 480    # 하루 전체에서 Ollama 에 쓰는 최대 시간
 VOL_SIZE_RISK = None   # 예: 0.01 -> 종목당 예상 손실이 총자산의 1% 안팎이 되도록, 변동성이 큰 종목은 적게 매수
 VOL_FLOOR = 0.05      # 변동성 크기 조절의 "최소 예상 손실 폭". 낮출수록(예: 0.025) 종목별 변동성 차이가 더 크게 반영됨
 HIGHVOL_SCALE = None   # 예: 0.5 -> 코스닥·나스닥 종목은 투자 금액을 절반으로 (compare_gap.py 로 비교한 뒤 켜세요)
-GAP_MODE = "skip"        # "skip": 갭이 잦은 종목은 신규 매수 안 함 / "half": 투자 금액을 절반으로 / None: 끔
+GAP_MODE = None        # (2026-12-31 부터 끔. 그 전에는 "skip") "skip": 갭이 잦은 종목은 신규 매수 안 함 / "half": 투자 금액을 절반으로 / None: 끔
 GAP_THR = 0.07         # 전날 종가 대비 시가가 이 비율 이상 벌어진 날을 갭으로 셈
 GAP_DAYS = 3           # 최근 120일 안에 갭이 이 횟수 이상이면 갭이 잦은 종목으로 봄
 MAX_PER_SECTOR = None  # 예: 2 -> 같은 업종은 동시에 최대 2종목까지만 보유 (compare_sector.py 로 비교한 뒤 켜세요)
@@ -193,9 +196,9 @@ BREADTH_MIN = None     # 예: 0.3 -> 상승 추세 종목이 전체의 30% 미�
 
 # --- 설정 자동 조정 (advisor.py) ---
 TUNABLE = {   # 항목: (최소, 최대, 한 번에 바꿀 수 있는 최대 폭). 이 범위 밖의 값은 적용되지 않습니다.
-    "STOP_LOSS_PCT": (-0.10, -0.04, 0.01),
+    "STOP_LOSS_PCT": (-0.15, -0.04, 0.01),   # 시험(stop_test)에서 -10% 근처를 보고 있어서 -15% 까지 넓혔어요
     "TRAIL_STOP_PCT": (0.12, 0.30, 0.03),
-    "MAX_POSITIONS": (3, 7, 1),
+    "MAX_POSITIONS": (3, 15, 1),   # 동시 보유를 10종목으로 쓰는데 예전 범위(3~7) 밖이라 조정이 아예 적용되지 않던 문제를 고쳤어요
     "GAP_DAYS": (2, 5, 1),
 }
 if TRAIL_OFF:   # 추적 손절을 끈 동안에는 자동 조정이 건드리지 않아요

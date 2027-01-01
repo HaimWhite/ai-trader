@@ -701,9 +701,21 @@ RUN_CMDS = {
     "python usd_grid.py --status": (["usd_grid.py", "--status"], 300, "달러 그리드 상태"),
     "python gap_analysis.py": (["gap_analysis.py"], 3000, "전략 vs 보유 격차 분석"),
     "python strategy_lab.py": (["strategy_lab.py"], 3000, "전략 점검실"),
+    "python filter_test.py": (["filter_test.py"], 3600, "갭 필터 점검(급등주를 막는지)"),
+    "python gap_year.py": (["gap_year.py"], 1800, "연도별 격차 분석"),
+    "python cooldown_test.py": (["cooldown_test.py"], 3600, "손절 뒤 재진입 시험"),
+    "python stop_test.py": (["stop_test.py"], 3600, "손절선 시험"),
+    "python check_advisor.py": (["check_advisor.py"], 300, "AI 설정 조정 점검"),
+    "python ai_forecast.py": (["ai_forecast.py"], 1500, "AI 가격 예측 (오늘 예측·채점)"),
+    "python price_cache.py": (["price_cache.py"], 120, "저장해 둔 시세 상태"),
+    "python price_cache.py --refresh": (["price_cache.py", "--refresh"], 1800, "시세 전부 받아서 저장해 두기"),
+    "python ai_forecast.py --status": (["ai_forecast.py", "--status"], 120, "AI 가격 예측 비교 결과"),
+    "python ai_backtest.py --status": (["ai_backtest.py", "--status"], 120, "AI 백테스트 진행 상황"),
+    "python ai_bt_reset.py": (["ai_bt_reset.py"], 120, "AI 백테스트 결과 지우기(처음부터 다시)"),
+    "ai_bt_start": (["schtasks", "/run", "/tn", "AITraderAIBacktest"], 60, "AI 백테스트 시작 요청"),
     "after_close": (["cmd", "/c", "after_close.bat"], 7200, "장 마감 뒤 전체 업데이트(점검·백테스트·M·FT 확인·깃허브 올리기)"),
 }
-RUN_ALIAS = {"업데이트": "after_close", "마감 업데이트": "after_close", "점검": "python main.py", "백테스트": "python backtest.py"}
+RUN_ALIAS = {"ai 백테스트 시작": "ai_bt_start", "ai 백테스트 상태": "python ai_backtest.py --status", "ai 백테스트 초기화": "python ai_bt_reset.py", "업데이트": "after_close", "마감 업데이트": "after_close", "점검": "python main.py", "백테스트": "python backtest.py"}
 RUN_LOCK = __import__("threading").Lock()
 RUN_REPLIES = []   # 끝난 작업의 결과 글 (relay_once 가 대화창에 올려요)
 
@@ -723,7 +735,7 @@ def _run_job(key):
     t0 = time.time()
     env = dict(__import__("os").environ, PYTHONIOENCODING="utf-8")
     try:
-        cmd = args if args[0] == "cmd" else [sys.executable] + args
+        cmd = args if args[0] in ("cmd", "schtasks") else [sys.executable] + args
         r = subprocess.run(cmd, cwd=str(config.BASE_DIR), capture_output=True, timeout=timeout, env=env,
                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         out = (r.stdout or b"").decode("utf-8", "replace") + (r.stderr or b"").decode("utf-8", "replace")
@@ -739,7 +751,11 @@ def _run_job(key):
             pass
     tail = "\n".join([ln for ln in out.splitlines() if ln.strip()][-14:])[-900:]
     mins = (time.time() - t0) / 60
-    msg = f"[{title}] {'끝났어요' if ok else '실패했어요'} ({mins:.1f}분 걸림)\n{tail}" if tail else f"[{title}] {'끝났어요' if ok else '실패했어요'} ({mins:.1f}분 걸림)"
+    if key == "ai_bt_start":   # 작업을 켜기만 하고 바로 끝나요 (백테스트는 따로 돌아요: 평일 낮에는 시작하지 않고, 다음 평일 08:30 에 멈춰요)
+        msg = ("[AI 백테스트] 작업 스케줄러에 시작을 요청했어요. 17:30 이후에만 돌고 다음 평일 08:30 에 멈춰요. 진행 상황은 'AI 백테스트 상태'라고 보내 보세요."
+               if ok else f"[AI 백테스트] 시작 요청이 실패했어요: {tail}")
+    else:
+        msg = f"[{title}] {'끝났어요' if ok else '실패했어요'} ({mins:.1f}분 걸림)\n{tail}" if tail else f"[{title}] {'끝났어요' if ok else '실패했어요'} ({mins:.1f}분 걸림)"
     try:
         notify.send("하임님, " + msg, mention=True)
     except Exception as e:

@@ -157,13 +157,12 @@ summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}
   </div>
   </div>
   <div class="col">
-  <div class="box t-stock" id="fcbox"><h2>보유 종목 가격 예측 · 적중률</h2><div class="sub" id="fcnote"></div><div class="chips" id="fchips"></div><div class="scroll" id="fcopen"></div><div class="sub" id="fcsum" style="margin:10px 0 4px"></div><div class="scroll" id="fcstat"></div><div class="scroll tall" id="fcdone" style="margin-top:8px"></div></div>
+  <div class="box t-test" id="fcbox"><h2>보유 종목 가격 예측 · 적중률 (통계 방식 vs AI)</h2><div class="sub" id="fcnote"></div><div class="chips" id="fchips"></div><div class="scroll" id="fcopen"></div><div class="sub" id="fcsum" style="margin:10px 0 4px"></div><div class="scroll" id="fcstat"></div><div class="scroll tall" id="fcdone" style="margin-top:8px"></div><h3 style="margin:16px 0 4px;font-size:15px">AI 예측과 통계 방식 비교 (하루 단위)</h3><div class="sub" id="afcnote"></div><div class="chips" id="afcchips"></div><div class="scroll" id="afctbl" style="margin-top:6px"></div><div class="sub" id="afcsum" style="margin:8px 0 4px"></div><div class="scroll tall" id="afcdone"></div></div>
   </div>
   </div>
   <div class="box t-stock" id="statbox"><h2>작동 상태</h2><div class="scroll" id="stattable"></div></div>
   <div class="box t-stock" id="divbox" style="display:none"><h2>종목별 배당률</h2><div class="scroll tall" id="divtable"></div></div>
   <div class="box t-stock"><h2>백테스트 (과거 데이터 검증)</h2><div id="bt"><div class="empty">백테스트 결과가 아직 없습니다.</div></div></div>
-  <div class="box t-ai" id="gybox" style="display:none"><h2>연도별 단순 보유 vs 전략 · 격차는 어디서 생기나</h2><div class="sub" id="gysum"></div><div class="scroll" id="gytable"></div><div id="gydetail" style="margin-top:8px"></div></div>
   <div class="box t-ai" id="tunebox" style="display:none"><h2>AI 설정 조정 기록</h2><div class="scroll" id="tunetable"></div></div>
   <div class="box t-stock" id="watchbox" style="display:none"><h2>관찰 목록 (매매하지 않고 신호만 봐요)</h2><div class="sub" id="watchnote"></div><div class="scroll tall" id="watch"></div></div>
   <div class="box t-ai" id="vbar" style="display:none"><h2>지금 쓰는 버전</h2><div id="celine" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"></div><div class="sub" id="vhelp"></div></div>
@@ -188,6 +187,7 @@ const cls = n => n > 0 ? "up" : n < 0 ? "down" : "";
 const sign = n => (n > 0 ? "+" : "") + n.toFixed(2) + "%";
 const LIVE_URL = "https://raw.githubusercontent.com/HaimWhite/ai-trader/live/live.json";
 let RANGE = 365, SEL = null, D = {}, CTYPE = "line";
+let AFC_SORT = {key: "n", dir: -1}, AFC_SRC = "all";
 let BT_SORT = {key: "pnl", dir: -1}, DIV_SORT = {key: "y", dir: -1}, HOLD_SORT = {key: "val", dir: -1}, FC_SORT = {key: "n", dir: -1}, AI_SORT = {key: "ret", dir: -1}, AIH_SORT = {key: "pct", dir: -1}, CBH_SORT = {key: "pl", dir: -1}, SMH_SORT = {key: "pl", dir: -1};
 let TMH = 60;
 let GSEL = "전체", FC_H = "1d";
@@ -858,21 +858,6 @@ function render(){
       $("smtr").innerHTML = sm.trades.length ? "<b>최근 거래</b>: " + sm.trades.slice(-5).reverse().map(t => `${esc(t.time.slice(5, 10))} ${t.side === "BUY" ? "매수" : "매도"} ${esc(t.name)} ${t.qty}주`).join(" · ") : "";
     }
   }
-  {
-    const gy = D.gy;
-    $("gybox").style.display = gy && gy.years && gy.years.length ? "" : "none";
-    if(gy && gy.years && gy.years.length){
-      const pc = v => (v > 0 ? "+" : "") + Math.round(v) + "%";
-      $("gysum").textContent = `동시 보유 ${gy.max_positions}종목 기준 · ${gy.updated} 계산. 격차가 +이면 단순 보유가 더 높았던 해예요. 주식비중이 낮으면 현금으로 쉰 것이고, 높은데 격차가 크면 오른 종목을 놓쳤거나 일찍 판 거예요.`;
-      $("gytable").innerHTML = table(["연도", "단순 보유", "전략", "격차", "주식비중", "평균 보유"], gy.years.map(y => {
-        const gap = y.h - y.s;
-        return `<tr><td>${y.year}</td><td>${pc(y.h)}</td><td>${pc(y.s)}</td><td style="color:${gap > 20 ? "#d33" : gap < -5 ? "#2a7" : "inherit"}">${gap > 0 ? "+" : ""}${Math.round(gap)}%p</td><td>${y.expo}%</td><td>${y.nh}종목</td></tr>`;
-      }));
-      $("gydetail").innerHTML = gy.years.slice().sort((a, b) => (b.h - b.s) - (a.h - a.s)).slice(0, 3).map(y =>
-        `<div class="sub"><b>${y.year}년</b> 가장 오른 종목(들고 있던 날): ` + y.top.map(t => `${esc(t[0])} ${pc(t[1])}(${t[2]}%)`).join(" · ") +
-        ` / 매도: ` + Object.entries(y.why).map(([w, v]) => `${esc(w)} ${v[0]}번(평균 ${pc(v[1])})`).join(", ") + `</div>`).join("");
-    }
-  }
   $("tunebox").style.display = tune && tune.length ? "" : "none";
   if(tune && tune.length){
     $("tunetable").innerHTML = table(["시간", "점검", "변경 내용", "이유", "상태"], tune.slice(-6).reverse().map(e => {
@@ -1214,6 +1199,57 @@ function renderForecast(pos, priceOf){
   const mk = v => v == null ? "-" : v ? "✅" : "❌";
   $("fcdone").innerHTML = done.length ? "<table><tr><th>예측 시각</th><th>종목</th><th>예측 시점</th><th>예측가</th><th>실제가</th><th>오차</th><th>방향</th><th>범위</th></tr>" +
     done.map(d => `<tr><td>${esc(d.made.slice(5, 16))}</td><td>${esc(d.name)}</td><td>${won(d.base)}</td><td>${won(d.pred)}</td><td>${won(d.actual)}</td><td>${d.err.toFixed(2)}%</td><td>${mk(d.dir_ok)}</td><td>${mk(d.in_band)}</td></tr>`).join("") + "</table>" : "";
+  renderAiForecast(pos, priceOf);
+}
+
+/* AI 모델의 하루 단위 예측을 같은 종목·같은 날 통계 방식과 견줘요 (data/ai_forecasts.json) */
+function renderAiForecast(pos, priceOf){
+  const A = D.afc;
+  $("afcnote").innerHTML = "Ollama 모델(일반, M, FT)에게 같은 종목·같은 날에 같은 질문(최근 30거래일 흐름, 날짜는 숨김)을 해서 <b>다음 거래일 종가</b>를 예측시키고, 위의 통계 방식과 <b>같은 건끼리</b> 방향·범위·오차를 견줘요. 매매에는 쓰이지 않는 기록이에요. " +
+    "16:00 점검(main.py)이 하루 한 번 쌓고, 표본을 빨리 모으려면 <code>python ai_forecast.py --history 20</code> 으로 최근 20거래일을 과거로 돌아가 채점해 둘 수 있어요(과거 재현은 모델이 옛 시장을 학습했을 수 있어서 참고용이에요).";
+  if(!A || !(A.done || []).length){
+    $("afcchips").innerHTML = ""; $("afcsum").textContent = "";
+    $("afctbl").innerHTML = '<div class="empty">아직 채점된 AI 예측이 없어요. 내일 16:00 점검 뒤부터 쌓이고, 바로 보려면 PC 에서 python ai_forecast.py --history 20 을 실행해 보세요.</div>';
+    $("afcdone").innerHTML = (A && (A.open || []).length) ? '<div class="sub">진행 중인 예측 ' + A.open.length + "건이 다음 거래일에 채점돼요.</div>" : "";
+    return;
+  }
+  const SRC = {all: "전체", live: "실시간만", bf: "과거 재현만"};
+  $("afcchips").innerHTML = Object.keys(SRC).map(k => `<button data-s="${k}"${k === AFC_SRC ? ' class="on"' : ""}>${SRC[k]}</button>`).join("");
+  document.querySelectorAll("#afcchips button").forEach(b => b.addEventListener("click", () => { AFC_SRC = b.dataset.s; renderAiForecast(pos, priceOf); }));
+  const all = (A.done || []).filter(d => AFC_SRC === "all" || (AFC_SRC === "bf") === !!d.bf);
+  const pc = (a, b) => b ? (a / b * 100).toFixed(1) + "%" : "-";
+  const models = [...new Set(all.map(d => d.model))];
+  const rows = models.map(m => {
+    const r = all.filter(d => d.model === m), n = r.length;
+    const dn = r.filter(d => d.dir_ok != null), sdn = r.filter(d => d.sdir_ok != null);
+    const o = {model: m, n, dir: dn.length ? dn.filter(d => d.dir_ok).length / dn.length : -1, band: r.filter(d => d.in_band).length / n, err: r.reduce((t, d) => t + d.err, 0) / n,
+      sdir: sdn.length ? sdn.filter(d => d.sdir_ok).length / sdn.length : -1, sband: r.filter(d => d.sin_band).length / n, serr: r.reduce((t, d) => t + d.serr, 0) / n, berr: r.reduce((t, d) => t + d.base_err, 0) / n};
+    o.better = o.err < o.serr ? "AI" : o.err > o.serr ? "통계" : "같음";
+    return o;
+  });
+  const pf = v => v < 0 ? "-" : (v * 100).toFixed(1) + "%";
+  const win = (a, b, hi) => (hi ? a > b : a < b) ? "up" : (hi ? a < b : a > b) ? "down" : "";
+  $("afctbl").innerHTML = sortTable("afctb", AFC_SORT, [
+    ["model", "모델", r => `<td>${esc(r.model)}</td>`],
+    ["n", "채점 건수", r => `<td>${r.n}</td>`],
+    ["dir", "AI 방향 적중", r => `<td class="${win(r.dir, r.sdir, true)}"><b>${pf(r.dir)}</b></td>`],
+    ["sdir", "같은 건 통계 방향", r => `<td>${pf(r.sdir)}</td>`],
+    ["band", "AI 범위 적중", r => `<td class="${win(Math.abs(r.band - 0.68), Math.abs(r.sband - 0.68), false)}"><b>${pf(r.band)}</b></td>`],
+    ["sband", "같은 건 통계 범위", r => `<td>${pf(r.sband)}</td>`],
+    ["err", "AI 평균 오차", r => `<td class="${win(r.err, r.serr, false)}"><b>${r.err.toFixed(2)}%</b></td>`],
+    ["serr", "같은 건 통계 오차", r => `<td>${r.serr.toFixed(2)}%</td>`],
+    ["berr", "변동 없음 오차", r => `<td>${r.berr.toFixed(2)}%</td>`],
+    ["better", "오차가 작은 쪽", r => `<td>${r.better}</td>`],
+  ], rows);
+  bindSort("afctb", AFC_SORT);
+  const tot = all.length;
+  $("afcsum").innerHTML = `채점된 AI 예측 ${tot}건 (${AFC_SRC === "all" ? "실시간 " + (A.done || []).filter(d => !d.bf).length + " · 과거 재현 " + (A.done || []).filter(d => d.bf).length : SRC[AFC_SRC]}). ` +
+    "방향은 50%가 우연 수준이고, 범위는 이론상 약 68%에 가까울수록 좋아요(너무 높으면 범위를 넓게 잡은 것). 오차는 작을수록 좋고 <b>변동 없음 오차보다 작아야 의미가 있어요.</b>" +
+    (tot < 100 ? `<br><span class="sub">표본이 ${tot}건이라 차이가 우연일 수 있어요. 수백 건은 쌓여야 믿을 만해요.</span>` : "");
+  const mk = v => v == null ? "-" : v ? "✅" : "❌";
+  const recent = all.slice(-12).reverse();
+  $("afcdone").innerHTML = "<table><tr><th>기준일</th><th>모델</th><th>종목</th><th>기준가</th><th>AI 예측</th><th>통계 예측</th><th>실제가</th><th>AI 오차</th><th>통계 오차</th><th>AI 방향</th><th>통계 방향</th></tr>" +
+    recent.map(d => `<tr><td>${esc(d.bdate.slice(5))}${d.bf ? " (재현)" : ""}</td><td>${esc(d.model.split(":")[0])}</td><td>${esc(d.name)}</td><td>${won(d.base)}</td><td>${won(d.pred)}</td><td>${won(d.spred)}</td><td>${won(d.actual)}</td><td>${d.err.toFixed(2)}%</td><td>${d.serr.toFixed(2)}%</td><td>${mk(d.dir_ok)}</td><td>${mk(d.sdir_ok)}</td></tr>`).join("") + "</table>";
 }
 
 async function main(){
@@ -1227,6 +1263,7 @@ async function main(){
     const stat = await load("status").catch(() => null);
     const indices = await load("indices").catch(() => null);
     const fc = await load("forecasts").catch(() => null);
+    const afc = await load("ai_forecasts").catch(() => null);
     const review = await load("review").catch(() => null);
     const p1 = await load("prices_1h").catch(() => null);
     const eqi = await load("equity_intraday").catch(() => null);
@@ -1240,14 +1277,13 @@ async function main(){
     const rs = await load("research").catch(() => null);
     const abt = await load("ai_bt").catch(() => null);
     const vbt = await load("v_bt").catch(() => null);
-    const gy = await load("gap_year").catch(() => null);
     const sm = await load("small_view").catch(() => null);
     const fx = await load("fx_grid_view").catch(() => null);
     const cb = await load("combo_view").catch(() => null);
     const majority = await load("majority").catch(() => null);
     const adm = await load("master").catch(() => null);
     const mchat = await load("master_chat").catch(() => null);
-    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs, abt, vbt, gy, sm, fx, cb, majority, adm, mchat};
+    D = {latest, account, trades, history, prices, bt, live, div, tune, stat, indices, fc, afc, review, p1, eqi, ai, tm, ns, ce, ck, pl, la, rs, abt, vbt, sm, fx, cb, majority, adm, mchat};
     render();
   }catch(e){
     $("updated").textContent = "";

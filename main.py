@@ -279,6 +279,12 @@ def main():
         forecast.daily_update(broker.account["positions"], frames, broker.trades)
     except Exception as e:
         print("예측 갱신 실패:", e)
+    if getattr(config, "AI_FC_MODELS", None):
+        try:   # AI 모델의 하루 단위 가격 예측 (통계 방식과 비교용, 최대 12분만 써요)
+            import ai_forecast
+            ai_forecast.daily_update(broker.account["positions"], frames)
+        except Exception as e:
+            print("AI 가격 예측 실패(무시):", e)
 
     # 대시보드 주가 그래프용 시세 저장 (조회에 실패한 종목은 이전 기록 유지)
     pfile = config.DATA_DIR / "prices.json"
@@ -445,6 +451,12 @@ if __name__ == "__main__":
         _locked = True
     try:
         report() if "--report" in sys.argv else main()
+        if "--report" not in sys.argv:
+            try:
+                import check_files
+                check_files.notify_if_old()   # 오래된 파일이 있으면 하루에 한 번 디스코드로 알려요
+            except Exception as e:
+                print(f"파일 점검 알림은 건너뛰었어요: {e}")
     except Exception:
         import traceback
         tb = traceback.format_exc()

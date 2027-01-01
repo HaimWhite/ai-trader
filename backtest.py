@@ -38,8 +38,9 @@ def prepare(frames, ma_list):
 
 
 def simulate(n_days, data, short, long_, stop, filter_n=None, confirm=1, gap=0.0, trail=None, wide_stop=None, pullback=None, fast_exit=None, vol_size=None, breadth_min=None, vol_floor=0.05, class_scale=None, gap_mode=None, gap_thr=0.07, gap_days=2, sector_limit=None,
-             trade_from=0, score=None, score_mode=None, score_in=0.5, score_out=0.5, longs=None, long_rule="all", rule_idx=None, rule_defs=None, take=None, take_block=True, cash_rate=0.0, entry_gate=None, lock_at=None, lock_exit=0.005, entry_mask=None, expo=None, held=None, trail_reentry=False):
+             trade_from=0, score=None, score_mode=None, score_in=0.5, score_out=0.5, longs=None, long_rule="all", rule_idx=None, rule_defs=None, take=None, take_block=True, cash_rate=0.0, entry_gate=None, lock_at=None, lock_exit=0.005, entry_mask=None, expo=None, held=None, trail_reentry=False, stop_cooldown=None):
     """cash_rate: 현금에 붙는 연 이자율(예 0.03). 기본 0
+    stop_cooldown: 손절 뒤 추세가 아직 상승이면 이 일수가 지나면 다시 살 수 있게 함 (None=지금처럼 추세가 한 번 꺾일 때까지 기다림)
     take: 매수가 대비 이 비율 이상 오르면 매도(익절, 예 0.10) / take_block: 익절 뒤 추세가 한 번 꺾일 때까지 재매수 금지
     stop: 손절 비율(예 -0.07), 없으면 None / filter_n: 종가가 이 기간 이동평균 위일 때만 매수
     confirm: 상승 신호가 N일 연속 유지돼야 매수 / gap: 단기선이 장기선보다 이 비율 이상 높아야 매수
@@ -52,6 +53,7 @@ def simulate(n_days, data, short, long_, stop, filter_n=None, confirm=1, gap=0.0
     pos = {}         # code -> {qty, avg, cost}
     pending = {}     # code -> ("BUY"/"SELL", 사유)
     blocked = set()  # 손절 후 재진입 대기
+    stopped_at = {}  # 손절한 날 (stop_cooldown 을 쓸 때만 의미 있어요)
     streak = {}      # 종목별 상승 신호 연속 일수
     rank = {}        # 종목별 추세 강도 (단기선/장기선)
 
@@ -194,12 +196,14 @@ def simulate(n_days, data, short, long_, stop, filter_n=None, confirm=1, gap=0.0
                 entry_ok = False
             if not bull_exit:
                 blocked.discard(code)
+                stopped_at.pop(code, None)
             if code in pos:
                 pos[code]["peak"] = max(pos[code].get("peak", pos[code]["avg"]), c)
                 code_stop = wide_stop if (wide_stop is not None and code in config.WIDE_STOP_CODES) else stop
                 if code_stop is not None and c / pos[code]["avg"] - 1 <= code_stop:
                     pending[code] = ("SELL", "손절")
                     blocked.add(code)
+                    stopped_at[code] = i
                 elif trail is not None and c <= pos[code]["peak"] * (1 - trail):
                     pending[code] = ("SELL", "추적손절")
                     if not trail_reentry:   # trail_reentry=True: 추적손절로 판 뒤에도 추세가 살아 있으면 바로 다시 살 수 있게 (잠금 안 함)
@@ -207,6 +211,7 @@ def simulate(n_days, data, short, long_, stop, filter_n=None, confirm=1, gap=0.0
                 elif lock_at is not None and pos[code]["peak"] / pos[code]["avg"] - 1 >= lock_at and c / pos[code]["avg"] - 1 <= lock_exit:
                     pending[code] = ("SELL", "본전 보호")
                     blocked.add(code)
+                    stopped_at.pop(code, None)
                 elif take is not None and c / pos[code]["avg"] - 1 >= take:
                     pending[code] = ("SELL", "익절")
                     if take_block:
@@ -218,6 +223,9 @@ def simulate(n_days, data, short, long_, stop, filter_n=None, confirm=1, gap=0.0
                 else:
                     pending.pop(code, None)
             else:
+                if code in blocked and stop_cooldown is not None and code in stopped_at and i - stopped_at[code] >= stop_cooldown:
+                    blocked.discard(code)   # 손절한 지 stop_cooldown 일이 지났고 추세가 아직 살아 있으면 다시 살 수 있어요
+                    stopped_at.pop(code, None)
                 if bull_entry and entry_ok and code not in blocked:
                     pending[code] = ("BUY", "상승 추세")
                 else:
@@ -267,6 +275,8 @@ def settings_text():
     parts = [ma_txt, f"손절 {config.STOP_LOSS_PCT * 100:.0f}%"]
     if config.TRAIL_STOP_PCT:
         parts.append(f"추적 손절 {config.TRAIL_STOP_PCT * 100:.0f}%")
+    else:
+        parts.append("추적 손절 없음")
     if config.GAP_MODE:
         parts.append(f"갭 잦은 종목 {'건너뜀' if config.GAP_MODE == 'skip' else '절반'}({config.GAP_THR * 100:.0f}%x{config.GAP_DAYS}회)")
     if config.VOL_SIZE_RISK:

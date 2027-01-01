@@ -152,14 +152,14 @@
  },
  "AAPL": {
   "ok": true,
-  "yield_pct": 0.31,
+  "yield_pct": 0.32,
   "annual": 1.07,
   "last_date": "2026-11-12",
   "currency": "USD"
  },
  "MSFT": {
   "ok": true,
-  "yield_pct": 0.8,
+  "yield_pct": 0.81,
   "annual": 3.71,
   "last_date": "2026-11-19",
   "currency": "USD"
@@ -192,7 +192,7 @@
  },
  "AVGO": {
   "ok": true,
-  "yield_pct": 0.68,
+  "yield_pct": 0.69,
   "annual": 2.67,
   "last_date": "2026-12-21",
   "currency": "USD"
@@ -203,5 +203,5 @@
   "annual": 0,
   "last_date": null
  },
- "_updated": "2026-12-31"
+ "_updated": "2027-01-01"
 }
